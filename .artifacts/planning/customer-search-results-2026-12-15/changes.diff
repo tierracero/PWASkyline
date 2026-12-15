@@ -1,0 +1,153 @@
+--- before/SearchCustomerView.swift
++++ after/SearchCustomerView.swift
+@@ -33,6 +33,8 @@
+     @State var accounts: [CustAcctSearch] = []
+ 
+     private var pendingSearchRequests = 0
++
++    private var hasCompleted = false
+ 
+     lazy var seachCustomerField = InputText(self.$term)
+         .placeholder("Ingrese teléfono")
+@@ -102,12 +104,13 @@
+ 
+                             Div {
+                                 ForEach(self.$accounts) { account in
+-                                    Div()
++                                    self.resultCard(account)
+                                 }
+                             }
+                             .height(100.percent)
+                             .overflow(.auto)
+-                            .hidden(self.$accounts.map{ !$0.isEmpty })
++                            .hidden(self.$accounts.map{ $0.isEmpty })
++                            .display(self.$accounts.map { $0.isEmpty ? .none : .block })
+ 
+                         }
+                         .class(.roundDarkBlue)
+@@ -134,8 +137,10 @@
+ 
+         TCCrystalSurfaceTheme.apply(to: self, variant: .customerSearch)
+         
+-        self.$term.listen { searchTerm in
+-            
++        self.$term.listen { [weak self] searchTerm in
++            guard let self else { return }
++
++            self.accounts = []
+ 
+             let term = searchTerm.purgeSpaces
+             
+@@ -154,23 +159,23 @@
+                 }
+             }
+             
+-            Dispatch.asyncAfter(0.3) {
+-
+-                let counter = searchTerm.purgeSpaces
+-
+-                guard term == counter else {
++            Dispatch.asyncAfter(0.3) { [weak self] in
++                guard let self, self.isInDOM, !self.hasCompleted,
++                      term == self.term.purgeSpaces else {
+                     return
+                 }
+ 
+                 self.beginSearchLoading()
+ 
+-                searchAccount(term: term) { searchedTerm, accounts in
++                searchAccount(term: term) { [weak self] searchedTerm, accounts in
++                    guard let self else { return }
+ 
+                     self.endSearchLoading()
+ 
+-                guard term == counter else {
+-                    return
+-                }
++                    guard self.isInDOM, !self.hasCompleted,
++                          searchedTerm == self.term.purgeSpaces else {
++                        return
++                    }
+                     self.accounts = accounts
+                 }
+ 
+@@ -182,6 +187,7 @@
+     }
+     
+     func searchCustomer(){
++        guard !hasCompleted else { return }
+         
+         term = term.purgeSpaces
+         
+@@ -210,13 +216,53 @@
+             self.endSearchLoading()
+             loadingView.hide()
+ 
+-            self.callback(term, resp)
+-
+-            self.remove()
+-        }
+-        
+-    }
+-    
++            self.completeSearch(term: term, accounts: resp)
++        }
++
++    }
++
++    private func resultCard(_ account: CustAcctSearch) -> VBox {
++        let businessName = account.businessName.purgeSpaces
++        let personalName = "\(account.firstName) \(account.lastName)".purgeSpaces
++        let name = businessName.isEmpty ? personalName : businessName
++        let contact = [account.mobile, account.email]
++            .filter { !$0.purgeSpaces.isEmpty }
++            .joined(separator: " · ")
++
++        return VBox(.interactive) {
++            USubTitle(name.isEmpty ? account.folio : name)
++                .color(.lightBlueText)
++            if !businessName.isEmpty && !personalName.isEmpty {
++                UMinorTitle(personalName)
++            }
++            UMinorTitle("Cuenta: \(account.folio)")
++            if !contact.isEmpty {
++                UMinorTitle(contact)
++                    .custom("overflow-wrap", "anywhere")
++            }
++        }
++        .custom("margin", "6px 0")
++        .custom("padding", "10px 12px")
++        .onClick { self.selectAccount(account) }
++        .onKeyDown { _, event in
++            guard event.code == "Enter" || event.code == "NumpadEnter" || event.code == "Space" else { return }
++            event.preventDefault()
++            self.selectAccount(account)
++        }
++    }
++
++    private func selectAccount(_ account: CustAcctSearch) {
++        guard isInDOM, accounts.contains(where: { $0.id == account.id }) else { return }
++        completeSearch(term: term.purgeSpaces, accounts: [account])
++    }
++
++    private func completeSearch(term: String, accounts: [CustAcctSearch]) {
++        guard !hasCompleted else { return }
++        hasCompleted = true
++        callback(term, accounts)
++        remove()
++    }
++
+     private func beginSearchLoading() {
+         pendingSearchRequests += 1
+         seachCustomerField.class(.isLoading)
+@@ -231,8 +277,10 @@
+ 
+     override func didRemoveFromDOM() {
+         super.didRemoveFromDOM()
++        hasCompleted = true
+         pendingSearchRequests = 0
+         seachCustomerField.removeClass(.isLoading)
+         $term.removeAllListeners()
++        $accounts.removeAllListeners()
+     }
+ }

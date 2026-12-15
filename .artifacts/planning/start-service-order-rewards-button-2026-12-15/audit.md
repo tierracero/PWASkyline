@@ -1,0 +1,1 @@
+Focused diff and whitespace reviewed. Existing buildUI, activateRewards and order validation match the baseline byte for byte. Program visibility, live card ID binding and the fixed active-state label were reviewed in source. PNG matches the approved preview asset and uses RGBA channels. Other tracked changes during task: none. Build, test and browser verification were not run.

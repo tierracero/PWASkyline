@@ -1,0 +1,24 @@
+--- before/SearchCustomerView.swift
++++ after/SearchCustomerView.swift
+@@ -83,6 +83,8 @@
+     .attribute("aria-label", "Resultados de clientes")
+     .height(100.percent)
+     .overflow(.auto)
++    .custom("padding", "0 7px")
++    .custom("box-sizing", "border-box")
+     .hidden(self.$accounts.map { $0.isEmpty })
+     .display(self.$accounts.map { $0.isEmpty ? .none : .block })
+     
+--- before/TCCrystalSurfaceTheme.swift
++++ after/TCCrystalSurfaceTheme.swift
+@@ -272,6 +272,10 @@
+                 .custom("backdrop-filter", "blur(14px)")
+                 .custom("-webkit-backdrop-filter", "blur(14px)")
+ 
++            CSSRule(Pointer("\(customerSearchRoot) .\(TCTripBetaClass.box)[role=\"option\"][aria-selected=\"true\"]"))
++                .custom("border-color", "var(--tc-crystal-blue) !important")
++                .custom("box-shadow", "inset 0 0 0 1px var(--tc-crystal-blue), 0 0 8px color-mix(in srgb, var(--tc-crystal-blue) 65%, transparent), 0 0 16px color-mix(in srgb, var(--tc-crystal-blue) 30%, transparent)")
++
+             CSSRule(Pointer("\(root) input, \(root) select, \(root) textarea"))
+                 .custom("background", "rgba(2, 16, 29, 0.76) !important")
+                 .custom("border-color", "rgba(106, 178, 221, 0.3) !important")

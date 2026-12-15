@@ -1,0 +1,208 @@
+--- before/SearchCustomerView.swift
++++ after/SearchCustomerView.swift
+@@ -45,9 +45,9 @@
+     lazy var seachCustomerField = InputText(self.$term)
+         .placeholder("Ingrese teléfono")
+         .width(100.percent)
+-        .height(48.px)
+-        .fontSize(18.px)
+-        .class(.textFiledLight)
++        .height(42.px)
++        .fontSize(16.px)
++        .class(.textFiledBlackDark, Class(TCCrystalSurfaceClass.customerSearchInput))
+         .attribute("role", "combobox")
+         .attribute("aria-autocomplete", "list")
+         .attribute("aria-controls", resultsListId)
+@@ -114,33 +114,19 @@
+                             UField("Teléfono, empresa o nombre", required: false) {
+                                 self.seachCustomerField
+                             }
+-                            .custom("width", "calc(100% - 112px)")
+-                            .float(.left)
+-
+-                            Div()
+-                            .height(35.px)
+-                            .width(10.px)
+-                            .float(.left)
+-
+-                            Div {
+-
+-                                ULargeButton("Buscar")
+-                                    .class(Class(TCCrystalSurfaceClass.goodButton))
+-                                    .marginTop(24.px)
+-                                    .onClick(self.searchCustomer)
+-                                    .icon(
+-                                        Img()
++
++                            ULargeButton("Buscar")
++                                .class(Class(TCCrystalSurfaceClass.goodButton))
++                                .onClick(self.searchCustomer)
++                                .icon(
++                                    Img()
+                                         .src("/skyline/media/zoom.png")
+                                         .class(.iconWhite)
+-                                    )
+-                            }
+-                            .width(90.px)
+-                            .float(.left)
+-
+-                            Div().clear(.both)
++                                )
+ 
+                         }
+-                        .marginTop(7.px)
++                        .class(Class(TCCrystalSurfaceClass.customerSearchToolbar))
++                        .marginTop(10.px)
+ 
+                         Div {
+                             // public func noResult(label: State<String>, button buttonLabel: String, buttonAcction: @escaping () -> Void)
+@@ -168,8 +154,8 @@
+                             self.resultsList
+ 
+                         }
+-                        .class(.roundDarkBlue)
+-                        .marginTop(7.px)
++                        .class(Class(TCCrystalSurfaceClass.customerSearchResults))
++                        .marginTop(12.px)
+                         .height(200.px)
+ 
+                         Div().clear(.both)
+@@ -178,6 +164,10 @@
+                 }
+             }
+         }
++        .class(Class(TCCrystalSurfaceClass.customerSearchDialog))
++        .custom("background", "transparent !important")
++        .custom("backdrop-filter", "none !important")
++        .custom("-webkit-backdrop-filter", "none !important")
+     }
+     
+     override func buildUI() {
+--- before/TCCrystalSurfaceTheme.swift
++++ after/TCCrystalSurfaceTheme.swift
+@@ -100,6 +100,10 @@
+     static let customerCreation = "tc-crystal-customer-creation"
+     static let customerLookup = "tc-crystal-customer-lookup"
+     static let customerSearch = "tc-crystal-customer-search"
++    static let customerSearchDialog = "tc-crystal-customer-search-dialog"
++    static let customerSearchToolbar = "tc-crystal-customer-search-toolbar"
++    static let customerSearchInput = "tc-crystal-customer-search-input"
++    static let customerSearchResults = "tc-crystal-customer-search-results"
+     static let customerLookupPanel = "tc-crystal-customer-lookup-panel"
+     static let customerLookupBody = "tc-crystal-customer-lookup-body"
+     static let customerLookupToolbar = "tc-crystal-customer-lookup-toolbar"
+@@ -217,6 +221,12 @@
+         let customerForms = ":is(\(customerData), \(root).\(TCCrystalSurfaceClass.manualAddress))"
+         let customerDataPanel = "\(customerForms) .\(TCCrystalSurfaceClass.customerDataPanel)"
+         let customerSearchRoot = "\(root).\(TCCrystalSurfaceClass.customerSearch)"
++        let customerSearchDialog = "\(customerSearchRoot) > .\(TCCrystalSurfaceClass.customerSearchDialog)"
++        let customerSearchHeader = "\(customerSearchDialog) .\(TCTripBetaClass.title)"
++        let customerSearchToolbar = "\(customerSearchDialog) .\(TCCrystalSurfaceClass.customerSearchToolbar)"
++        let customerSearchInput = "\(customerSearchDialog) .\(TCCrystalSurfaceClass.customerSearchInput)"
++        let customerSearchResults = "\(customerSearchDialog) .\(TCCrystalSurfaceClass.customerSearchResults)"
++        let customerSearchRow = "\(customerSearchResults) .\(TCTripBetaClass.box)[role=\"option\"]"
+         let customerLookupRoot = "\(root).\(TCCrystalSurfaceClass.customerLookup)"
+         let goodButton = "\(customerSearchRoot) .\(TCCrystalSurfaceClass.goodButton)"
+         let highPriorityRoot = "\(root).\(TCCrystalSurfaceClass.highPriorityNote)"
+@@ -276,7 +286,7 @@
+                 .custom("border-color", "var(--tc-crystal-blue) !important")
+                 .custom("box-shadow", "inset 0 0 0 1px var(--tc-crystal-blue), 0 0 8px color-mix(in srgb, var(--tc-crystal-blue) 65%, transparent), 0 0 16px color-mix(in srgb, var(--tc-crystal-blue) 30%, transparent)")
+ 
+-            CSSRule(Pointer("\(root) input, \(root) select, \(root) textarea"))
++            CSSRule(Pointer("\(root) input:where(:not(.\(TCCrystalSurfaceClass.customerSearchInput))), \(root) select, \(root) textarea"))
+                 .custom("background", "rgba(2, 16, 29, 0.76) !important")
+                 .custom("border-color", "rgba(106, 178, 221, 0.3) !important")
+                 .custom("color", "var(--tc-crystal-ink) !important")
+@@ -314,6 +324,92 @@
+                 .custom("border-color", "#49b9f5 !important")
+                 .custom("box-shadow", "0 12px 30px rgba(0, 0, 0, 0.32), 0 0 18px rgba(73, 185, 245, 0.16)")
+                 .custom("transform", "translateY(-1px)")
++        }
++
++        WebApp.current.addStylesheet {
++            CSSRule(Pointer("\(customerSearchDialog) > .\(TCTripBetaClass.popUpPanel)"))
++                .custom("padding", "12px")
++                .custom("background", "linear-gradient(145deg, rgba(8, 34, 54, 0.84), rgba(4, 16, 29, 0.72)) !important")
++                .custom("box-shadow", "0 28px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.05)")
++
++            CSSRule(Pointer(customerSearchHeader))
++                .custom("margin-bottom", "12px")
++                .custom("background", "rgb(37, 44, 59) !important")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-radius", "10px")
++
++            CSSRule(Pointer("\(customerSearchHeader) .\(TCTripBetaClass.titleText)"))
++                .custom("color", "var(--tc-crystal-blue)")
++
++            CSSRule(Pointer("\(customerSearchHeader) .\(TCTripBetaClass.uiSmallButton)"))
++                .custom("background", "rgba(11, 41, 63, 0.7)")
++                .custom("color", "var(--tc-crystal-ink)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++
++            CSSRule(Pointer("\(customerSearchHeader) .\(TCTripBetaClass.uiSmallButton):hover"))
++                .custom("border-color", "var(--tc-crystal-blue)")
++
++            CSSRule(Pointer("\(customerSearchDialog) .\(TCTripBetaClass.bodyGrid)"))
++                .custom("padding", "0")
++                .custom("max-height", "calc(100vh - 120px)")
++                .custom("background", "transparent")
++
++            CSSRule(Pointer("\(customerSearchDialog) .\(TCTripBetaClass.boxRaised)"))
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-left-width", "3px")
++                .custom("border-left-color", "var(--tc-crystal-blue) !important")
++                .custom("padding", "12px")
++
++            CSSRule(Pointer(customerSearchToolbar))
++                .custom("display", "grid")
++                .custom("grid-template-columns", "minmax(0, 1fr) auto")
++                .custom("gap", "10px")
++                .custom("align-items", "end")
++
++            CSSRule(Pointer(customerSearchInput))
++                // Keep the isLoading background image visible.
++                .custom("background-color", "rgb(6, 25, 42)")
++                .custom("color", "var(--tc-crystal-ink)")
++                .custom("border", "1px solid rgb(36, 90, 124)")
++                .custom("border-radius", "8px")
++                .custom("box-sizing", "border-box")
++                .custom("padding-inline", "10px 30px")
++
++            CSSRule(Pointer("\(customerSearchInput)::placeholder"))
++                .custom("color", "var(--tc-crystal-muted)")
++
++            CSSRule(Pointer(customerSearchResults))
++                .custom("background", "rgba(3, 17, 30, 0.65)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-radius", "10px")
++
++            CSSRule(Pointer("\(customerSearchResults) td > span"))
++                .custom("color", "var(--tc-crystal-muted) !important")
++
++            CSSRule(Pointer(customerSearchRow))
++                .custom("background", "linear-gradient(135deg, rgba(7, 31, 50, 0.78), rgba(7, 22, 37, 0.62)) !important")
++                .custom("border-radius", "9px")
++                .custom("padding", "7px 9px !important")
++                .custom("overflow-wrap", "anywhere")
++
++            CSSRule(Pointer("\(customerSearchRow)[aria-selected=\"true\"]"))
++                .custom("background", "linear-gradient(135deg, rgba(15, 53, 79, 0.92), rgba(8, 27, 46, 0.84)) !important")
++
++            CSSRule(Pointer("\(customerSearchRow) .\(TCTripBetaClass.uiTitle)"))
++                .custom("font-size", "15px")
++                .custom("margin", "0")
++
++            CSSRule(Pointer("\(customerSearchRow) .\(TCTripBetaClass.uiMinorTitle)"))
++                .custom("color", "var(--tc-crystal-muted)")
++
++            MediaRule(.screen.maxWidth(420.px)) {
++                CSSRule(Pointer(customerSearchToolbar))
++                    .custom("grid-template-columns", "minmax(0, 1fr)")
++                    .custom("justify-items", "stretch")
++
++                CSSRule(Pointer("\(customerSearchHeader) .\(TCTripBetaClass.titleText)"))
++                    .custom("font-size", "18px")
++            }
+         }
+ 
+         WebApp.current.addStylesheet {

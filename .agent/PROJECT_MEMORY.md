@@ -2,6 +2,10 @@
 
 Durable facts and current state for PWASkyline. Link to authority instead of duplicating rules.
 
+## U button icons
+
+- `ULargeButton` and `USmallButton` accept `.icon(Img)` in fluent chains. Icon replacement, sizing and reactive-title compatibility are owned by `Controls/UButtons.swift` and documented in [Swift Web architecture](architecture/SWIFWEB_APP_ARCHITECTURE.md).
+
 ## Product Identity
 
 - **Project**: PWASkyline.

@@ -1,0 +1,16 @@
+--- before/SearchCustomerView.swift
++++ after/SearchCustomerView.swift
+@@ -93,7 +93,12 @@
+         VPopUp(.fitContent(w: 560)) {
+ 
+             VTitle("Buscar Cliente", icon: "icon_user.png") {
+-                // TODO: Add discre "Crear Cuenta" button
++                USmallButton("Crear Cuenta")
++                    .fontSize(13.px)
++                    .opacity(0.8)
++                    .onClick {
++                        self.completeSearch(term: self.term.purgeSpaces, accounts: [])
++                    }
+             } onClose: {
+                 self.remove()
+             }

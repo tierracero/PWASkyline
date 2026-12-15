@@ -50,6 +50,7 @@ public final class VPopUp: Div {
     }
 
     private func configure() {
+        
         self.class(Class(TCTripBetaClass.popUp))
         panel.class(Class(TCTripBetaClass.popUpPanel))
 

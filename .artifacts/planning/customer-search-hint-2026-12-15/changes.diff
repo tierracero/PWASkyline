@@ -1,0 +1,14 @@
+--- before/SearchCustomerView.swift
++++ after/SearchCustomerView.swift
+@@ -93,9 +93,9 @@
+ 
+                         Div {
+ 
+-                            Table().noResult(label: "")
++                            Table().noResult(label: "Buscar cliente, usa flechas ⬆️ ⬇️ y ENTER para navegar")
+ 
+-                            
++
+ 
+                         }
+                         .class(.roundDarkBlue)

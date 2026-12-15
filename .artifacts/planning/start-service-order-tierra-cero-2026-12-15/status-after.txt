@@ -1,0 +1,23 @@
+ M .agent/PROJECT_MEMORY.md
+ M .agent/SOURCE_MAP.md
+ M .agent/TASKS_ARCHIVE.md
+ M .agent/architecture/SWIFWEB_APP_ARCHITECTURE.md
+ M Sources/App/Extentions/Table.swift
+ M Sources/App/Functions/addToDom.swift
+ M Sources/App/Snippits/SearchCustomerView.swift
+ M Sources/App/Snippits/StartServiceOrder.swift
+ M Sources/App/TierraCeroCustomUI/Controls/UButtons.swift
+ M Sources/App/TierraCeroCustomUI/Layout/VTitle.swift
+ M Sources/App/TierraCeroCustomUI/Theme/TCCrystalSurfaceTheme.swift
+?? .artifacts/planning/customer-search-create-button-2026-12-15/
+?? .artifacts/planning/customer-search-dark-crystal-2026-12-15/
+?? .artifacts/planning/customer-search-hint-2026-12-15/
+?? .artifacts/planning/customer-search-keyboard-2026-12-15/
+?? .artifacts/planning/customer-search-loading-2026-12-15/
+?? .artifacts/planning/customer-search-results-2026-12-15/
+?? .artifacts/planning/customer-search-selected-glow-2026-12-15/
+?? .artifacts/planning/start-service-order-crystal-2026-12-15/
+?? .artifacts/planning/start-service-order-rewards-button-2026-12-15/
+?? .artifacts/planning/start-service-order-tierra-cero-2026-12-15/
+?? .artifacts/planning/u-button-icons-2026-12-15/
+?? Sources/Service/skyline/media/rewards-level-up.png

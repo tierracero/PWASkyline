@@ -1,0 +1,57 @@
+--- before/SearchCustomerView.swift
++++ after/SearchCustomerView.swift
+@@ -31,6 +31,8 @@
+     @State var term = ""
+     
+     @State var accounts: [CustAcctSearch] = []
++
++    private var pendingSearchRequests = 0
+ 
+     lazy var seachCustomerField = InputText(self.$term)
+         .placeholder("Ingrese teléfono")
+@@ -157,7 +159,11 @@
+                     return
+                 }
+ 
++                self.beginSearchLoading()
++
+                 searchAccount(term: term) { searchedTerm, accounts in
++
++                    self.endSearchLoading()
+ 
+                 guard term == counter else {
+                     return
+@@ -195,7 +201,10 @@
+ 
+         loadingView.show()
+ 
++        beginSearchLoading()
++
+         searchAccount(term: term) { term, resp in
++            self.endSearchLoading()
+             loadingView.hide()
+ 
+             self.callback(term, resp)
+@@ -205,8 +214,22 @@
+         
+     }
+     
++    private func beginSearchLoading() {
++        pendingSearchRequests += 1
++        seachCustomerField.class(.isLoading)
++    }
++
++    private func endSearchLoading() {
++        pendingSearchRequests = max(0, pendingSearchRequests - 1)
++        if pendingSearchRequests == 0 {
++            seachCustomerField.removeClass(.isLoading)
++        }
++    }
++
+     override func didRemoveFromDOM() {
+         super.didRemoveFromDOM()
++        pendingSearchRequests = 0
++        seachCustomerField.removeClass(.isLoading)
+         $term.removeAllListeners()
+     }
+ }

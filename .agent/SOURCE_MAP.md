@@ -32,6 +32,7 @@ Repository file map for PWASkyline.
 | `Sources/App/VirtualControlers/` | Shared non-visual controllers/caches, including centralized error-report lifecycle, IndexedDB bridge ownership, and browser speech-recognition callback/target routing. |
 | `Sources/App/Pages/` | Swift Web page definitions. |
 | `Sources/App/Snippits/` | Reusable UI snippets, forms, panels, print engines, and feature views. |
+| `Sources/App/Snippits/StartServiceOrder.swift` | New service order form, including the header rewards action and existing card enrollment flow. |
 | `Sources/App/Snippits/CustTaskAuthorizationView.swift` | Task inbox and personal settings popup, including existing PWA reminder controls and seven device-push frequency selectors |
 | `Sources/App/Snippits/CustTaskAuthRequestWaitView.swift`, `OrderView/OrderView.swift` | Approval waiting view and order charge/payment deletion permission checks; approved removals reload the order. |
 | `Sources/App/Snippits/AddChargeFormView.swift`, `AddServiceFormView.swift`, `BudgetSOCView.swift`, `ConfirmProductView.swift`, `ConfirmProductViewNew.swift` | Price override entry points; each uses its caller-provided order, sale, or inventory-merma authorization context. |
@@ -71,6 +72,7 @@ Repository file map for PWASkyline.
 | `Sources/Service/images/` | Copied image resources. |
 | `Sources/Service/skyline/` | Skyline static resource tree: CSS, JS, media, document icons, tutorial assets, and the `PWASkylineSpeech` browser bridge. |
 | `Sources/Service/skyline/media/workStartupOuterHUD.svg` | Transparent, non-interactive white/cyan HUD frame for the authenticated Work startup overlay only; referenced by `WorkViewControler.startupOverlay`. |
+| `Sources/Service/skyline/media/rewards-level-up.png` | Transparent Level Up star used by the new service order rewards button. |
 
 ## Web/WASI Bootstrap
 

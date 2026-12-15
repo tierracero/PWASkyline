@@ -1,0 +1,6 @@
+ M .agent/PROJECT_MEMORY.md
+ M .agent/TASKS_ARCHIVE.md
+ M .agent/architecture/SWIFWEB_APP_ARCHITECTURE.md
+ M Sources/App/Snippits/SearchCustomerView.swift
+ M Sources/App/TierraCeroCustomUI/Controls/UButtons.swift
+?? .artifacts/planning/u-button-icons-2026-12-15/

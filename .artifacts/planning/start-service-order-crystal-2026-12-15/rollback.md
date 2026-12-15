@@ -1,0 +1,1 @@
+Reversed only the last theme patch on request. All three source files match their pre-theme snapshots byte for byte. Rewards button and star verified present. Git worktree status reviewed. No build or tests run.

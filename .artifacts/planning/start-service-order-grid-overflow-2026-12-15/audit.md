@@ -1,0 +1,1 @@
+Scoped diff reviewed. Only StartServiceOrder body and columns receive sizing rules. Current form column order, padding override, button placement and callbacks preserved. git diff --check passed. No build/tests or live browser verification performed. Pasted DevTools height override is absent from source. Tall content remains scrollable by design.

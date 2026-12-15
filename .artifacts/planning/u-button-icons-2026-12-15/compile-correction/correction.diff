@@ -1,0 +1,28 @@
+--- before/UButtons.swift
++++ after/UButtons.swift
+@@ -3,6 +3,7 @@
+ //
+ 
+ import Foundation
++import JavaScriptKit
+ import Web
+ 
+ public final class USmallButton: Button {
+@@ -51,14 +52,14 @@
+     #if arch(wasm32)
+     // Web updates a button's first text node for state-bound titles. Keep that
+     // node ahead of the image, including when the initial title is empty.
+-    let firstChild = button.domElement.firstChild
++    let firstChild: JSValue = button.domElement.firstChild
+     if firstChild.isNull || firstChild.isUndefined || firstChild.nodeType.number != 3 {
+-        let document = button.domElement.ownerDocument
++        let document: JSValue = button.domElement.ownerDocument
+         if let title = document.createTextNode.function?.callAsFunction(optionalThis: document.object, "") {
+             button.domElement.insertBefore.function?.callAsFunction(
+                 optionalThis: button.domElement.object,
+                 title,
+-                firstChild.isUndefined ? .null : firstChild
++                firstChild.isUndefined ? JSValue.null : firstChild
+             )
+         }
+     }

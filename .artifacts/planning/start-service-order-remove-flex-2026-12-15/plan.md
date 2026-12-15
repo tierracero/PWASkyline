@@ -1,0 +1,1 @@
+Reviewed plan. SWWEB-002. Remove only display:flex from the StartServiceOrder popup panel rule as requested. Preserve other declarations. Audit exact replacement and whitespace. No build or tests needed for this single declaration edit.

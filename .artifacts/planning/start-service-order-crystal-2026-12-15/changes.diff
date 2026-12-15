@@ -1,0 +1,338 @@
+--- before/StartServiceOrder.swift
++++ after/StartServiceOrder.swift
+@@ -490,7 +490,7 @@
+     
+     lazy var tag1Label = Label(configServiceTags.tag1Name)
+         .fontSize(self.$selectEquipmentField.map{ $0 == "tag1" ? 18.px : 14.px })
+-        .color(self.$selectEquipmentField.map{ $0 == "tag1" ? .black : .gray })
++        .color(self.$selectEquipmentField.map{ $0 == "tag1" ? .lightBlueText : .lightGray })
+         .float(.left)
+     
+     lazy var tag1 = InputText(self.$_tag1)
+@@ -569,7 +569,7 @@
+     
+     lazy var tag2Label = Label(configServiceTags.tag2Name)
+         .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
+-        .color(self.$selectEquipmentField.map{ $0 == "tag2" ? .black : .gray })
++        .color(self.$selectEquipmentField.map{ $0 == "tag2" ? .lightBlueText : .lightGray })
+         .float(.left)
+ 
+     lazy var tag2 = InputText(self.$_tag2)
+@@ -650,7 +650,7 @@
+     
+     lazy var tag3Label = Label(configServiceTags.tag3Name)
+         .fontSize(self.$selectEquipmentField.map{ $0 == "tag3" ? 18.px : 14.px })
+-        .color(self.$selectEquipmentField.map{ $0 == "tag3" ? .black : .gray })
++        .color(self.$selectEquipmentField.map{ $0 == "tag3" ? .lightBlueText : .lightGray })
+         .float(.left)
+     
+     lazy var tag3 = InputText(self.$_tag3)
+@@ -877,7 +877,7 @@
+                 Div().clear(.both)
+ 
+             }
+-            .paddingBottom(7.px)
++            .class(Class(TCCrystalSurfaceClass.startOrderHeader))
+ 
+             Div {
+                 
+@@ -1554,13 +1554,9 @@
+                 .hidden(self.$requierServiceAddress.map{!$0})
+                 
+             }
+-            .custom("height", "calc(100% - 35px)")
+-            .custom("width", "calc(33% - 7px)")
+-            .marginRight(7.px)
+-            .overflow(.auto)
+-            .float(.left)
+-            
+-            // Charges, Rewards and Equipments
++            .class(Class(TCCrystalSurfaceClass.startOrderSection))
++
++            // Charges, payments and equipment
+             Div{
+                 
+                 // Charges and Payments
+@@ -1578,7 +1574,7 @@
+                         Div{
+                             self.chargesTable
+                         }
+-                        .class(.roundGrayBlackDark)
++                        .class(.roundGrayBlackDark, Class(TCCrystalSurfaceClass.startOrderCharges))
+                         .height(200.px)
+                         .paddingTop( 3.px)
+                         .overflow(.auto)
+@@ -1634,11 +1630,7 @@
+                     }
+                     .overflow(.auto)
+                 }
+-                .custom("width", "calc(50% - 12px)")
+-                .height(100.percent)
+-                .marginRight(7.px)
+-                .overflow(.auto)
+-                .float(.left)
++                .class(Class(TCCrystalSurfaceClass.startOrderSection))
+                 
+                 // Equipments
+                 
+@@ -1657,7 +1649,7 @@
+                         /// `idTag1`
+                         Div(configServiceTags.idTagName)
+                             .fontSize(self.$selectEquipmentField.map{ $0 == "idTag1" ? 18.px : 14.px })
+-                            .color(self.$selectEquipmentField.map{ $0 == "idTag1" ? .black : .gray })
++                            .color(self.$selectEquipmentField.map{ $0 == "idTag1" ? .lightBlueText : .lightGray })
+                         
+                         Div().class(.clear)
+                         
+@@ -1669,7 +1661,7 @@
+                         Div{
+                             Div(configServiceTags.secondIDTagName)
+                                 .fontSize(self.$selectEquipmentField.map{ $0 == "idTag2" ? 18.px : 14.px })
+-                                .color(self.$selectEquipmentField.map{ $0 == "idTag2" ? .black : .gray })
++                                .color(self.$selectEquipmentField.map{ $0 == "idTag2" ? .lightBlueText : .lightGray })
+                                 .float(.right)
+                                
+                             self.idTag2
+@@ -2123,7 +2115,7 @@
+                         Div{
+                             Label(configServiceTags.tag4Name)
+                                 .float(.right)
+-                                .color(self.$selectEquipmentField.map{ $0 == "tag4" ? .black : .gray })
++                                .color(self.$selectEquipmentField.map{ $0 == "tag4" ? .lightBlueText : .lightGray })
+                                 .fontSize(self.$selectEquipmentField.map{ $0 == "tag4" ? 18.px : 14.px })
+ 
+                             Div().class(.clear)
+@@ -2135,7 +2127,7 @@
+                         Div{
+                             Label(configServiceTags.tag5Name)
+                                 .float(.right)
+-                                .color(self.$selectEquipmentField.map{ $0 == "tag5" ? .black : .gray })
++                                .color(self.$selectEquipmentField.map{ $0 == "tag5" ? .lightBlueText : .lightGray })
+                                 .fontSize(self.$selectEquipmentField.map{ $0 == "tag5" ? 18.px : 14.px })
+ 
+                             Div().class(.clear)
+@@ -2147,7 +2139,7 @@
+                         Div{
+                             Label(configServiceTags.tag6Name)
+                                 .float(.right)
+-                                .color(self.$selectEquipmentField.map{ $0 == "tag6" ? .black : .gray })
++                                .color(self.$selectEquipmentField.map{ $0 == "tag6" ? .lightBlueText : .lightGray })
+                                 .fontSize(self.$selectEquipmentField.map{ $0 == "tag6" ? 18.px : 14.px })
+ 
+                             Div().class(.clear)
+@@ -2484,41 +2476,28 @@
+                         }
+                          
+                     }
+-                    .padding(all: 7.px)
+-                }
+-                .custom("width", "calc(50% - 0px)")
+-                .height(100.percent)
+-                .overflow(.auto)
+-                .float(.left)
++                }
++                .class(Class(TCCrystalSurfaceClass.startOrderSection))
+             
+                 Div{
+                     Div("Crear Orden")
+                         .fontSize(18.px)
+-                        .class(.uibutton)
++                        .class(.uibutton, Class(TCCrystalSurfaceClass.goodButton))
+                         .onClick{ _, event in
+                             self.createOrder()
+                             event.preventDefault()
+                             
+                         }
+                 }
+-                .border(width: .thin, style: .solid, color: .white)
+-                .backgroundColor(h: 0, s: 0, l: 0, a: 0.5)
+-                .padding(v: 7.px, h: 12.px)
+-                .borderRadius(all: 12.px)
+-                .paddingBottom(7.px)
+-                .position(.fixed)
+-                .bottom(25.px)
+-                .right(25.px)
+-                
+-            }
+-            .custom("height", "calc(100% - 35px)")
+-            .width(66.percent)
+-            .float(.left)
+-            
+-        }
++                .class(Class(TCCrystalSurfaceClass.startOrderActions))
++
++            }
++            .class(Class(TCCrystalSurfaceClass.startOrderDetails))
++
++        }
++        .class(Class(TCCrystalSurfaceClass.startOrderShell))
+         .custom("height", "calc(100% - 85px)")
+-        .custom("left", "calc(5% - 12px)")
+-        .backgroundColor(.grayBlack)
++        .left(5.percent)
+         .borderRadius(all: 24.px)
+         .padding(all: 12.px)
+         .position(.absolute)
+@@ -2542,6 +2521,8 @@
+         width(100.percent)
+         left(0.px)
+         top(0.px)
++
++        TCCrystalSurfaceTheme.apply(to: self, variant: .startServiceOrder)
+         
+         switch custAcct.type {
+         case .personal:
+--- before/TCCrystalSurfaceTheme.swift
++++ after/TCCrystalSurfaceTheme.swift
+@@ -19,6 +19,7 @@
+     case highPriorityNote
+     case historyTripProcessing
+     case productAudit
++    case startServiceOrder
+     case trip
+     case taskRequest
+ 
+@@ -50,6 +51,8 @@
+             return TCCrystalSurfaceClass.historyTripProcessing
+         case .productAudit:
+             return TCCrystalSurfaceClass.productAudit
++        case .startServiceOrder:
++            return TCCrystalSurfaceClass.startServiceOrder
+         case .trip:
+             return TCCrystalSurfaceClass.trip
+         case .taskRequest:
+@@ -100,6 +103,13 @@
+     static let customerCreation = "tc-crystal-customer-creation"
+     static let customerLookup = "tc-crystal-customer-lookup"
+     static let customerSearch = "tc-crystal-customer-search"
++    static let startServiceOrder = "tc-crystal-start-service-order"
++    static let startOrderShell = "tc-start-order-shell"
++    static let startOrderHeader = "tc-start-order-header"
++    static let startOrderSection = "tc-start-order-section"
++    static let startOrderDetails = "tc-start-order-details"
++    static let startOrderCharges = "tc-start-order-charges"
++    static let startOrderActions = "tc-start-order-actions"
+     static let customerLookupPanel = "tc-crystal-customer-lookup-panel"
+     static let customerLookupBody = "tc-crystal-customer-lookup-body"
+     static let customerLookupToolbar = "tc-crystal-customer-lookup-toolbar"
+@@ -218,7 +228,15 @@
+         let customerDataPanel = "\(customerForms) .\(TCCrystalSurfaceClass.customerDataPanel)"
+         let customerSearchRoot = "\(root).\(TCCrystalSurfaceClass.customerSearch)"
+         let customerLookupRoot = "\(root).\(TCCrystalSurfaceClass.customerLookup)"
+-        let goodButton = "\(customerSearchRoot) .\(TCCrystalSurfaceClass.goodButton)"
++        let startOrderRoot = "\(root).\(TCCrystalSurfaceClass.startServiceOrder)"
++        let startOrderShell = "\(startOrderRoot) .\(TCCrystalSurfaceClass.startOrderShell)"
++        let startOrderHeader = "\(startOrderShell) > .\(TCCrystalSurfaceClass.startOrderHeader)"
++        let startOrderSection = "\(startOrderShell) .\(TCCrystalSurfaceClass.startOrderSection)"
++        let startOrderDetails = "\(startOrderShell) > .\(TCCrystalSurfaceClass.startOrderDetails)"
++        let startOrderActions = "\(startOrderDetails) > .\(TCCrystalSurfaceClass.startOrderActions)"
++        let startOrderFields = "\(startOrderShell) :is(input:not([type=checkbox], [type=radio], [type=file]), select, textarea)"
++        let defaultFieldsRoot = "\(root):where(:not(.\(TCCrystalSurfaceClass.startServiceOrder)))"
++        let goodButton = ":is(\(customerSearchRoot), \(startOrderRoot)) .\(TCCrystalSurfaceClass.goodButton)"
+         let highPriorityRoot = "\(root).\(TCCrystalSurfaceClass.highPriorityNote)"
+         let historyTripProcessingRoot = "\(root).\(TCCrystalSurfaceClass.historyTripProcessing)"
+         let tripRoot = "\(root).\(TCCrystalSurfaceClass.trip)"
+@@ -276,7 +294,7 @@
+                 .custom("border-color", "var(--tc-crystal-blue) !important")
+                 .custom("box-shadow", "inset 0 0 0 1px var(--tc-crystal-blue), 0 0 8px color-mix(in srgb, var(--tc-crystal-blue) 65%, transparent), 0 0 16px color-mix(in srgb, var(--tc-crystal-blue) 30%, transparent)")
+ 
+-            CSSRule(Pointer("\(root) input, \(root) select, \(root) textarea"))
++            CSSRule(Pointer("\(defaultFieldsRoot) input, \(defaultFieldsRoot) select, \(defaultFieldsRoot) textarea"))
+                 .custom("background", "rgba(2, 16, 29, 0.76) !important")
+                 .custom("border-color", "rgba(106, 178, 221, 0.3) !important")
+                 .custom("color", "var(--tc-crystal-ink) !important")
+@@ -314,6 +332,83 @@
+                 .custom("border-color", "#49b9f5 !important")
+                 .custom("box-shadow", "0 12px 30px rgba(0, 0, 0, 0.32), 0 0 18px rgba(73, 185, 245, 0.16)")
+                 .custom("transform", "translateY(-1px)")
++        }
++
++        WebApp.current.addStylesheet {
++            CSSRule(Pointer(startOrderShell))
++                .custom("display", "grid")
++                .custom("grid-template-columns", "minmax(0, 1fr) minmax(0, 2fr)")
++                .custom("grid-template-rows", "auto minmax(0, 1fr)")
++                .custom("gap", "12px")
++                .custom("box-sizing", "border-box")
++                .custom("background", "linear-gradient(145deg, rgba(18, 42, 63, 0.78), rgba(7, 17, 29, 0.6))")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("box-shadow", "0 22px 65px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06)")
++                .custom("backdrop-filter", "blur(14px) saturate(115%)")
++                .custom("-webkit-backdrop-filter", "blur(14px) saturate(115%)")
++                .custom("color", "var(--tc-crystal-ink)")
++
++            CSSRule(Pointer(startOrderHeader))
++                .custom("grid-column", "1 / -1")
++                .custom("padding", "8px 12px")
++                .custom("background", "rgb(37, 44, 59)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-radius", "12px")
++
++            CSSRule(Pointer("\(startOrderHeader) > h2, \(startOrderSection) h3"))
++                .custom("margin-top", "0")
++
++            CSSRule(Pointer(startOrderSection))
++                .custom("min-width", "0")
++                .custom("min-height", "0")
++                .custom("overflow", "auto")
++                .custom("padding", "10px")
++                .custom("background", "rgba(19, 29, 42, 0.68)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-radius", "12px")
++
++            CSSRule(Pointer(startOrderDetails))
++                .custom("display", "grid")
++                .custom("grid-template-columns", "minmax(0, 1fr) minmax(0, 1.15fr)")
++                .custom("grid-template-rows", "minmax(0, 1fr) auto")
++                .custom("min-width", "0")
++                .custom("min-height", "0")
++                .custom("gap", "12px")
++
++            CSSRule(Pointer("\(startOrderShell) .\(TCCrystalSurfaceClass.startOrderCharges)"))
++                .custom("background", "rgba(3, 17, 30, 0.68)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("margin-bottom", "7px")
++
++            CSSRule(Pointer(startOrderActions))
++                .custom("grid-column", "1 / -1")
++                .custom("display", "flex")
++                .custom("justify-content", "flex-end")
++
++            // Keep the background images used for validation and loading.
++            CSSRule(Pointer(startOrderFields))
++                .custom("color", "var(--tc-crystal-ink) !important")
++                .custom("background-color", "rgb(6, 25, 42) !important")
++                .custom("border", "1px solid rgb(36, 90, 124) !important")
++                .custom("border-radius", "7px")
++                .custom("box-sizing", "border-box")
++
++            CSSRule(Pointer("\(startOrderFields):focus"))
++                .custom("border-color", "var(--tc-crystal-blue) !important")
++
++            MediaRule(.screen.maxWidth(900.px)) {
++                CSSRule(Pointer(startOrderShell))
++                    .custom("display", "flex")
++                    .custom("flex-direction", "column")
++                    .custom("overflow", "auto")
++
++                CSSRule(Pointer("\(startOrderHeader), \(startOrderSection), \(startOrderDetails)"))
++                    .custom("flex-shrink", "0")
++
++                CSSRule(Pointer(startOrderDetails))
++                    .custom("grid-template-columns", "minmax(0, 1fr)")
++                    .custom("grid-template-rows", "auto")
++            }
+         }
+ 
+         WebApp.current.addStylesheet {
+--- before/addToDom.swift
++++ after/addToDom.swift
+@@ -229,7 +229,7 @@
+     if case .standard = presentation {
+         if view is SearchCustomerView || view is SearchSubCustomerView || view is CreateNewCusomerView ||
+             view is CreateNewCustomerDataView || view is ManageSubCustomerAccountView ||
+-            view is ManualAddressSearch || view is ConfirmAdddressLocationView {
++            view is ManualAddressSearch || view is ConfirmAdddressLocationView || view is StartServiceOrder {
+             resolvedPresentation = .glass
+         }
+     }

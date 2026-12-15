@@ -1,0 +1,24 @@
+--- 
++++ 
+@@ -349,12 +349,21 @@
+             CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.titleActions)"))
+                 .custom("flex-wrap", "wrap")
+ 
++            // Flex owns the remaining height. Keep tall form content inside this scrollport.
+             CSSRule(Pointer(startOrderBody))
+                 .custom("height", "auto")
+                 .custom("flex", "1 1 0")
+                 .custom("min-height", "0")
++                .custom("min-width", "0")
++                .custom("grid-auto-rows", "max-content")
++                .custom("align-items", "start")
++                .custom("overflow", "auto")
+                 .custom("padding", "0 12px")
+                 .custom("background", "transparent")
++
++            CSSRule(Pointer(startOrderColumns))
++                .custom("min-height", "0")
++                .custom("min-width", "0")
+ 
+             CSSRule(Pointer(startOrderCards))
+                 .custom("min-height", "0")

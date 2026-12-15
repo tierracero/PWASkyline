@@ -19,6 +19,7 @@ enum TCCrystalSurfaceVariant {
     case highPriorityNote
     case historyTripProcessing
     case productAudit
+    case startServiceOrder
     case trip
     case taskRequest
 
@@ -50,6 +51,8 @@ enum TCCrystalSurfaceVariant {
             return TCCrystalSurfaceClass.historyTripProcessing
         case .productAudit:
             return TCCrystalSurfaceClass.productAudit
+        case .startServiceOrder:
+            return TCCrystalSurfaceClass.startServiceOrder
         case .trip:
             return TCCrystalSurfaceClass.trip
         case .taskRequest:
@@ -100,6 +103,9 @@ enum TCCrystalSurfaceClass {
     static let customerCreation = "tc-crystal-customer-creation"
     static let customerLookup = "tc-crystal-customer-lookup"
     static let customerSearch = "tc-crystal-customer-search"
+    static let startServiceOrder = "tc-crystal-start-service-order"
+    static let startServiceOrderActions = "tc-start-service-order-actions"
+    static let startServiceOrderChargeActions = "tc-start-service-order-charge-actions"
     static let customerLookupPanel = "tc-crystal-customer-lookup-panel"
     static let customerLookupBody = "tc-crystal-customer-lookup-body"
     static let customerLookupToolbar = "tc-crystal-customer-lookup-toolbar"
@@ -218,7 +224,14 @@ enum TCCrystalSurfaceTheme {
         let customerDataPanel = "\(customerForms) .\(TCCrystalSurfaceClass.customerDataPanel)"
         let customerSearchRoot = "\(root).\(TCCrystalSurfaceClass.customerSearch)"
         let customerLookupRoot = "\(root).\(TCCrystalSurfaceClass.customerLookup)"
-        let goodButton = "\(customerSearchRoot) .\(TCCrystalSurfaceClass.goodButton)"
+        let startOrder = "\(root).\(TCCrystalSurfaceClass.startServiceOrder)"
+        let startOrderPanel = "\(startOrder) .\(TCTripBetaClass.popUpPanel)"
+        let startOrderTitle = "\(startOrderPanel) > .\(TCTripBetaClass.title)"
+        let startOrderBody = "\(startOrderPanel) > .\(TCTripBetaClass.bodyGrid)"
+        let startOrderColumns = "\(startOrderBody) > .\(TCTripBetaClass.gridOneThird)"
+        let startOrderCards = "\(startOrderColumns) > .\(TCTripBetaClass.box)"
+        let goodButton = ":is(\(customerSearchRoot), \(startOrder)) .\(TCCrystalSurfaceClass.goodButton)"
+        let defaultInputRoot = "\(root):where(:not(.\(TCCrystalSurfaceClass.startServiceOrder)))"
         let highPriorityRoot = "\(root).\(TCCrystalSurfaceClass.highPriorityNote)"
         let historyTripProcessingRoot = "\(root).\(TCCrystalSurfaceClass.historyTripProcessing)"
         let tripRoot = "\(root).\(TCCrystalSurfaceClass.trip)"
@@ -272,7 +285,11 @@ enum TCCrystalSurfaceTheme {
                 .custom("backdrop-filter", "blur(14px)")
                 .custom("-webkit-backdrop-filter", "blur(14px)")
 
-            CSSRule(Pointer("\(root) input, \(root) select, \(root) textarea"))
+            CSSRule(Pointer("\(customerSearchRoot) .\(TCTripBetaClass.box)[role=\"option\"][aria-selected=\"true\"]"))
+                .custom("border-color", "var(--tc-crystal-blue) !important")
+                .custom("box-shadow", "inset 0 0 0 1px var(--tc-crystal-blue), 0 0 8px color-mix(in srgb, var(--tc-crystal-blue) 65%, transparent), 0 0 16px color-mix(in srgb, var(--tc-crystal-blue) 30%, transparent)")
+
+            CSSRule(Pointer("\(defaultInputRoot) input, \(root) select, \(root) textarea"))
                 .custom("background", "rgba(2, 16, 29, 0.76) !important")
                 .custom("border-color", "rgba(106, 178, 221, 0.3) !important")
                 .custom("color", "var(--tc-crystal-ink) !important")
@@ -310,6 +327,88 @@ enum TCCrystalSurfaceTheme {
                 .custom("border-color", "#49b9f5 !important")
                 .custom("box-shadow", "0 12px 30px rgba(0, 0, 0, 0.32), 0 0 18px rgba(73, 185, 245, 0.16)")
                 .custom("transform", "translateY(-1px)")
+        }
+
+        WebApp.current.addStylesheet {
+            CSSRule(Pointer(startOrderPanel))
+                .custom("flex-direction", "column")
+                // .custom("gap", "12px")
+                .custom("padding", "0")
+                .custom("--tc-beta-surface-raised", "transparent")
+                .custom("background", "linear-gradient(145deg, rgba(7, 36, 60, 0.78) 0%, rgba(3, 18, 34, 0.60) 72%) !important")
+
+            CSSRule(Pointer(startOrderTitle))
+                .custom("background", "rgb(5, 23, 39) !important")
+                .custom("border-bottom", "1px solid var(--tc-crystal-border)")
+                .custom("flex-shrink", "0")
+
+            CSSRule(Pointer("\(startOrderCards) h3"))
+                .custom("color", "var(--tc-crystal-blue)")
+
+            CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.titleActions)"))
+                .custom("flex-wrap", "wrap")
+
+            // Flex owns the remaining height. Keep tall form content inside this scrollport.
+            CSSRule(Pointer(startOrderBody))
+                .custom("height", "auto")
+                .custom("flex", "1 1 0")
+                .custom("min-height", "0")
+                .custom("min-width", "0")
+                .custom("grid-auto-rows", "max-content")
+                .custom("align-items", "start")
+                .custom("overflow", "auto")
+                .custom("padding", "0 12px")
+                .custom("background", "transparent")
+
+            CSSRule(Pointer(startOrderColumns))
+                .custom("min-height", "0")
+                .custom("min-width", "0")
+
+            CSSRule(Pointer(startOrderCards))
+                .custom("min-height", "0")
+                .custom("padding", "12px")
+                .custom("border", "1px solid var(--tc-crystal-border)")
+                .custom("background", "linear-gradient(145deg, rgba(9, 39, 61, 0.64), rgba(3, 19, 33, 0.52)) !important")
+
+            CSSRule(Pointer("\(startOrderCards) .oneLineText"))
+                .custom("max-width", "100%")
+
+            CSSRule(Pointer("\(startOrderPanel) > .\(TCCrystalSurfaceClass.startServiceOrderActions)"))
+                .custom("display", "flex")
+                .custom("justify-content", "flex-end")
+                .custom("padding", "0 12px 12px")
+                .custom("flex-shrink", "0")
+
+            CSSRule(Pointer("\(startOrderCards) .\(TCCrystalSurfaceClass.startServiceOrderChargeActions) .\(TCTripBetaClass.uiSmallButton)"))
+                .custom("background", "rgb(18, 46, 68)")
+                .custom("color", "var(--tc-crystal-ink)")
+                .custom("border", "1px solid var(--tc-crystal-border)")
+
+            // Use a color layer so loading and validation icons keep their background images.
+            CSSRule(Pointer("\(startOrder) input:not([type=\"checkbox\"], [type=\"radio\"], [type=\"file\"]), \(startOrder) select, \(startOrder) textarea"))
+                .custom("color", "var(--tc-crystal-ink) !important")
+                .custom("background-color", "rgba(4, 22, 37, 0.86) !important")
+                .custom("border-color", "rgb(36, 90, 124) !important")
+                .custom("box-sizing", "border-box")
+
+            MediaRule(.screen.maxWidth(900.px)) {
+                CSSRule(Pointer(startOrderColumns))
+                    .custom("grid-column", "1 / -1")
+            }
+
+            MediaRule(.screen.maxWidth(600.px)) {
+                CSSRule(Pointer(startOrderTitle))
+                    .custom("grid-template-columns", "minmax(0, 1fr) auto")
+
+                CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.titleActions)"))
+                    .custom("grid-row", "2")
+                    .custom("grid-column", "1 / -1")
+                    .custom("justify-content", "flex-start")
+
+                CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.close)"))
+                    .custom("grid-row", "1")
+                    .custom("grid-column", "2")
+            }
         }
 
         WebApp.current.addStylesheet {

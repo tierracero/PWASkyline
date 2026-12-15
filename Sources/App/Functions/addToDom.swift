@@ -229,7 +229,7 @@ func addToDom(
     if case .standard = presentation {
         if view is SearchCustomerView || view is SearchSubCustomerView || view is CreateNewCusomerView ||
             view is CreateNewCustomerDataView || view is ManageSubCustomerAccountView ||
-            view is ManualAddressSearch || view is ConfirmAdddressLocationView {
+            view is ManualAddressSearch || view is ConfirmAdddressLocationView || view is StartServiceOrder {
             resolvedPresentation = .glass
         }
     }

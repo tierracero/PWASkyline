@@ -19,6 +19,7 @@ public final class VTitle: Div {
     public init<U>(
         _ title: U,
         icon: String? = nil,
+        closeButtonId: Id? = nil,
         @DOM actions: @escaping DOM.Block,
         onClose: (() -> Void)? = nil
     ) where U: UniValue, U.UniValue == String {
@@ -28,6 +29,9 @@ public final class VTitle: Div {
 
         _ = titleView.innerText(title)
         actionsView.parseDOMItem(actions().domContentItem)
+        if let closeButtonId {
+            closeButton.id(closeButtonId)
+        }
         configure()
     }
 

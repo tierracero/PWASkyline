@@ -1,0 +1,9 @@
+# SearchCustomerView arrow-key selection
+
+Reviewed scope: SearchCustomerView.swift, UI architecture verified fact, task archive. IDs SWWEB-001/002/003. Preserve the user's current row layout, search validation/debounce/loading logic, callback contract and manual Buscar action. No API/theme/dependency/generated changes.
+
+Use one optional highlighted-account UUID, initialized to the first current match when accounts changes and cleared for empty/replaced results. Handle ArrowUp/ArrowDown in keydown, clamp at list boundaries, preserve input focus, prevent default scrolling. Enter/NumpadEnter selects the highlighted current account; without matches keep current manual search behavior. Ignore composing events and repeated Enter. Replace the field's old Enter keyup handler to prevent duplicate activation. Focused result cards retain Enter/Space selection and gain matching arrow handling.
+
+Retain a current-row registry and a named lazy scroll container. Highlight with state-bound background and border, preserving normal slate style and using centralized lightBlueText plus explicit RGB #252c3b selection surface. Input combobox/listbox/option aria relationships track expanded and selected/active IDs. Scroll only the result container using measured row/list bounds and scrollTop. No new JavaScript dynamic-member locals or global selectors. Clear current rows/highlight/listeners during teardown.
+
+Review installed keyboard event properties and state-bound style APIs before editing. Audit empty/first/last/reset/selection paths, callback one-shot behavior, ARIA/current-row identities, scroll arithmetic, source/diff/whitespace and preservation hashes. No build/test/compiler commands without separate explicit confirmation; source-only verification and live browser limitation must be reported.

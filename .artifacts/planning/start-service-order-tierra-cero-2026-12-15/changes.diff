@@ -1,0 +1,3447 @@
+--- before/StartServiceOrder.swift
++++ after/StartServiceOrder.swift
+@@ -490,7 +490,7 @@
+     
+     lazy var tag1Label = Label(configServiceTags.tag1Name)
+         .fontSize(self.$selectEquipmentField.map{ $0 == "tag1" ? 18.px : 14.px })
+-        .color(self.$selectEquipmentField.map{ $0 == "tag1" ? .black : .gray })
++        .color(self.$selectEquipmentField.map{ $0 == "tag1" ? .lightBlueText : .lightGray })
+         .float(.left)
+     
+     lazy var tag1 = InputText(self.$_tag1)
+@@ -569,7 +569,7 @@
+     
+     lazy var tag2Label = Label(configServiceTags.tag2Name)
+         .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
+-        .color(self.$selectEquipmentField.map{ $0 == "tag2" ? .black : .gray })
++        .color(self.$selectEquipmentField.map{ $0 == "tag2" ? .lightBlueText : .lightGray })
+         .float(.left)
+ 
+     lazy var tag2 = InputText(self.$_tag2)
+@@ -650,7 +650,7 @@
+     
+     lazy var tag3Label = Label(configServiceTags.tag3Name)
+         .fontSize(self.$selectEquipmentField.map{ $0 == "tag3" ? 18.px : 14.px })
+-        .color(self.$selectEquipmentField.map{ $0 == "tag3" ? .black : .gray })
++        .color(self.$selectEquipmentField.map{ $0 == "tag3" ? .lightBlueText : .lightGray })
+         .float(.left)
+     
+     lazy var tag3 = InputText(self.$_tag3)
+@@ -819,29 +819,8 @@
+         .hidden(true)
+ 
+     @DOM override var body: DOM.Content {
+-        
+-        Div{
+-            
+-            /// Header
+-            Div {
+-                
+-                Img()
+-                    .closeButton(.uiView2)
+-                    .onClick {
+-                        addToDom(ConfirmationView(
+-                            type: .yesNo,
+-                            title: "Confirme Salida",
+-                            message: "¿Quiere salir? Se perderan todos los datos.",
+-                            callback: { resp, _ in
+-                                if resp {
+-                                    //$keyUp.removeAllListeners() CKME
+-                                    _ = JSObject.global.deinitiateCanvas!()
+-                                    self.remove()
+-                                }
+-                            })
+-                        )
+-                    }
+-                
++        VPopUp(.custome(w: 1440, h: 900)) {
++            VTitle("Crear Nueva Orden", icon: "icon_request.png", closeButtonId: Id(CrossButtonIdName.uiView2.rawValue)) {
+                 if configStoreProcessing.rewardsPrograme != nil {
+                     self.rewardsButton
+                 }
+@@ -858,7 +837,7 @@
+                     }
+ 
+                     Div{
+-                        
++
+                         self.customeScriptSelect
+ 
+                         Div("Subir")
+@@ -870,1673 +849,1605 @@
+                 .marginRight(7.px)
+                 .float(.right)
+                 .hidden(self.$customeScripts.map{ $0.isEmpty })
+-                
+-                H2("Crear Nueva Orden")
+-                    .color(.lightBlueText)
+-
+-                Div().clear(.both)
+-
+-            }
+-            .paddingBottom(7.px)
++            } onClose: {
++                addToDom(ConfirmationView(
++                    type: .yesNo,
++                    title: "Confirme Salida",
++                    message: "¿Quiere salir? Se perderan todos los datos.",
++                    callback: { resp, _ in
++                        if resp {
++                            _ = JSObject.global.deinitiateCanvas!()
++                            self.remove()
++                        }
++                    })
++                )
++            }
++
++            VBodyGrid {
++                VGrid(.oneThird) { self.customerPanel() }
++                VGrid(.oneThird) { self.chargesPanel() }
++                VGrid(.oneThird) { self.equipmentPanel() }
++            }
++            .onClick {
++                Dispatch.asyncAfter(0.1) {
++                    self.tag1ResultsView.hidden(true)
++                    self.tag2ResultsView.hidden(true)
++                    self.tag3ResultsView.hidden(true)
++                }
++            }
+ 
+             Div {
+-                
+-                /// Account number && Account Data
++                ULargeButton("Crear Orden")
++                    .attribute("type", "button")
++                    .class(Class(TCCrystalSurfaceClass.goodButton))
++                    .onClick { self.createOrder() }
++            }
++            .class(Class(TCCrystalSurfaceClass.startServiceOrderActions))
++        }
++        .custom("background", "transparent !important")
++        .custom("backdrop-filter", "none !important")
++        .custom("-webkit-backdrop-filter", "none !important")
++    }
++
++    private func customerPanel() -> VBox {
++        VBox(.raised) {
++            /// Account number && Account Data
++            Div{
++
++                /// Account number
+                 Div{
+-                    
+-                    /// Account number
++
++                    Label("Cuenta")
++                        .color(.gray)
++                        .fontSize(16.px)
++
++                    Div().class(.clear)
++                    Strong(self.custAcct.folio)
++                    .color(.white)
++
++                    Div().class(.clear)
++
++                }
++                .width(33.percent)
++                .float(.left)
++
++                /// Account Data
++                Div{
++
++                    Label("Tipo de Cuenta")
++                        .color(.gray)
++                        .fontSize(16.px)
++
++                    Div().class(.clear)
++
+                     Div{
+-                        
+-                        Label("Cuenta")
++                        Strong("\(self.custAcct.costType.description) | \(self.custAcct.type.description)")
++                        .color(.white)
++                    }
++                    .class(.oneLineText)
++
++                    Div().class(.clear)
++                }
++                .width(66.percent)
++                .float(.left)
++
++            }
++
++            Div().clear(.both)
++
++            Div{
++
++                if self.custAcct.type == .personal {
++
++                    // Account Contact
++                    Div {
++
++                        Label("Nombre del Clientes")
+                             .color(.gray)
+                             .fontSize(16.px)
+-                        
++
+                         Div().class(.clear)
+-                        Strong(self.custAcct.folio)
++
++                        Strong("\(self.custAcct.firstName) \(self.custAcct.lastName)")
+                         .color(.white)
+-                        
++
+                         Div().class(.clear)
+-                        
+-                    }
+-                    .width(33.percent)
++
++
++                    }
++                    .width(50.percent)
+                     .float(.left)
+-                    
+-                    /// Account Data
+-                    Div{
+-                        
+-                        Label("Tipo de Cuenta")
++                }
++                else{
++
++                    /// Account Contact
++                    Div {
++
++                        Label("Nombre dela empresa")
+                             .color(.gray)
+                             .fontSize(16.px)
+-                        
++
+                         Div().class(.clear)
+-                        
+-                        Div{
+-                            Strong("\(self.custAcct.costType.description) | \(self.custAcct.type.description)")
+-                            .color(.white)
+-                        }
+-                        .class(.oneLineText)
++
++                        Strong(self.custAcct.businessName)
++                        .color(.white)
+ 
+                         Div().class(.clear)
+-                    }
+-                    .width(66.percent)
+-                    .float(.left)
+-                    
+-                }
+-                
+-                Div().clear(.both)
+-                
+-                Div{
+-                    
+-                    if self.custAcct.type == .personal {
+-                        
+-                        // Account Contact
+-                        Div {
+-                            
+-                            Label("Nombre del Clientes")
+-                                .color(.gray)
+-                                .fontSize(16.px)
+-                            
+-                            Div().class(.clear)
+-                            
+-                            Strong("\(self.custAcct.firstName) \(self.custAcct.lastName)")
+-                            .color(.white)
+-
+-                            Div().class(.clear)
+-                            
+-                            
+-                        }
+-                        .width(50.percent)
+-                        .float(.left)
+-                    }
+-                    else{
+-                        
+-                        /// Account Contact
+-                        Div {
+-                            
+-                            Label("Nombre dela empresa")
+-                                .color(.gray)
+-                                .fontSize(16.px)
+-                            
+-                            Div().class(.clear)
+-                            
+-                            Strong(self.custAcct.businessName)
+-                            .color(.white)
+-
+-                            Div().class(.clear)
+-                            
+-                            
+-                        }
+-                        .width(50.percent)
+-                        .float(.left)
+-                        
+-                    }
+-                    
+-                    Div{
+-                        
+-                        Label("Telefono / Correo")
+-                            .color(.gray)
+-                            .fontSize(16.px)
+-                        
+-                        Div().class(.clear)
+-                        
+-                        Strong("\(self.custAcct.mobile) \(self.custAcct.email)")
+-                        .color(.white)
+-                        
+-                        Div().class(.clear)
++
++
+                     }
+                     .width(50.percent)
+                     .float(.left)
+-                    
+-                }
+-                
+-                Div().clear(.both).marginTop(7.px)
+-                
+-                H3("Datos de Contacto")
+-                    .color(.lightBlueText)
+-                
+-                // Contact First Name
++
++                }
++
+                 Div{
+-                    Span("Nombre")
+-                        .color(.red)
+-                    
+-                    self.firstName
+-                        .onBlur({ input, event in
+-                            self._firstName = input.text.purgeSpaces.capitalizingFirstLetters
+-                        })
+-                        .onEnter {
+-                            self.secondName.select()
++
++                    Label("Telefono / Correo")
++                        .color(.gray)
++                        .fontSize(16.px)
++
++                    Div().class(.clear)
++
++                    Strong("\(self.custAcct.mobile) \(self.custAcct.email)")
++                    .color(.white)
++
++                    Div().class(.clear)
++                }
++                .width(50.percent)
++                .float(.left)
++
++            }
++
++            Div().clear(.both).marginTop(7.px)
++
++            H3("Datos de Contacto")
++                .color(.lightBlueText)
++
++            // Contact First Name
++            Div{
++                Span("Nombre")
++                    .color(.red)
++
++                self.firstName
++                    .onBlur({ input, event in
++                        self._firstName = input.text.purgeSpaces.capitalizingFirstLetters
++                    })
++                    .onEnter {
++                        self.secondName.select()
++                    }
++            }
++            .class(.oneTwo)
++
++            // Contact Second Name
++            Div{
++                Span("Apellido")
++                    .color(.red)
++                self.lastName
++                    .tabIndex(3)
++                    .onBlur({ tf in
++                        tf.text = tf.text.purgeSpaces.capitalizingFirstLetters
++                    })
++                    .onEnter {
++                        self.secondLastName.select()
++                    }
++            }
++            .class(.oneTwo)
++
++            Div().class(.clear)
++
++            /// Mobile
++            Div{
++
++                Span("Celular")
++                    .color(.red)
++
++                self.mobile
++                    .autocomplete(.off)
++                    .tabIndex(9)
++                    .onKeyUp { tf in
++                        tf
++                            .removeClass(.isNok)
++                            .removeClass(.isOk)
++                            //.removeClass(.isLoading)
++                    }
++                    .onEnter {
++
++                    }
++                    .onBlur { tf in
++
++                        var term = tf.text
++
++                        term = term.purgeSpaces
++
++                        if term.isEmpty {
++                            return
+                         }
+-                }
+-                .class(.oneTwo)
+-                
+-                // Contact Second Name
+-                Div{
+-                    Span("Apellido")
+-                        .color(.red)
+-                    self.lastName
+-                        .tabIndex(3)
+-                        .onBlur({ tf in
+-                            tf.text = tf.text.purgeSpaces.capitalizingFirstLetters
+-                        })
+-                        .onEnter {
+-                            self.secondLastName.select()
++
++                        let (isValid,conflict) = isValidPhone(term)
++
++                        guard isValid else {
++                            showError(.invalidFormat, conflict)
++                            tf
++                                .removeClass(.isOk)
++                                .class(.isNok)
++                            return
+                         }
+-                }
+-                .class(.oneTwo)
+-                
+-                Div().class(.clear)
+-                
+-                /// Mobile
+-                Div{
+-                    
+-                    Span("Celular")
+-                        .color(.red)
+-
+-                    self.mobile
+-                        .autocomplete(.off)
+-                        .tabIndex(9)
+-                        .onKeyUp { tf in
++
++                        tf
++                            .removeClass(.isNok)
++                            .class(.isOk)
++
++                    }
++            }
++            .class(.oneTwo)
++
++            /// Contact Email
++            Div {
++
++                Span("Correo")
++                .color(.white)
++
++                self.email
++                    .autocomplete(.off)
++                    .tabIndex(5)
++                    .onEnter {
++
++                    }
++                    .onKeyUp { tf in
++                        tf
++                            .removeClass(.isNok)
++                            .removeClass(.isOk)
++                            //.removeClass(.isLoading)
++                    }
++                    .onBlur { tf in
++
++                        var term = tf.text
++
++                        term = term.purgeSpaces
++
++                        if term.isEmpty {
++                            return
++                        }
++
++                        guard isValidEmail(term) else {
+                             tf
+-                                .removeClass(.isNok)
+                                 .removeClass(.isOk)
+-                                //.removeClass(.isLoading)
++                                .class(.isOk)
++
++                            showError(.invalidFormat, "Ingrese un correo valido")
++                            return
+                         }
+-                        .onEnter {
+-                            
+-                        }
+-                        .onBlur { tf in
+-                            
+-                            var term = tf.text
+-                            
+-                            term = term.purgeSpaces
+-                            
+-                            if term.isEmpty {
+-                                return
+-                            }
+-                            
+-                            let (isValid,conflict) = isValidPhone(term)
+-                            
+-                            guard isValid else {
+-                                showError(.invalidFormat, conflict)
+-                                tf
+-                                    .removeClass(.isOk)
+-                                    .class(.isNok)
+-                                return
+-                            }
+-                            
+-                            tf
+-                                .removeClass(.isNok)
+-                                .class(.isOk)
+-                            
+-                        }
+-                }
+-                .class(.oneTwo)
+-                
+-                /// Contact Email
+-                Div {
+-                    
+-                    Span("Correo")
+-                    .color(.white)
+-
+-                    self.email
+-                        .autocomplete(.off)
+-                        .tabIndex(5)
+-                        .onEnter {
+-                            
+-                        }
+-                        .onKeyUp { tf in
+-                            tf
+-                                .removeClass(.isNok)
+-                                .removeClass(.isOk)
+-                                //.removeClass(.isLoading)
+-                        }
+-                        .onBlur { tf in
+-                            
+-                            var term = tf.text
+-                            
+-                            term = term.purgeSpaces
+-                            
+-                            if term.isEmpty {
+-                                return
+-                            }
+-                            
+-                            guard isValidEmail(term) else {
+-                                tf
+-                                    .removeClass(.isOk)
+-                                    .class(.isOk)
+-                                
+-                                showError(.invalidFormat, "Ingrese un correo valido")
+-                                return
+-                            }
+-                            
+-                            tf
+-                                .removeClass(.isNok)
+-                                .class(.isOk)
+-                        }
+-                }
+-                .class(.oneTwo)
+-               
++
++                        tf
++                            .removeClass(.isNok)
++                            .class(.isOk)
++                    }
++            }
++            .class(.oneTwo)
++
++            Div().class(.clear)
++                .height(3.px)
++
++            /// Promises Day an WorkLoad
++            Div {
++
++                H3(self.$bookedPromises)
++                    .float(.right)
++                    .color(self.$bookedPromises.map{ $0 == "--" ? .gray : .red})
++                    .hidden(self.$bookedPromises.map{ $0 == "searching" })
++
++                Img()
++                    .src("images/loader.gif")
++                    .height(24.px)
++                    .width(24.px)
++                    .float(.right)
++                    .hidden(self.$bookedPromises.map{ $0 != "searching" })
++
++                H3("Ordenes:")
++                    .marginRight(3.px)
++                    .color(.gray)
++                    .float(.right)
++
++                H3(configServiceTags.typeOfServiceObject.dateTag.capitalizeFirstLetter)
++                    .color(.orangeRed)
++
+                 Div().class(.clear)
+                     .height(3.px)
+-                
+-                /// Promises Day an WorkLoad
+-                Div {
+-                    
+-                    H3(self.$bookedPromises)
+-                        .float(.right)
+-                        .color(self.$bookedPromises.map{ $0 == "--" ? .gray : .red})
+-                        .hidden(self.$bookedPromises.map{ $0 == "searching" })
+-                    
++
++                Div{
++                    self.dateDay
++                }
++                .class(.twoThird)
++
++                Div{
++                    self.dateHour
++                }
++                .class(.oneThird)
++            }
++
++            Div().class(.clear)
++                .height(7.px)
++
++            /// User
++            Div{
++
++                Div{
++                    H3("Seleccione Usuario")
++                        .color(.gray)
++                }
++                .width(33.percent)
++                .float(.left)
++
++                Div{
++                    self.selectUser
++                }
++                .width(66.percent)
++                .float(.left)
++
++                Div().clear(.both)
++            }
++
++            Div().class(.clear).height(7.px)
++
++            // Direccion Title
++            Div{
++
++                Div{
++
+                     Img()
+-                        .src("images/loader.gif")
+-                        .height(24.px)
+-                        .width(24.px)
+-                        .float(.right)
+-                        .hidden(self.$bookedPromises.map{ $0 != "searching" })
+-                    
+-                    H3("Ordenes:")
+-                        .marginRight(3.px)
+-                        .color(.gray)
+-                        .float(.right)
+-                    
+-                    H3(configServiceTags.typeOfServiceObject.dateTag.capitalizeFirstLetter)
+-                        .color(.orangeRed)
+-                    
+-                    Div().class(.clear)
+-                        .height(3.px)
+-                    
++                        .src(self.$requierServiceAddress.map{ $0 ? "/skyline/media/cross.png" : "/skyline/media/add.png"})
++                        .marginLeft(3.px)
++                        .cursor(.pointer)
++                        .marginTop(3.px)
++                        .height(18.px)
++                        .onClick {
++                            self.requierServiceAddress = !self.requierServiceAddress
++                        }
++
++                }
++                .float(.right)
++
++                /*
++                Div{
++
+                     Div{
+-                        self.dateDay
+-                    }
+-                    .class(.twoThird)
+-                    
+-                    Div{
+-                        self.dateHour
+-                    }
+-                    .class(.oneThird)
+-                }
+-                
+-                Div().class(.clear)
+-                    .height(7.px)
+-                
+-                /// User
+-                Div{
+-                    
+-                    Div{
+-                        H3("Seleccione Usuario")
+-                            .color(.gray)
+-                    }
+-                    .width(33.percent)
++                        Img()
++                            .src("/skyline/media/zoom.png")
++                            .marginRight(3.px)
++                            .height(16.px)
++                    }
+                     .float(.left)
+-                    
+-                    Div{
+-                        self.selectUser
+-                    }
+-                    .width(66.percent)
+-                    .float(.left)
+-                    
++
++                    Span("Buscar")
++                        .fontSize(16.px)
++                        .onClick {
++                            self.searchPostalCode()
++                        }
+                     Div().clear(.both)
+-                }
+-                
+-                Div().class(.clear).height(7.px)
+-                
+-                // Direccion Title
+-                Div{
+-                    
+-                    Div{
+-                        
+-                        Img()
+-                            .src(self.$requierServiceAddress.map{ $0 ? "/skyline/media/cross.png" : "/skyline/media/add.png"})
+-                            .marginLeft(3.px)
+-                            .cursor(.pointer)
+-                            .marginTop(3.px)
+-                            .height(18.px)
+-                            .onClick {
+-                                self.requierServiceAddress = !self.requierServiceAddress
+-                            }
+-                        
+-                    }
+-                    .float(.right)
+-                    
+-                    /*
+-                    Div{
+-                        
+-                        Div{
+-                            Img()
+-                                .src("/skyline/media/zoom.png")
+-                                .marginRight(3.px)
+-                                .height(16.px)
+-                        }
+-                        .float(.left)
+-                        
+-                        Span("Buscar")
+-                            .fontSize(16.px)
+-                            .onClick {
+-                                self.searchPostalCode()
+-                            }
+-                        Div().clear(.both)
+-                        
+-                    }
++
++                }
++                .hidden(self.$requierServiceAddress.map { !$0 })
++                .marginRight(3.px)
++                .marginTop(1.px)
++                .class(.uibutton)
++                .float(.right)
++
++                self.zipSearchField
+                     .hidden(self.$requierServiceAddress.map { !$0 })
+                     .marginRight(3.px)
+-                    .marginTop(1.px)
+-                    .class(.uibutton)
+                     .float(.right)
+-                    
+-                    self.zipSearchField
+-                        .hidden(self.$requierServiceAddress.map { !$0 })
+-                        .marginRight(3.px)
+-                        .float(.right)
+-                    */
+-                    
++                */
++
++                Div{
++                    H3("Direccion de Servicio")
++                        .color(.lightBlueText)
++                        .marginTop(3.px)
++                }
++                .float(.left)
++
++                Div().clear(.both)
++            }
++
++            // Direccion Body
++            Div{
++
++                Div().class(.clear).marginTop(3.px)
++
++                self.mapContainer
++
++                Div().class(.clear).marginTop(3.px)
++
++                Div {
++
+                     Div{
+-                        H3("Direccion de Servicio")
+-                            .color(.lightBlueText)
+-                            .marginTop(3.px)
+-                    }
+-                    .float(.left)
+-                    
+-                    Div().clear(.both)
+-                }
+-                
+-                // Direccion Body
+-                Div{
+-
+-                    Div().class(.clear).marginTop(3.px)
+-
+-                    self.mapContainer
+-
+-                    Div().class(.clear).marginTop(3.px)
+-                    
+-                    Div {
+-                        
++
+                         Div{
+-                            
++
+                             Div{
+ 
+                                 Div{
+-                                
++                                    H3("Buscar Codigo Postal")
++                                        .color(.orangeRed)
++                                        .marginTop(12.px)
++                                }
++                                .width(45.percent)
++                                .float(.left)
++
++                                Div{
++                                    self.zipSearchField
++                                        .marginTop(6.px)
++                                }
++                                .width(30.percent)
++                                .float(.left)
++
++                                Div{
+                                     Div{
+-                                        H3("Buscar Codigo Postal")
+-                                            .color(.orangeRed)
+-                                            .marginTop(12.px)
++
++                                        Div{
++                                            Img()
++                                                .src("/skyline/media/zoom.png")
++                                                .marginRight(3.px)
++                                                .height(16.px)
++                                        }
++                                        .float(.left)
++
++                                        Span("Buscar")
++                                            .fontSize(16.px)
++                                            .onClick {
++                                                self.searchPostalCode()
++                                            }
++
++                                        Div().clear(.both)
++
+                                     }
+-                                    .width(45.percent)
+-                                    .float(.left)
+-                                    
+-                                    Div{
+-                                        self.zipSearchField
+-                                            .marginTop(6.px)
+-                                    }
+-                                    .width(30.percent)
+-                                    .float(.left)
+-                                    
+-                                    Div{
+-                                        Div{
+-                                            
+-                                            Div{
+-                                                Img()
+-                                                    .src("/skyline/media/zoom.png")
+-                                                    .marginRight(3.px)
+-                                                    .height(16.px)
+-                                            }
+-                                            .float(.left)
+-                                            
+-                                            Span("Buscar")
+-                                                .fontSize(16.px)
+-                                                .onClick {
+-                                                    self.searchPostalCode()
+-                                                }
+-                                            
+-                                            Div().clear(.both)
+-                                            
+-                                        }
+-                                        .class(.uibtn)
+-                                        .marginTop(7.px)
+-                                    }
+-                                    .width(25.percent)
+-                                    .align(.right)
+-                                    .float(.left)
+-                                    
+-                                    Div().clear(.both)
+-                                    
++                                    .class(.uibtn)
++                                    .marginTop(7.px)
+                                 }
+-                                .padding(all: 3.px)
++                                .width(25.percent)
++                                .align(.right)
++                                .float(.left)
++
++                                Div().clear(.both)
++
+                             }
+-                            .class(.roundDarkBlue)
+-                            
+-                            Div{
+-                                Div("Busqueda Manual")
+-                                    .class(.smallButtonBox)
+-                                    .color(.gray)
+-                            }
+-                            .padding(all: 7.px)
+-                            .align(.center)
+-                            .onClick {
+-                                self.searchAddressManualy()
+-                            }
+-                            
++                            .padding(all: 3.px)
+                         }
+-                        .hidden(self.$foundAddressByZipCode)
+-                        
++                        .class(.roundDarkBlue)
++
+                         Div{
+-                            
+-                            /// Street
+-                            Div{
+-                                
+-                                Span("Calle y numero")
+-                                    .fontSize(24.px)
+-                                    .color(.red)
+-                                
+-                                Div("Buscar de nuevo")
+-                                    .class(.uibtn)
+-                                    .float(.right)
+-                                    .onClick {
+-                                        
+-                                        self.postalCodeResults.removeAll()
+-                                        
+-                                        self.colonyResultSelect.innerHTML = ""
+-                                        
+-                                        self.colonyResultSelect.appendChild(Option("Seleccione Colonia").value(""))
+-                                        
+-                                        self._colony = ""
+-                                        
+-                                        self._state = ""
+-                                        
+-                                        self._city = ""
+-                                        
+-                                        self._zip = ""
+-                                        
+-                                        self.foundAddressByZipCode = false
+-                                        
+-                                        self.zipSearchField.select()
+-                                        
+-                                    }
+-                            }
+-                            
+-                            self.streetResultField
+-                                .onBlur({ input, event in
+-                                    self._street = input.text.purgeSpaces.capitalizingFirstLetters
+-                                })
+-                                .onEnter {
+-                                    self.colony.select()
+-                                }
+-                            
+-                            /// Colony
+-                            Div{
+-                                Span("Colonia")
+-                                    .color(.red)
+-                                
+-                                self.colonyResultSelect
+-                            }
+-                            .class(.oneHalf)
+-                        
+-                            /// City
+-                            Div{
+-                                Span("Cuidad")
+-                                self.cityResultField
+-                                    .borderColor(.ghostWhite)
+-                                    .backgroundColor(.white)
+-                            }
+-                            .class(.oneHalf)
+-                            
+-                            Div().class(.clear)
+-                            
+-                            /// State
+-                            Div{
+-                                Span("Estado")
+-                                self.stateResultField
+-                                    .borderColor(.ghostWhite)
+-                                    .backgroundColor(.white)
+-                            }
+-                            .width(33.percent)
+-                            .float(.left)
+-                            
+-                            /// Codigo Postal
+-                            Div{
+-                                Span("C.P.")
+-                                self.zipResultField
+-                                    .borderColor(.ghostWhite)
+-                                    .backgroundColor(.white)
+-                            }
+-                            .width(33.percent)
+-                            .float(.left)
+-                            
+-                            /// Country
+-                            Div{
+-                                Span("Pais")
+-                                self.countryResultField
+-                                    .borderColor(.ghostWhite)
+-                                    .backgroundColor(.white)
+-                            }
+-                            .width(33.percent)
+-                            .float(.left)
+-                            
+-                        }
+-                        .hidden(self.$foundAddressByZipCode.map{ !$0 })
+-                        
+-                        Div().clear(.both)
+-                        
+-                        Div{
+-                            Div("Ingreso Manual")
++                            Div("Busqueda Manual")
+                                 .class(.smallButtonBox)
+                                 .color(.gray)
+-                                .onClick {
+-                                    self.manualAddressInput = true
+-                                }
+                         }
+                         .padding(all: 7.px)
+                         .align(.center)
+-                    }
+-                    .hidden(self.$manualAddressInput)
+-                    
+-                    Div {
+-                        
+-                        Div().height(7.px).clear(.both)
+-
++                        .onClick {
++                            self.searchAddressManualy()
++                        }
++
++                    }
++                    .hidden(self.$foundAddressByZipCode)
++
++                    Div{
++
++                        /// Street
+                         Div{
+-                            
+-                            /// Street
++
+                             Span("Calle y numero")
++                                .fontSize(24.px)
++                                .color(.red)
++
++                            Div("Buscar de nuevo")
++                                .class(.uibtn)
++                                .float(.right)
++                                .onClick {
++
++                                    self.postalCodeResults.removeAll()
++
++                                    self.colonyResultSelect.innerHTML = ""
++
++                                    self.colonyResultSelect.appendChild(Option("Seleccione Colonia").value(""))
++
++                                    self._colony = ""
++
++                                    self._state = ""
++
++                                    self._city = ""
++
++                                    self._zip = ""
++
++                                    self.foundAddressByZipCode = false
++
++                                    self.zipSearchField.select()
++
++                                }
++                        }
++
++                        self.streetResultField
++                            .onBlur({ input, event in
++                                self._street = input.text.purgeSpaces.capitalizingFirstLetters
++                            })
++                            .onEnter {
++                                self.colony.select()
++                            }
++
++                        /// Colony
++                        Div{
++                            Span("Colonia")
++                                .color(.red)
++
++                            self.colonyResultSelect
++                        }
++                        .class(.oneHalf)
++
++                        /// City
++                        Div{
++                            Span("Cuidad")
++                            self.cityResultField
++                                .borderColor(.ghostWhite)
++                                .backgroundColor(.white)
++                        }
++                        .class(.oneHalf)
++
++                        Div().class(.clear)
++
++                        /// State
++                        Div{
++                            Span("Estado")
++                            self.stateResultField
++                                .borderColor(.ghostWhite)
++                                .backgroundColor(.white)
++                        }
++                        .width(33.percent)
++                        .float(.left)
++
++                        /// Codigo Postal
++                        Div{
++                            Span("C.P.")
++                            self.zipResultField
++                                .borderColor(.ghostWhite)
++                                .backgroundColor(.white)
++                        }
++                        .width(33.percent)
++                        .float(.left)
++
++                        /// Country
++                        Div{
++                            Span("Pais")
++                            self.countryResultField
++                                .borderColor(.ghostWhite)
++                                .backgroundColor(.white)
++                        }
++                        .width(33.percent)
++                        .float(.left)
++
++                    }
++                    .hidden(self.$foundAddressByZipCode.map{ !$0 })
++
++                    Div().clear(.both)
++
++                    Div{
++                        Div("Ingreso Manual")
++                            .class(.smallButtonBox)
++                            .color(.gray)
++                            .onClick {
++                                self.manualAddressInput = true
++                            }
++                    }
++                    .padding(all: 7.px)
++                    .align(.center)
++                }
++                .hidden(self.$manualAddressInput)
++
++                Div {
++
++                    Div().height(7.px).clear(.both)
++
++                    Div{
++
++                        /// Street
++                        Span("Calle y numero")
++                        .color(.white)
++
++                        self.street
++                            .onBlur({ input, event in
++                                self._street = input.text.purgeSpaces.capitalizingFirstLetters
++                            })
++                            .onEnter {
++                                self.colony.select()
++                            }
++
++                        Div().class(.clear)
++
++                        /// Colony
++                        Div{
++                            Span("Colonia")
+                             .color(.white)
+ 
+-                            self.street
++                            self.colony
+                                 .onBlur({ input, event in
+-                                    self._street = input.text.purgeSpaces.capitalizingFirstLetters
++                                    self._colony = input.text.purgeSpaces.capitalizingFirstLetters
+                                 })
+                                 .onEnter {
+-                                    self.colony.select()
++                                    self.city.select()
+                                 }
+-                            
+-                            Div().class(.clear)
+-                            
+-                            /// Colony
+-                            Div{
+-                                Span("Colonia")
+-                                .color(.white)
+-                                
+-                                self.colony
+-                                    .onBlur({ input, event in
+-                                        self._colony = input.text.purgeSpaces.capitalizingFirstLetters
+-                                    })
+-                                    .onEnter {
+-                                        self.city.select()
+-                                    }
+-                                
+-                            }
+-                            .class(.oneHalf)
+-                            
+-                            /// City
+-                            Div{
+-                                Span("Cuidad")
+-                                .color(.white)
+-
+-                                self.city
+-                                    .onBlur({ input, event in
+-                                        self._city = input.text.purgeSpaces.capitalizingFirstLetters
+-                                    })
+-                                    .onEnter {
+-                                        self.state.select()
+-                                    }
+-                            }
+-                            .class(.oneHalf)
+-                            
+-                            Div().class(.clear)
+-                            
+-                            /// State
+-                            Div{
+-                                Span("Estado")
+-                                .color(.white)
+-
+-                                self.state
+-                                    .onBlur({ input, event in
+-                                        self._state = input.text.purgeSpaces.capitalizingFirstLetters
+-                                    })
+-                                    .onEnter {
+-                                        self.country.select()
+-                                    }
+-                            }
+-                            .width(33.percent)
+-                            .float(.left)
+-                            
+-                            /// Codigo Postal
+-                            Div{
+-                                Span("C.P.")
+-                                .color(.white)
+-
+-                                self.zip
+-                                    .onBlur({ input, event in
+-                                        self._zip = input.text.purgeSpaces.capitalizingFirstLetters
+-                                    })
+-                                    .onEnter {
+-                                        self.firstName.select()
+-                                    }
+-                            }
+-                            .width(33.percent)
+-                            .float(.left)
+-                            
+-                            /// Country
+-                            Div{
+-                                Span("Pais")
+-                                .color(.white)
+-                                
+-                                self.country
+-                                    .onBlur({ input, event in
+-                                        self._country = input.text.purgeSpaces.capitalizingFirstLetters
+-                                    })
+-                                    .onEnter {
+-                                        self.zip.select()
+-                                    }
+-                            }
+-                            .width(33.percent)
+-                            .float(.left)
++
+                         }
+-                        
+-                        Div().clear(.both)
+-                        
++                        .class(.oneHalf)
++
++                        /// City
+                         Div{
+-                            Div("Buscar por Codigo Postal")
+-                                .class(.smallButtonBox)
+-                                .color(.gray)
+-                                .onClick {
+-                                    self.manualAddressInput = false
++                            Span("Cuidad")
++                            .color(.white)
++
++                            self.city
++                                .onBlur({ input, event in
++                                    self._city = input.text.purgeSpaces.capitalizingFirstLetters
++                                })
++                                .onEnter {
++                                    self.state.select()
+                                 }
+                         }
+-                        .padding(all: 7.px)
+-                        .align(.center)
+-                        
+-                    }
+-                    .hidden(self.$manualAddressInput.map{ !$0 })
+-                    
++                        .class(.oneHalf)
++
++                        Div().class(.clear)
++
++                        /// State
++                        Div{
++                            Span("Estado")
++                            .color(.white)
++
++                            self.state
++                                .onBlur({ input, event in
++                                    self._state = input.text.purgeSpaces.capitalizingFirstLetters
++                                })
++                                .onEnter {
++                                    self.country.select()
++                                }
++                        }
++                        .width(33.percent)
++                        .float(.left)
++
++                        /// Codigo Postal
++                        Div{
++                            Span("C.P.")
++                            .color(.white)
++
++                            self.zip
++                                .onBlur({ input, event in
++                                    self._zip = input.text.purgeSpaces.capitalizingFirstLetters
++                                })
++                                .onEnter {
++                                    self.firstName.select()
++                                }
++                        }
++                        .width(33.percent)
++                        .float(.left)
++
++                        /// Country
++                        Div{
++                            Span("Pais")
++                            .color(.white)
++
++                            self.country
++                                .onBlur({ input, event in
++                                    self._country = input.text.purgeSpaces.capitalizingFirstLetters
++                                })
++                                .onEnter {
++                                    self.zip.select()
++                                }
++                        }
++                        .width(33.percent)
++                        .float(.left)
++                    }
++
++                    Div().clear(.both)
++
++                    Div{
++                        Div("Buscar por Codigo Postal")
++                            .class(.smallButtonBox)
++                            .color(.gray)
++                            .onClick {
++                                self.manualAddressInput = false
++                            }
++                    }
++                    .padding(all: 7.px)
++                    .align(.center)
++
++                }
++                .hidden(self.$manualAddressInput.map{ !$0 })
++
++                Div().class(.clear)
++
++            }
++            .hidden(self.$requierServiceAddress.map{!$0})
++        }
++    }
++
++    private func chargesPanel() -> VBox {
++        VBox(.raised) {
++            USubTitle("Cargos y Pagos")
++
++            Div {
++                self.chargesTable
++            }
++            .class(.roundGrayBlackDark)
++            .height(200.px)
++            .marginTop(7.px)
++            .overflow(.auto)
++
++            Div {
++                USmallButton("Cargo")
++                    .attribute("type", "button")
++                    .icon(Img().src("/skyline/media/price.png").height(16.px))
++                    .onClick { self.addCharge() }
++
++                USmallButton("Pago")
++                    .attribute("type", "button")
++                    .icon(Img().src("/skyline/media/coin.png").height(16.px))
++                    .onClick { self.addPayment() }
++
++                Span(self.$ttotal)
++                    .fontWeight(.bolder)
++                    .fontSize(24.px)
++                    .custom("margin-inline-start", "auto")
++                    .color(.white)
++            }
++            .display(.flex)
++            .custom("align-items", "center")
++            .custom("flex-wrap", "wrap")
++            .custom("gap", "8px")
++            .marginTop(8.px)
++            .class(Class(TCCrystalSurfaceClass.startServiceOrderChargeActions))
++        }
++    }
++
++    private func equipmentPanel() -> VBox {
++        VBox(.raised) {
++            Div{
++
++                H3("Datos del orden")
++                    .color(.lightBlueText)
++
++                Div().clear(.both)
++
++            }
++
++            /// `idTag1`
++            Div(configServiceTags.idTagName)
++                .fontSize(self.$selectEquipmentField.map{ $0 == "idTag1" ? 18.px : 14.px })
++                .color(self.$selectEquipmentField.map{ $0 == "idTag1" ? .lightBlueText : .lightGray })
++
++            Div().class(.clear)
++
++            self.idTag1
++
++            Div().class(.clear)
++
++            /// `idTag2`
++            Div{
++                Div(configServiceTags.secondIDTagName)
++                    .fontSize(self.$selectEquipmentField.map{ $0 == "idTag2" ? 18.px : 14.px })
++                    .color(self.$selectEquipmentField.map{ $0 == "idTag2" ? .lightBlueText : .lightGray })
++                    .float(.right)
++
++                self.idTag2
++
++            }.hidden(!configServiceTags.secondIDTagRequiered)
++            Div().class(.clear)
++
++            // brandmode 023
++
++            if configServiceTags.useBrandModelMode {
++
++                ///`tag1`
++                Div{
++
++                    Div{
++
++                        self.tag1Label
++
++                        Label("*")
++                            .fontWeight(.bolder)
++                            .marginLeft(7.px)
++                            .fontSize(16.px)
++                            .color(.red)
++
++                    }
++
+                     Div().class(.clear)
+-                
+-                }
+-                .hidden(self.$requierServiceAddress.map{!$0})
+-                
+-            }
+-            .custom("height", "calc(100% - 35px)")
+-            .custom("width", "calc(33% - 7px)")
+-            .marginRight(7.px)
+-            .overflow(.auto)
+-            .float(.left)
+-            
+-            // Charges, Rewards and Equipments
+-            Div{
+-                
+-                // Charges and Payments
++
++                    self.tag1
++                        .onBlur({
++
++                            Dispatch.asyncAfter(0.3) {
++                                if let id = self.tag1SelctedItemID {
++                                    orderManagerBrand.forEach { brand in
++                                        if brand.id == id {
++                                            self._tag1 = brand.name
++                                        }
++                                    }
++                                }
++                            }
++
++                        })
++                        .onKeyUp({ tf, event in
++                            print(event.key)
++
++                            let key = event.key
++
++                            if (key == "ArrowUp") {
++
++                                if let id = self.tag1PreSelctedItemID {
++
++                                    var cc = 0
++                                    var curentSelected = 0
++
++                                    self.tag1CurrentSeleccionList.forEach { _id in
++                                        if id == _id {
++                                            curentSelected += cc
++                                        }
++                                        cc += 1
++                                    }
++
++                                    print("current selected [up] \(curentSelected)")
++
++                                    if curentSelected == 0 { return }
++
++                                    self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected - 1)]
++
++                                }
++
++                                return
++                            }
++
++                            if (key == "ArrowDown") {
++
++                                if let id = self.tag1PreSelctedItemID {
++
++                                    var cc = 0
++                                    var curentSelected = 0
++
++                                    self.tag1CurrentSeleccionList.forEach { _id in
++                                        if id == _id {
++                                            curentSelected += cc
++                                        }
++                                        cc += 1
++                                    }
++
++                                    print("current selected [down] \(curentSelected)")
++
++                                    if (curentSelected + 1) == self.tag1CurrentSeleccionList.count { return }
++
++                                    self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected + 1)]
++
++                                }
++
++                                return
++                            }
++
++                            if ignoredKeys.contains(key) { return }
++
++                            if (key == "Enter" || key == "NumpadEnter") {
++
++                                if let id = self.tag1PreSelctedItemID {
++
++                                    orderManagerBrand.forEach { brand in
++                                        if brand.id == id {
++                                            if self.tag1SelctedItemID != brand.id {
++                                                /// change name to selected TYPE
++                                                self._tag1 = brand.name
++                                                self.tag1SelctedItemID = nil
++                                                self.tag1SelctedItemID = brand.id
++                                                self._tag3 = ""
++                                            }
++
++                                            // Preforme Focus Acctions
++                                            self.tag3.select()
++                                            self.tag3Focus()
++                                        }
++                                    }
++
++                                }
++
++                                return
++                            }
++
++                            /// if any other key
++                            self.tag1SelctedItemID = nil
++
++                            self.tag1Focus()
++
++                        })
++                        .onClick({ _, event in
++                            self.tag1Focus()
++                            event.stopPropagation()
++                        })
++
++                    self.tag1ResultsView
++
++                }
++
++                Div().class(.clear)
++
++                ///`tag3`
+                 Div{
+-                    /// Charges
++
+                     Div{
+-                        
+-                        H3("Cargos y Pagos")
+-                            .color(.lightBlueText)
+-                        
+-                        Div()
+-                            .marginTop(7.px)
+-                            .class(.clear)
+-                        
+-                        Div{
+-                            self.chargesTable
+-                        }
+-                        .class(.roundGrayBlackDark)
+-                        .height(200.px)
+-                        .paddingTop( 3.px)
+-                        .overflow(.auto)
+-                        
+-                        Div{
+-                            
+-                            /// charge
+-                            Div{
+-                                Img()
+-                                    .src("/skyline/media/price.png")
+-                                    .height(16.px)
+-                                    .marginRight(3.px)
+-                                
+-                                Span("Cargo")
+-                                .fontSize(16.px)
+-                                
++
++                        self.tag3Label
++
++                        Label("*").color(.red)
++                            .fontWeight(.bolder)
++                            .marginLeft(7.px)
++                            .fontSize(16.px)
++                            .float(.left)
++
++                    }
++
++                    Div().class(.clear)
++
++                    self.tag3
++                        .opacity(0.3)
++                        .disabled(true)
++                        .onBlur({
++
++                            Dispatch.asyncAfter(0.3) {
++                                if let id = self.tag3SelctedItemID {
++                                    orderManagerType.forEach { type in
++                                        if type.id == id {
++                                            self._tag3 = type.name
++                                        }
++                                    }
++                                }
+                             }
+-                            .class(.uibtn)
+-                            .float(.left)
+-                            .onClick { _ in
+-                                self.addCharge()
++
++                        })
++                        .onKeyUp({ tf, event in
++                            print(event.key)
++
++                            let key = event.key
++
++                            if (key == "ArrowUp") {
++
++                                if let id = self.tag3PreSelctedItemID {
++
++                                    var cc = 0
++                                    var curentSelected = 0
++
++                                    self.tag3CurrentSeleccionList.forEach { _id in
++                                        if id == _id {
++                                            curentSelected += cc
++                                        }
++                                        cc += 1
++                                    }
++
++                                    print("current selected [up] \(curentSelected)")
++
++                                    if curentSelected == 0 { return }
++
++                                    self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected - 1)]
++
++                                }
++
++                                return
+                             }
+-                        
+-                            /// payment
+-                            Div{
+-                                
+-                                Img()
+-                                    .src("/skyline/media/coin.png")
+-                                    .height(16.px)
+-                                    .marginRight(3.px)
+-                                
+-                                Span("Pago")
+-                                    .fontSize(16.px)
++
++                            if (key == "ArrowDown") {
++
++                                if let id = self.tag3PreSelctedItemID {
++
++                                    var cc = 0
++                                    var curentSelected = 0
++
++                                    self.tag3CurrentSeleccionList.forEach { _id in
++                                        if id == _id {
++                                            curentSelected += cc
++                                        }
++                                        cc += 1
++                                    }
++
++                                    print("current selected [down] \(curentSelected)")
++
++                                    if (curentSelected + 1) == self.tag3CurrentSeleccionList.count { return }
++
++                                    self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected + 1)]
++
++                                }
++
++                                return
+                             }
+-                            .class(.uibtn)
+-                            .float(.left)
+-                            .onClick {
+-                                self.addPayment()
++
++                            if ignoredKeys.contains(key) { return }
++
++                            if (key == "Enter" || key == "NumpadEnter") {
++
++                                if let id = self.tag3PreSelctedItemID {
++
++                                    orderManagerType.forEach { type in
++                                        if type.id == id {
++
++                                            if self.tag3SelctedItemID != type.id {
++                                                /// change name to selected TYPE
++                                                self._tag3 = type.name
++                                                self.tag3SelctedItemID = nil
++                                                self.tag3SelctedItemID = type.id
++                                                self._tag2 = ""
++                                            }
++
++                                            // Preforme Focus Acctions
++                                            self.tag2.select()
++                                            self.tag2Focus()
++                                        }
++                                    }
++
++                                }
++
++                                return
+                             }
+-                                
+-                            Span(self.$ttotal)
+-                                .fontWeight(.bolder)
+-                                .fontSize(32.px)
+-                                .float(.right)
+-                                .color(.white)
+-                            
+-                        }
+-                        
+-                        Div().marginTop(7.px)
+-                        
+-                        /// Special Item
+-
+-                    }
+-                    .overflow(.auto)
+-                }
+-                .custom("width", "calc(50% - 12px)")
+-                .height(100.percent)
+-                .marginRight(7.px)
+-                .overflow(.auto)
+-                .float(.left)
+-                
+-                // Equipments
+-                
++
++                            /// if any other key
++                            self.tag3SelctedItemID = nil
++
++                            self.tag3Focus()
++
++                        })
++                        .onClick({ _, event in
++                            self.tag3Focus()
++                            event.stopPropagation()
++                        })
++
++                    self.tag3ResultsView
++
++                }
++
++                Div().class(.clear)
++
++                ///`tag2`
+                 Div{
+                     Div{
+-                        
++                        self.tag2Label
++
++                        Label("*").color(.red)
++                            .fontWeight(.bolder)
++                            .marginLeft(7.px)
++                            .fontSize(16.px)
++                            .float(.left)
++
++                    }
++
++                    Div().class(.clear)
++
++                    self.tag2
++                        .disabled(true)
++                        .opacity(0.3)
++                        .onBlur({
++
++                            Dispatch.asyncAfter(0.3) {
++                                if let id = self.tag2SelctedItemID {
++                                    orderManagerModel.forEach { model in
++                                        if model.id == id {
++                                            self._tag2 = model.name
++                                        }
++                                    }
++                                }
++                            }
++
++                        })
++                        .onKeyUp({ tf, event in
++                            print(event.key)
++
++                            let key = event.key
++
++                            if (key == "ArrowUp") {
++
++                                if let id = self.tag2PreSelctedItemID {
++
++                                    var cc = 0
++                                    var curentSelected = 0
++
++                                    self.tag2CurrentSeleccionList.forEach { _id in
++                                        if id == _id {
++                                            curentSelected += cc
++                                        }
++                                        cc += 1
++                                    }
++
++                                    print("current selected [up] \(curentSelected)")
++
++                                    if curentSelected == 0 { return }
++
++                                    self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected - 1)]
++
++                                }
++
++                                return
++                            }
++
++                            if (key == "ArrowDown") {
++
++                                if let id = self.tag2PreSelctedItemID {
++
++                                    var cc = 0
++                                    var curentSelected = 0
++
++                                    self.tag2CurrentSeleccionList.forEach { _id in
++                                        if id == _id {
++                                            curentSelected += cc
++                                        }
++                                        cc += 1
++                                    }
++
++                                    print("current selected [down] \(curentSelected)")
++
++                                    if (curentSelected + 1) == self.tag2CurrentSeleccionList.count { return }
++
++                                    self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected + 1)]
++
++                                }
++
++                                return
++                            }
++
++                            if ignoredKeys.contains(key) { return }
++
++                            if (key == "Enter" || key == "NumpadEnter") {
++
++                                if let id = self.tag2PreSelctedItemID {
++
++                                    orderManagerModel.forEach { brand in
++                                        if brand.id == id {
++                                            /// change name to selected TYPE
++                                            self._tag2 = brand.name
++                                            //self.tag3SelctedItem = type.name
++                                            self.tag2SelctedItemID = nil
++                                            self.tag2SelctedItemID = brand.id
++                                        }
++                                    }
++
++                                    self.tag1ResultsView.hidden(true)
++                                    self.tag3ResultsView.hidden(true)
++                                    self.tag2ResultsView.hidden(true)
++
++                                }
++
++                                return
++                            }
++
++                            /// if any other key
++                            self.tag2SelctedItemID = nil
++
++                            self.tag2Focus()
++
++                        })
++                        .onClick({ _, event in
++
++                            self.selectEquipmentField = "tag2"
++                            self.tag1ResultsView.hidden(true)
++                            self.tag3ResultsView.hidden(true)
++                            self.tag2ResultsView.hidden(false)
++
++                            event.stopPropagation()
++                        })
++
++                    self.tag2ResultsView
++                }
++
++                Div().class(.clear)
++
++            }
++            else {
++
++                ///`tag1`
++                Div{
++
++                    self.tag1Label
++
++                    Div().class(.clear)
++
++                    self.tag1
++
++                }.hidden(!configServiceTags.tag1)
++
++                Div().class(.clear)
++
++                ///`tag3`
++                Div{
++                    self.tag3Label
++
++                    Div().class(.clear)
++
++                    self.tag3
++
++                }.hidden(!configServiceTags.tag3)
++
++                Div().class(.clear)
++
++                ///`tag2`
++                Div{
++                    self.tag2Label
++
++                    Div().class(.clear)
++
++                    self.tag2
++                }
++                .hidden(!configServiceTags.tag2)
++
++                Div().class(.clear)
++
++            }
++
++
++            ///`tag4`
++            Div{
++                Label(configServiceTags.tag4Name)
++                    .float(.right)
++                    .color(self.$selectEquipmentField.map{ $0 == "tag4" ? .lightBlueText : .lightGray })
++                    .fontSize(self.$selectEquipmentField.map{ $0 == "tag4" ? 18.px : 14.px })
++
++                Div().class(.clear)
++                self.tag4
++            }.hidden(!configServiceTags.tag4)
++            Div().class(.clear)
++
++            ///`tag5`
++            Div{
++                Label(configServiceTags.tag5Name)
++                    .float(.right)
++                    .color(self.$selectEquipmentField.map{ $0 == "tag5" ? .lightBlueText : .lightGray })
++                    .fontSize(self.$selectEquipmentField.map{ $0 == "tag5" ? 18.px : 14.px })
++
++                Div().class(.clear)
++                self.tag5
++            }.hidden(!configServiceTags.tag5)
++            Div().class(.clear)
++
++            ///`tag6`
++            Div{
++                Label(configServiceTags.tag6Name)
++                    .float(.right)
++                    .color(self.$selectEquipmentField.map{ $0 == "tag6" ? .lightBlueText : .lightGray })
++                    .fontSize(self.$selectEquipmentField.map{ $0 == "tag6" ? 18.px : 14.px })
++
++                Div().class(.clear)
++                self.tag6
++            }.hidden(!configServiceTags.tag6)
++            Div().class(.clear)
++
++            H3("Descripcion de la orden")
++                .color(.lightBlueText)
++
++            self.descr
++
++            Div().class(.clear)
++
++            /// Quick Checks
++            Div{
++                /// checkTag1
++                Div{
++                    Div{
++                        self.checkTag1
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag1Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                }
++                .hidden(!configServiceTags.checkTag1)
++                .class(.oneHalf)
++
++                /// checkTag2
++                Div{
++                    Div{
++                        self.checkTag2
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag2Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag2)
++                .class(.oneHalf)
++
++                /// checkTag3
++                Div{
++                    Div{
++                        self.checkTag3
++                    }
++                    .width(70.px)
++                    .float(.left)
++                    Div(configServiceTags.checkTag3Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag3)
++                .class(.oneHalf)
++
++                /// checkTag4
++                Div{
++                    Div{
++                        self.checkTag4
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag4Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag4)
++                .class(.oneHalf)
++
++                /// checkTag5
++                Div{
++                    Div{
++                        self.checkTag5
++                    }
++                    .width(70.px)
++                    .float(.left)
++                    Div(configServiceTags.checkTag5Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag5)
++                .class(.oneHalf)
++
++                /// checkTag6
++                Div{
++                    Div{
++                        self.checkTag6
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag6Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag6)
++                .class(.oneHalf)
++                /// checkTag7
++                Div{
++                    Div{
++                        self.checkTag7
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag7Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag7)
++                .class(.oneHalf)
++                /// checkTag8
++                Div{
++                    Div{
++                        self.checkTag8
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag8Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag8)
++                .class(.oneHalf)
++                /// checkTag9
++                Div{
++                    Div{
++                        self.checkTag9
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag9Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag9)
++                .class(.oneHalf)
++                /// checkTag10
++                Div{
++                    Div{
++                        self.checkTag10
++                    }
++                    .width(70.px)
++                    .float(.left)
++
++                    Div(configServiceTags.checkTag10Name)
++                    .custom("width", "calc(100% - 70px)")
++                    .class( .oneLineText)
++                    .color(.white)
++                    .float(.left)
++                    Div().class(.clear)
++                }
++                .hidden(!configServiceTags.checkTag10)
++                .class(.oneHalf)
++
++            }
++
++            Div().class(.clear)
++
++            ForEach(self.$equipments) { equipment in
++                Div{
++
++                    Img()
++                        .src("/skyline/media/cross.png")
++                        .marginRight(3.px)
++                        .cursor(.pointer)
++                        .float(.right)
++                        .onClick {
++                            var _equipments: [EquipmentObject] = []
++
++                            self.equipments.forEach { _equipment in
++
++                                if equipment.refid == _equipment.refid {
++                                    return
++                                }
++
++                                _equipments.append(_equipment)
++
++                            }
++
++                            self.equipments = _equipments
++
++                        }
++
++                    Div("\(equipment.tag1) \(equipment.tag2) \(equipment.tag3) \(equipment.tag4)".purgeSpaces)
++                        .custom("width", "calc(100% - 35px)")
++                        .class(.oneLineText, .uibtnLarge)
++
++                }
++                .width(97.percent)
++            }
++
++            Div().class(.clear)
++
++            /// PIN pattern
++
++            if configStore.print.image == .pinpattern {
++
++                Div{
++                    H2("PATRON / PIN de  Accesso")
++                    .color(.white)
++                }
++
++                Div().clear(.both).height(7.px)
++
++                Div{
++
++                    Div()
++                    .custom("width", "calc(50% - 7px)")
++                    .class(.roundGrayBlackDark)
++                    .id(.init("pinpatterCanvas"))
++                    .position(.static)
++                    .height(100.percent)
++                    .marginRight(3.px)
++                    .float(.left)
++
++                    Div{
+                         Div{
+-                        
+-                            H3("Datos del orden")
+-                                .color(.lightBlueText)
+-                            
+-                            Div().clear(.both)
+-                                
++                            Label("Tipo de patron")
++                            .color(.white)
++
++                            Div().height(3.px).clear(.both)
++
++                            self.pinPatternSelect
++
++                            Div().height(7.px).clear(.both)
++
++                            Div("Resetear")
++                            .custom("width", "calc(100% - 20px)")
++                            .class(.uibtn)
++                            .onClick{
++
++                                _ = JSObject.global.resetCanvas!()
++
++                                let select = self.pinPatternSelect
++
++                                _ = JSObject.global.loadImageCanvas!("/skyline/media/\(select.text.isEmpty ? "pinpatern_canvas_3x3.png" : select.text)")
++
++                            }
++
++                            Div().height(7.px).clear(.both)
++
++                            Label("PIN / Contraseña")
++                            .color(.white)
++
++                            Div().height(3.px).clear(.both)
++
++                            self.pinOfDeviceField
++
+                         }
+-                        
+-                        /// `idTag1`
+-                        Div(configServiceTags.idTagName)
+-                            .fontSize(self.$selectEquipmentField.map{ $0 == "idTag1" ? 18.px : 14.px })
+-                            .color(self.$selectEquipmentField.map{ $0 == "idTag1" ? .black : .gray })
+-                        
+-                        Div().class(.clear)
+-                        
+-                        self.idTag1
+-                        
+-                        Div().class(.clear)
+-                        
+-                        /// `idTag2`
+-                        Div{
+-                            Div(configServiceTags.secondIDTagName)
+-                                .fontSize(self.$selectEquipmentField.map{ $0 == "idTag2" ? 18.px : 14.px })
+-                                .color(self.$selectEquipmentField.map{ $0 == "idTag2" ? .black : .gray })
+-                                .float(.right)
+-                               
+-                            self.idTag2
+-                            
+-                        }.hidden(!configServiceTags.secondIDTagRequiered)
+-                        Div().class(.clear)
+-                        
+-                        // brandmode 023
+-                        
+-                        if configServiceTags.useBrandModelMode {
+-                            
+-                            ///`tag1`
+-                            Div{
+-                                
+-                                Div{
+-                                    
+-                                    self.tag1Label
+-                                    
+-                                    Label("*")
+-                                        .fontWeight(.bolder)
+-                                        .marginLeft(7.px)
+-                                        .fontSize(16.px)
+-                                        .color(.red)
+-                                        
+-                                }
+-                                
+-                                Div().class(.clear)
+-                                
+-                                self.tag1
+-                                    .onBlur({
+-                                        
+-                                        Dispatch.asyncAfter(0.3) {
+-                                            if let id = self.tag1SelctedItemID {
+-                                                orderManagerBrand.forEach { brand in
+-                                                    if brand.id == id {
+-                                                        self._tag1 = brand.name
+-                                                    }
+-                                                }
+-                                            }
+-                                        }
+-                                        
+-                                    })
+-                                    .onKeyUp({ tf, event in
+-                                        print(event.key)
+-                                        
+-                                        let key = event.key
+-                                        
+-                                        if (key == "ArrowUp") {
+-                                            
+-                                            if let id = self.tag1PreSelctedItemID {
+-                                                
+-                                                var cc = 0
+-                                                var curentSelected = 0
+-                                                
+-                                                self.tag1CurrentSeleccionList.forEach { _id in
+-                                                    if id == _id {
+-                                                        curentSelected += cc
+-                                                    }
+-                                                    cc += 1
+-                                                }
+-                                                
+-                                                print("current selected [up] \(curentSelected)")
+-                                                
+-                                                if curentSelected == 0 { return }
+-                                                
+-                                                self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected - 1)]
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        if (key == "ArrowDown") {
+-                                            
+-                                            if let id = self.tag1PreSelctedItemID {
+-                                                
+-                                                var cc = 0
+-                                                var curentSelected = 0
+-                                                
+-                                                self.tag1CurrentSeleccionList.forEach { _id in
+-                                                    if id == _id {
+-                                                        curentSelected += cc
+-                                                    }
+-                                                    cc += 1
+-                                                }
+-                                                
+-                                                print("current selected [down] \(curentSelected)")
+-                                                
+-                                                if (curentSelected + 1) == self.tag1CurrentSeleccionList.count { return }
+-                                                
+-                                                self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected + 1)]
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        if ignoredKeys.contains(key) { return }
+-                                        
+-                                        if (key == "Enter" || key == "NumpadEnter") {
+-                                            
+-                                            if let id = self.tag1PreSelctedItemID {
+-                                                
+-                                                orderManagerBrand.forEach { brand in
+-                                                    if brand.id == id {
+-                                                        if self.tag1SelctedItemID != brand.id {
+-                                                            /// change name to selected TYPE
+-                                                            self._tag1 = brand.name
+-                                                            self.tag1SelctedItemID = nil
+-                                                            self.tag1SelctedItemID = brand.id
+-                                                            self._tag3 = ""
+-                                                        }
+-                                                        
+-                                                        // Preforme Focus Acctions
+-                                                        self.tag3.select()
+-                                                        self.tag3Focus()
+-                                                    }
+-                                                }
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        /// if any other key
+-                                        self.tag1SelctedItemID = nil
+-                                        
+-                                        self.tag1Focus()
+-                                        
+-                                    })
+-                                    .onClick({ _, event in
+-                                        self.tag1Focus()
+-                                        event.stopPropagation()
+-                                    })
+-                                
+-                                self.tag1ResultsView
+-                                
+-                            }
+-                            
+-                            Div().class(.clear)
+-                            
+-                            ///`tag3`
+-                            Div{
+-
+-                                Div{
+-                                    
+-                                    self.tag3Label
+-                                    
+-                                    Label("*").color(.red)
+-                                        .fontWeight(.bolder)
+-                                        .marginLeft(7.px)
+-                                        .fontSize(16.px)
+-                                        .float(.left)
+-                                    
+-                                }
+-
+-                                Div().class(.clear)
+-                            
+-                                self.tag3
+-                                    .opacity(0.3)
+-                                    .disabled(true)
+-                                    .onBlur({
+-                                        
+-                                        Dispatch.asyncAfter(0.3) {
+-                                            if let id = self.tag3SelctedItemID {
+-                                                orderManagerType.forEach { type in
+-                                                    if type.id == id {
+-                                                        self._tag3 = type.name
+-                                                    }
+-                                                }
+-                                            }
+-                                        }
+-                                        
+-                                    })
+-                                    .onKeyUp({ tf, event in
+-                                        print(event.key)
+-                                        
+-                                        let key = event.key
+-                                        
+-                                        if (key == "ArrowUp") {
+-                                            
+-                                            if let id = self.tag3PreSelctedItemID {
+-                                                
+-                                                var cc = 0
+-                                                var curentSelected = 0
+-                                                
+-                                                self.tag3CurrentSeleccionList.forEach { _id in
+-                                                    if id == _id {
+-                                                        curentSelected += cc
+-                                                    }
+-                                                    cc += 1
+-                                                }
+-                                                
+-                                                print("current selected [up] \(curentSelected)")
+-                                                
+-                                                if curentSelected == 0 { return }
+-                                                
+-                                                self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected - 1)]
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        if (key == "ArrowDown") {
+-                                            
+-                                            if let id = self.tag3PreSelctedItemID {
+-                                                
+-                                                var cc = 0
+-                                                var curentSelected = 0
+-                                                
+-                                                self.tag3CurrentSeleccionList.forEach { _id in
+-                                                    if id == _id {
+-                                                        curentSelected += cc
+-                                                    }
+-                                                    cc += 1
+-                                                }
+-                                                
+-                                                print("current selected [down] \(curentSelected)")
+-                                                
+-                                                if (curentSelected + 1) == self.tag3CurrentSeleccionList.count { return }
+-                                                
+-                                                self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected + 1)]
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        if ignoredKeys.contains(key) { return }
+-                                        
+-                                        if (key == "Enter" || key == "NumpadEnter") {
+-                                            
+-                                            if let id = self.tag3PreSelctedItemID {
+-                                                
+-                                                orderManagerType.forEach { type in
+-                                                    if type.id == id {
+-                                                        
+-                                                        if self.tag3SelctedItemID != type.id {
+-                                                            /// change name to selected TYPE
+-                                                            self._tag3 = type.name
+-                                                            self.tag3SelctedItemID = nil
+-                                                            self.tag3SelctedItemID = type.id
+-                                                            self._tag2 = ""
+-                                                        }
+-                                                        
+-                                                        // Preforme Focus Acctions
+-                                                        self.tag2.select()
+-                                                        self.tag2Focus()
+-                                                    }
+-                                                }
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        /// if any other key
+-                                        self.tag3SelctedItemID = nil
+-                                        
+-                                        self.tag3Focus()
+-                                        
+-                                    })
+-                                    .onClick({ _, event in
+-                                        self.tag3Focus()
+-                                        event.stopPropagation()
+-                                    })
+-                                
+-                                self.tag3ResultsView
+-                                
+-                            }
+-                            
+-                            Div().class(.clear)
+-                            
+-                            ///`tag2`
+-                            Div{
+-                                Div{
+-                                    self.tag2Label
+-                                    
+-                                    Label("*").color(.red)
+-                                        .fontWeight(.bolder)
+-                                        .marginLeft(7.px)
+-                                        .fontSize(16.px)
+-                                        .float(.left)
+-                                        
+-                                }
+-                                
+-                                Div().class(.clear)
+-                                
+-                                self.tag2
+-                                    .disabled(true)
+-                                    .opacity(0.3)
+-                                    .onBlur({
+-                                        
+-                                        Dispatch.asyncAfter(0.3) {
+-                                            if let id = self.tag2SelctedItemID {
+-                                                orderManagerModel.forEach { model in
+-                                                    if model.id == id {
+-                                                        self._tag2 = model.name
+-                                                    }
+-                                                }
+-                                            }
+-                                        }
+-                                        
+-                                    })
+-                                    .onKeyUp({ tf, event in
+-                                        print(event.key)
+-                                        
+-                                        let key = event.key
+-                                        
+-                                        if (key == "ArrowUp") {
+-                                            
+-                                            if let id = self.tag2PreSelctedItemID {
+-                                                
+-                                                var cc = 0
+-                                                var curentSelected = 0
+-                                                
+-                                                self.tag2CurrentSeleccionList.forEach { _id in
+-                                                    if id == _id {
+-                                                        curentSelected += cc
+-                                                    }
+-                                                    cc += 1
+-                                                }
+-                                                
+-                                                print("current selected [up] \(curentSelected)")
+-                                                
+-                                                if curentSelected == 0 { return }
+-                                                
+-                                                self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected - 1)]
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        if (key == "ArrowDown") {
+-                                            
+-                                            if let id = self.tag2PreSelctedItemID {
+-                                                
+-                                                var cc = 0
+-                                                var curentSelected = 0
+-                                                
+-                                                self.tag2CurrentSeleccionList.forEach { _id in
+-                                                    if id == _id {
+-                                                        curentSelected += cc
+-                                                    }
+-                                                    cc += 1
+-                                                }
+-                                                
+-                                                print("current selected [down] \(curentSelected)")
+-                                                
+-                                                if (curentSelected + 1) == self.tag2CurrentSeleccionList.count { return }
+-                                                
+-                                                self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected + 1)]
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        if ignoredKeys.contains(key) { return }
+-                                        
+-                                        if (key == "Enter" || key == "NumpadEnter") {
+-                                            
+-                                            if let id = self.tag2PreSelctedItemID {
+-                                                
+-                                                orderManagerModel.forEach { brand in
+-                                                    if brand.id == id {
+-                                                        /// change name to selected TYPE
+-                                                        self._tag2 = brand.name
+-                                                        //self.tag3SelctedItem = type.name
+-                                                        self.tag2SelctedItemID = nil
+-                                                        self.tag2SelctedItemID = brand.id
+-                                                    }
+-                                                }
+-                                                
+-                                                self.tag1ResultsView.hidden(true)
+-                                                self.tag3ResultsView.hidden(true)
+-                                                self.tag2ResultsView.hidden(true)
+-                                                
+-                                            }
+-                                            
+-                                            return
+-                                        }
+-                                        
+-                                        /// if any other key
+-                                        self.tag2SelctedItemID = nil
+-                                        
+-                                        self.tag2Focus()
+-                                        
+-                                    })
+-                                    .onClick({ _, event in
+-                                        
+-                                        self.selectEquipmentField = "tag2"
+-                                        self.tag1ResultsView.hidden(true)
+-                                        self.tag3ResultsView.hidden(true)
+-                                        self.tag2ResultsView.hidden(false)
+-                                        
+-                                        event.stopPropagation()
+-                                    })
+-                                
+-                                self.tag2ResultsView
+-                            }
+-                            
+-                            Div().class(.clear)
+-                            
+-                        }
+-                        else {
+-                            
+-                            ///`tag1`
+-                            Div{
+-                                
+-                                self.tag1Label
+-                                
+-                                Div().class(.clear)
+-                                
+-                                self.tag1
+-                                
+-                            }.hidden(!configServiceTags.tag1)
+-                            
+-                            Div().class(.clear)
+-                            
+-                            ///`tag3`
+-                            Div{
+-                                self.tag3Label
+-                                
+-                                Div().class(.clear)
+-                                
+-                                self.tag3
+-                                
+-                            }.hidden(!configServiceTags.tag3)
+-                            
+-                            Div().class(.clear)
+-                            
+-                            ///`tag2`
+-                            Div{
+-                                self.tag2Label
+-                                
+-                                Div().class(.clear)
+-                                
+-                                self.tag2
+-                            }
+-                            .hidden(!configServiceTags.tag2)
+-                            
+-                            Div().class(.clear)
+-                            
+-                        }
+-                        
+-                        
+-                        ///`tag4`
+-                        Div{
+-                            Label(configServiceTags.tag4Name)
+-                                .float(.right)
+-                                .color(self.$selectEquipmentField.map{ $0 == "tag4" ? .black : .gray })
+-                                .fontSize(self.$selectEquipmentField.map{ $0 == "tag4" ? 18.px : 14.px })
+-
+-                            Div().class(.clear)
+-                            self.tag4
+-                        }.hidden(!configServiceTags.tag4)
+-                        Div().class(.clear)
+-                        
+-                        ///`tag5`
+-                        Div{
+-                            Label(configServiceTags.tag5Name)
+-                                .float(.right)
+-                                .color(self.$selectEquipmentField.map{ $0 == "tag5" ? .black : .gray })
+-                                .fontSize(self.$selectEquipmentField.map{ $0 == "tag5" ? 18.px : 14.px })
+-
+-                            Div().class(.clear)
+-                            self.tag5
+-                        }.hidden(!configServiceTags.tag5)
+-                        Div().class(.clear)
+-                        
+-                        ///`tag6`
+-                        Div{
+-                            Label(configServiceTags.tag6Name)
+-                                .float(.right)
+-                                .color(self.$selectEquipmentField.map{ $0 == "tag6" ? .black : .gray })
+-                                .fontSize(self.$selectEquipmentField.map{ $0 == "tag6" ? 18.px : 14.px })
+-
+-                            Div().class(.clear)
+-                            self.tag6
+-                        }.hidden(!configServiceTags.tag6)
+-                        Div().class(.clear)
+-                        
+-                        H3("Descripcion de la orden")
+-                            .color(.lightBlueText)
+-                        
+-                        self.descr
+-                        
+-                        Div().class(.clear)
+-                        
+-                        /// Quick Checks
+-                        Div{
+-                            /// checkTag1
+-                            Div{
+-                                Div{
+-                                    self.checkTag1
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-                                
+-                                Div(configServiceTags.checkTag1Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                            }
+-                            .hidden(!configServiceTags.checkTag1)
+-                            .class(.oneHalf)
+-                            
+-                            /// checkTag2
+-                            Div{
+-                                Div{
+-                                    self.checkTag2
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-                                
+-                                Div(configServiceTags.checkTag2Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag2)
+-                            .class(.oneHalf)
+-                            
+-                            /// checkTag3
+-                            Div{
+-                                Div{
+-                                    self.checkTag3
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-                                Div(configServiceTags.checkTag3Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag3)
+-                            .class(.oneHalf)
+-                            
+-                            /// checkTag4
+-                            Div{
+-                                Div{
+-                                    self.checkTag4
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-                                
+-                                Div(configServiceTags.checkTag4Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag4)
+-                            .class(.oneHalf)
+-                            
+-                            /// checkTag5
+-                            Div{
+-                                Div{
+-                                    self.checkTag5
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-                                Div(configServiceTags.checkTag5Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag5)
+-                            .class(.oneHalf)
+-                            
+-                            /// checkTag6
+-                            Div{
+-                                Div{
+-                                    self.checkTag6
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-
+-                                Div(configServiceTags.checkTag6Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag6)
+-                            .class(.oneHalf)
+-                            /// checkTag7
+-                            Div{
+-                                Div{
+-                                    self.checkTag7
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-
+-                                Div(configServiceTags.checkTag7Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag7)
+-                            .class(.oneHalf)
+-                            /// checkTag8
+-                            Div{
+-                                Div{
+-                                    self.checkTag8
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-
+-                                Div(configServiceTags.checkTag8Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag8)
+-                            .class(.oneHalf)
+-                            /// checkTag9
+-                            Div{
+-                                Div{
+-                                    self.checkTag9
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-
+-                                Div(configServiceTags.checkTag9Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag9)
+-                            .class(.oneHalf)
+-                            /// checkTag10
+-                            Div{
+-                                Div{
+-                                    self.checkTag10
+-                                }
+-                                .width(70.px)
+-                                .float(.left)
+-
+-                                Div(configServiceTags.checkTag10Name)
+-                                .custom("width", "calc(100% - 70px)")
+-                                .class( .oneLineText)
+-                                .color(.white)
+-                                .float(.left)
+-                                Div().class(.clear)
+-                            }
+-                            .hidden(!configServiceTags.checkTag10)
+-                            .class(.oneHalf)
+-                            
+-                        }
+-                        
+-                        Div().class(.clear)
+-                        
+-                        ForEach(self.$equipments) { equipment in
+-                            Div{
+-                                
+-                                Img()
+-                                    .src("/skyline/media/cross.png")
+-                                    .marginRight(3.px)
+-                                    .cursor(.pointer)
+-                                    .float(.right)
+-                                    .onClick {
+-                                        var _equipments: [EquipmentObject] = []
+-                                        
+-                                        self.equipments.forEach { _equipment in
+-                                            
+-                                            if equipment.refid == _equipment.refid {
+-                                                return
+-                                            }
+-                                            
+-                                            _equipments.append(_equipment)
+-                                            
+-                                        }
+-                                        
+-                                        self.equipments = _equipments
+-                                        
+-                                    }
+-                                
+-                                Div("\(equipment.tag1) \(equipment.tag2) \(equipment.tag3) \(equipment.tag4)".purgeSpaces)
+-                                    .custom("width", "calc(100% - 35px)")
+-                                    .class(.oneLineText, .uibtnLarge)
+-                                    
+-                            }
+-                            .width(97.percent)
+-                        }
+-                        
+-                        Div().class(.clear)
+-                        
+-                        /// PIN  Pattrn 
+-
+-                        if configStore.print.image == .pinpattern {
+-
+-                            Div{
+-                                H2("PATRON / PIN de  Accesso")
+-                                .color(.white)
+-                            }
+-
+-                            Div().clear(.both).height(7.px)
+-
+-                            Div{
+-
+-                                Div()
+-                                .custom("width", "calc(50% - 7px)")
+-                                .class(.roundGrayBlackDark)
+-                                .id(.init("pinpatterCanvas"))
+-                                .position(.static)
+-                                .height(100.percent)
+-                                .marginRight(3.px)
+-                                .float(.left)
+-
+-                                Div{
+-                                    Div{
+-                                        Label("Tipo de patron")
+-                                        .color(.white)
+-
+-                                        Div().height(3.px).clear(.both)
+-
+-                                        self.pinPatternSelect
+-
+-                                        Div().height(7.px).clear(.both)
+-
+-                                        Div("Resetear")
+-                                        .custom("width", "calc(100% - 20px)")
+-                                        .class(.uibtn)
+-                                        .onClick{
+-                                            
+-                                            _ = JSObject.global.resetCanvas!()
+-                                            
+-                                            let select = self.pinPatternSelect
+-
+-                                            _ = JSObject.global.loadImageCanvas!("/skyline/media/\(select.text.isEmpty ? "pinpatern_canvas_3x3.png" : select.text)")
+-
+-                                        }
+-
+-                                        Div().height(7.px).clear(.both)
+-
+-                                        Label("PIN / Contraseña")
+-                                        .color(.white)
+-
+-                                        Div().height(3.px).clear(.both)
+-
+-                                        self.pinOfDeviceField
+-
+-                                    }
+-                                    .margin(all:3.px)
+-
+-                                }
+-                                .height(100.percent)
+-                                .width(50.percent)
+-                                .float(.left)
+-
+-                            }
+-                            .width(100.percent)
+-                            .height(200.px)
+-
+-                            Div().height(12.px).clear(.both)
+-
+-                        }
+-                        else if configStore.print.image == .location {
+-
+-                            Div{
+-                                H2("Solicitar Ubicación")
+-                                .color(.white)
+-                            }
+-
+-                            Div().clear(.both).height(7.px)
+-
+-                            Div{
+-                                Img()
+-                                    .src("/skyline/media/locationToBeRequested.png")
+-                                    .custom("width", "calc(100% - 24px)")
+-                            }
+-                            .align(.center)
+-                        }
+-                        
+-                        Div{
+-                            
+-                            Img()
+-                                .src("skyline/media/add.png")
+-                                .paddingRight(7.px)
+-                                .height(24.px)
+-                            
+-                            Span("Agregar \(configServiceTags.typeOfServiceObject.description) Adicional")
+-                        }
+-                        .fontSize(20.px)
+-                        .align(.center)
+-                        .class(.uibtn)
+-                        .onClick{
+-                            addToDom(StartServiceOrderEquipmentView(
+-                                equipment: nil,
+-                                callback: { equipment in
+-                                    self.equipments.append(equipment)
+-                                }))
+-                        }
+-                         
+-                    }
+-                    .padding(all: 7.px)
+-                }
+-                .custom("width", "calc(50% - 0px)")
+-                .height(100.percent)
+-                .overflow(.auto)
+-                .float(.left)
+-            
++                        .margin(all:3.px)
++
++                    }
++                    .height(100.percent)
++                    .width(50.percent)
++                    .float(.left)
++
++                }
++                .width(100.percent)
++                .height(200.px)
++
++                Div().height(12.px).clear(.both)
++
++            }
++            else if configStore.print.image == .location {
++
+                 Div{
+-                    Div("Crear Orden")
+-                        .fontSize(18.px)
+-                        .class(.uibutton)
+-                        .onClick{ _, event in
+-                            self.createOrder()
+-                            event.preventDefault()
+-                            
+-                        }
+-                }
+-                .border(width: .thin, style: .solid, color: .white)
+-                .backgroundColor(h: 0, s: 0, l: 0, a: 0.5)
+-                .padding(v: 7.px, h: 12.px)
+-                .borderRadius(all: 12.px)
+-                .paddingBottom(7.px)
+-                .position(.fixed)
+-                .bottom(25.px)
+-                .right(25.px)
+-                
+-            }
+-            .custom("height", "calc(100% - 35px)")
+-            .width(66.percent)
+-            .float(.left)
+-            
+-        }
+-        .custom("height", "calc(100% - 85px)")
+-        .custom("left", "calc(5% - 12px)")
+-        .backgroundColor(.grayBlack)
+-        .borderRadius(all: 24.px)
+-        .padding(all: 12.px)
+-        .position(.absolute)
+-        .width(90.percent)
+-        .top(36.px)
+-        .onClick {
+-            
+-            Dispatch.asyncAfter(0.1) {
+-                self.tag1ResultsView.hidden(true)
+-                self.tag2ResultsView.hidden(true)
+-                self.tag3ResultsView.hidden(true)
+-            }
+-            
+-        }
+-        
++                    H2("Solicitar Ubicación")
++                    .color(.white)
++                }
++
++                Div().clear(.both).height(7.px)
++
++                Div{
++                    Img()
++                        .src("/skyline/media/locationToBeRequested.png")
++                        .custom("width", "calc(100% - 24px)")
++                }
++                .align(.center)
++            }
++
++            Div{
++
++                Img()
++                    .src("skyline/media/add.png")
++                    .paddingRight(7.px)
++                    .height(24.px)
++
++                Span("Agregar \(configServiceTags.typeOfServiceObject.description) Adicional")
++            }
++            .fontSize(20.px)
++            .align(.center)
++            .class(.uibtn)
++            .onClick{
++                addToDom(StartServiceOrderEquipmentView(
++                    equipment: nil,
++                    callback: { equipment in
++                        self.equipments.append(equipment)
++                    }))
++            }
++        }
+     }
+-    
++
+     override func buildUI() {
++        TCCrystalSurfaceTheme.apply(to: self, variant: .startServiceOrder)
++
+         position(.absolute)
+         height(100.percent)
+         width(100.percent)
+--- before/VTitle.swift
++++ after/VTitle.swift
+@@ -19,6 +19,7 @@
+     public init<U>(
+         _ title: U,
+         icon: String? = nil,
++        closeButtonId: Id? = nil,
+         @DOM actions: @escaping DOM.Block,
+         onClose: (() -> Void)? = nil
+     ) where U: UniValue, U.UniValue == String {
+@@ -28,6 +29,9 @@
+ 
+         _ = titleView.innerText(title)
+         actionsView.parseDOMItem(actions().domContentItem)
++        if let closeButtonId {
++            closeButton.id(closeButtonId)
++        }
+         configure()
+     }
+ 
+--- before/TCCrystalSurfaceTheme.swift
++++ after/TCCrystalSurfaceTheme.swift
+@@ -19,6 +19,7 @@
+     case highPriorityNote
+     case historyTripProcessing
+     case productAudit
++    case startServiceOrder
+     case trip
+     case taskRequest
+ 
+@@ -50,6 +51,8 @@
+             return TCCrystalSurfaceClass.historyTripProcessing
+         case .productAudit:
+             return TCCrystalSurfaceClass.productAudit
++        case .startServiceOrder:
++            return TCCrystalSurfaceClass.startServiceOrder
+         case .trip:
+             return TCCrystalSurfaceClass.trip
+         case .taskRequest:
+@@ -100,6 +103,9 @@
+     static let customerCreation = "tc-crystal-customer-creation"
+     static let customerLookup = "tc-crystal-customer-lookup"
+     static let customerSearch = "tc-crystal-customer-search"
++    static let startServiceOrder = "tc-crystal-start-service-order"
++    static let startServiceOrderActions = "tc-start-service-order-actions"
++    static let startServiceOrderChargeActions = "tc-start-service-order-charge-actions"
+     static let customerLookupPanel = "tc-crystal-customer-lookup-panel"
+     static let customerLookupBody = "tc-crystal-customer-lookup-body"
+     static let customerLookupToolbar = "tc-crystal-customer-lookup-toolbar"
+@@ -218,7 +224,14 @@
+         let customerDataPanel = "\(customerForms) .\(TCCrystalSurfaceClass.customerDataPanel)"
+         let customerSearchRoot = "\(root).\(TCCrystalSurfaceClass.customerSearch)"
+         let customerLookupRoot = "\(root).\(TCCrystalSurfaceClass.customerLookup)"
+-        let goodButton = "\(customerSearchRoot) .\(TCCrystalSurfaceClass.goodButton)"
++        let startOrder = "\(root).\(TCCrystalSurfaceClass.startServiceOrder)"
++        let startOrderPanel = "\(startOrder) .\(TCTripBetaClass.popUpPanel)"
++        let startOrderTitle = "\(startOrderPanel) > .\(TCTripBetaClass.title)"
++        let startOrderBody = "\(startOrderPanel) > .\(TCTripBetaClass.bodyGrid)"
++        let startOrderColumns = "\(startOrderBody) > .\(TCTripBetaClass.gridOneThird)"
++        let startOrderCards = "\(startOrderColumns) > .\(TCTripBetaClass.box)"
++        let goodButton = ":is(\(customerSearchRoot), \(startOrder)) .\(TCCrystalSurfaceClass.goodButton)"
++        let defaultInputRoot = "\(root):where(:not(.\(TCCrystalSurfaceClass.startServiceOrder)))"
+         let highPriorityRoot = "\(root).\(TCCrystalSurfaceClass.highPriorityNote)"
+         let historyTripProcessingRoot = "\(root).\(TCCrystalSurfaceClass.historyTripProcessing)"
+         let tripRoot = "\(root).\(TCCrystalSurfaceClass.trip)"
+@@ -276,7 +289,7 @@
+                 .custom("border-color", "var(--tc-crystal-blue) !important")
+                 .custom("box-shadow", "inset 0 0 0 1px var(--tc-crystal-blue), 0 0 8px color-mix(in srgb, var(--tc-crystal-blue) 65%, transparent), 0 0 16px color-mix(in srgb, var(--tc-crystal-blue) 30%, transparent)")
+ 
+-            CSSRule(Pointer("\(root) input, \(root) select, \(root) textarea"))
++            CSSRule(Pointer("\(defaultInputRoot) input, \(root) select, \(root) textarea"))
+                 .custom("background", "rgba(2, 16, 29, 0.76) !important")
+                 .custom("border-color", "rgba(106, 178, 221, 0.3) !important")
+                 .custom("color", "var(--tc-crystal-ink) !important")
+@@ -314,6 +327,93 @@
+                 .custom("border-color", "#49b9f5 !important")
+                 .custom("box-shadow", "0 12px 30px rgba(0, 0, 0, 0.32), 0 0 18px rgba(73, 185, 245, 0.16)")
+                 .custom("transform", "translateY(-1px)")
++        }
++
++        WebApp.current.addStylesheet {
++            CSSRule(Pointer(startOrderPanel))
++                .custom("display", "flex")
++                .custom("flex-direction", "column")
++                .custom("gap", "12px")
++                .custom("padding", "12px")
++                .custom("background", "linear-gradient(145deg, rgba(8, 34, 54, 0.84), rgba(4, 16, 29, 0.72)) !important")
++
++            CSSRule(Pointer(startOrderTitle))
++                .custom("background", "rgb(37, 44, 59) !important")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-radius", "10px")
++                .custom("flex-shrink", "0")
++
++            CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.titleText), \(startOrderCards) h3"))
++                .custom("color", "var(--tc-crystal-blue)")
++
++            CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.titleActions)"))
++                .custom("flex-wrap", "wrap")
++
++            CSSRule(Pointer(startOrderBody))
++                .custom("height", "auto")
++                .custom("flex", "1 1 0")
++                .custom("min-height", "0")
++                .custom("grid-template-rows", "minmax(0, 1fr)")
++                .custom("padding", "0")
++                .custom("align-content", "stretch")
++                .custom("background", "transparent")
++
++            CSSRule(Pointer(startOrderColumns))
++                .custom("min-height", "0")
++                .custom("align-content", "stretch")
++
++            CSSRule(Pointer(startOrderCards))
++                .custom("min-height", "0")
++                .custom("overflow", "auto")
++                .custom("padding", "12px")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("border-left", "3px solid var(--tc-crystal-blue) !important")
++
++            CSSRule(Pointer("\(startOrderCards) .oneLineText"))
++                .custom("max-width", "100%")
++
++            CSSRule(Pointer("\(startOrderPanel) > .\(TCCrystalSurfaceClass.startServiceOrderActions)"))
++                .custom("display", "flex")
++                .custom("justify-content", "flex-end")
++                .custom("flex-shrink", "0")
++
++            CSSRule(Pointer("\(startOrderCards) .\(TCCrystalSurfaceClass.startServiceOrderChargeActions) .\(TCTripBetaClass.uiSmallButton)"))
++                .custom("background", "rgb(18, 46, 68)")
++                .custom("color", "var(--tc-crystal-ink)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++
++            // Use a color layer so loading and validation icons keep their background images.
++            CSSRule(Pointer("\(startOrder) input:not([type=\"checkbox\"], [type=\"radio\"], [type=\"file\"]), \(startOrder) select, \(startOrder) textarea"))
++                .custom("color", "var(--tc-crystal-ink) !important")
++                .custom("background-color", "rgb(6, 25, 42) !important")
++                .custom("border-color", "rgb(36, 90, 124) !important")
++                .custom("box-sizing", "border-box")
++
++            MediaRule(.screen.maxWidth(900.px)) {
++                CSSRule(Pointer(startOrderBody))
++                    .custom("grid-template-rows", "none")
++                    .custom("align-content", "start")
++
++                CSSRule(Pointer(startOrderColumns))
++                    .custom("grid-column", "1 / -1")
++
++                CSSRule(Pointer(startOrderCards))
++                    .custom("overflow", "visible")
++            }
++
++            MediaRule(.screen.maxWidth(600.px)) {
++                CSSRule(Pointer(startOrderTitle))
++                    .custom("grid-template-columns", "minmax(0, 1fr) auto")
++
++                CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.titleActions)"))
++                    .custom("grid-row", "2")
++                    .custom("grid-column", "1 / -1")
++                    .custom("justify-content", "flex-start")
++
++                CSSRule(Pointer("\(startOrderTitle) .\(TCTripBetaClass.close)"))
++                    .custom("grid-row", "1")
++                    .custom("grid-column", "2")
++            }
+         }
+ 
+         WebApp.current.addStylesheet {
+--- before/addToDom.swift
++++ after/addToDom.swift
+@@ -229,7 +229,7 @@
+     if case .standard = presentation {
+         if view is SearchCustomerView || view is SearchSubCustomerView || view is CreateNewCusomerView ||
+             view is CreateNewCustomerDataView || view is ManageSubCustomerAccountView ||
+-            view is ManualAddressSearch || view is ConfirmAdddressLocationView {
++            view is ManualAddressSearch || view is ConfirmAdddressLocationView || view is StartServiceOrder {
+             resolvedPresentation = .glass
+         }
+     }

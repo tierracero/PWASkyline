@@ -1,5 +1,51 @@
 # Tasks Archive
 
+## UI-SERVICE-ORDER-TIERRA-CERO — Shared layout and dark crystal form
+
+- Migrated `StartServiceOrder` to shared TierraCero modal, title, grid, cards and action buttons. The task authorization view supplies the visual reference for the single backdrop, navy glass, graphite header and cyan accents. Existing close confirmation, keyboard close ID, form callbacks and rewards design are preserved. IDs SWWEB-001/002/003.
+- Reviewed the moved field blocks, close and submit wiring, scoped theme, whitespace and Git status. Build and live browser verification remain pending.
+
+## UI-SERVICE-ORDER-REWARDS — Compact rewards header button
+
+- 2026-12-15. Replaced the rewards block in `StartServiceOrder` with the approved right-aligned blue and gold header button and transparent Level Up star. The existing rewards configuration controls visibility, and the current card state switches the button from the existing activation flow to the disabled 0 Puntos label. IDs SWWEB-001/002/003 and PWA-001/002/003.
+- Reviewed the source diff, card enrollment paths and source asset packaging. The PNG has an alpha channel. Build, tests and live rendering remain unverified.
+
+## UI-CUSTOMER-SEARCH-CREATE-001 — Discreet create-account title action
+
+- 2026-12-15. Resolved the `SearchCustomerView` title-bar TODO with a small “Crear Cuenta” button using the existing secondary styling, 13px text and 80% opacity. It forwards the trimmed current search term with an empty account array through `completeSearch`, reusing all callers' established creation flow and one-shot completion protection. IDs SWWEB-001/002/003.
+- Reviewed the VTitle action layout, empty-array caller contracts, current-term forwarding, late-response guard, focused diff/whitespace and baseline preservation. The existing no-result action and user-owned Table.swift changes remain untouched. Builds/tests and live browser validation were not run; no staging or commit. Evidence: `.artifacts/planning/customer-search-create-button-2026-12-15/`.
+
+## UI-CUSTOMER-SEARCH-GLOW-001 — Blue selected-result border and halo
+
+- 2026-12-15. Added a customerSearch-only crystal selector for `.tc-v-box[role="option"][aria-selected="true"]` to override the generic important border color with the existing crystal-blue palette, reinforce the inner edge and add two soft outer glow layers. Higher specificity preserves the selection halo during hover/focus without changing normal cards. Added 7px horizontal result-panel gutters so side glow remains visible inside the scroller. IDs SWWEB-001/002.
+- Existing keyboard/focus-selected ARIA state drives the rule; selection behavior and user row markup remain unchanged. Reviewed palette reuse, cascade specificity, clipping/layout bounds, focused diff/whitespace and tracked-file preservation. Builds/tests and live browser rendering were not run; no staging or commit. Evidence: `.artifacts/planning/customer-search-selected-glow-2026-12-15/`.
+
+## UI-CUSTOMER-SEARCH-KEYBOARD-001 — Arrow navigation and Enter selection
+
+- 2026-12-15. `SearchCustomerView` highlights its first result, handles input/card ↑/↓ through clamped account-ID navigation, and keeps the active row visible by adjusting only the result panel's scroll position. Input Enter/NumpadEnter selects the active account; without matches it retains manual search. Focused cards retain Enter/Space and clicking. Replaced keyup submission with keydown handling, suppressing default key behavior, IME composition and repeated Enter. Existing user row layout/colors remain for unselected items; selection uses the shared blue accent and explicit RGB `#252c3b` surface. IDs SWWEB-001/002/003.
+- Per-view combobox/listbox/option IDs and active/selected attributes track the highlight. Result replacement clears old row references and resets selection; teardown removes highlight listeners/references. Existing validation, request/loading flow, one-shot callback and manual Buscar behavior are preserved. Keyboard/style/DOM APIs, empty/boundary/reset/action paths, focused source/diff and preservation checks reviewed. No builds/tests/compiler or live browser validation ran; no staging or commit. Evidence: `.artifacts/planning/customer-search-keyboard-2026-12-15/`.
+
+## UI-CUSTOMER-SEARCH-RESULTS-001 — Render and select account matches
+
+- 2026-12-15. Replaced empty account rows in `SearchCustomerView.swift` with reusable `VBox(.interactive)` cards for business/personal name, folio, mobile and email. Corrected inverted result-list visibility and retained the 200px scroll area. Click or focused Enter/Space selects one account through the existing callback; manual Buscar retains its full-array behavior. One-shot completion prevents competing selections/manual replies from notifying twice. IDs SWWEB-001/002/003.
+- Typing clears obsolete cards; delayed requests/responses compare to the current normalized term and mounted/completed state. Existing `.isLoading` counts finish before stale-response rejection. Teardown invalidates completion and removes account listeners. Shared fields, all three caller contracts, state/list rendering, loading/selection paths, focused diff and preservation checks reviewed. Builds/tests and live browser validation were not run; no staging or commit. Evidence: `.artifacts/planning/customer-search-results-2026-12-15/`.
+
+## UI-CUSTOMER-SEARCH-LOADING-001 — Input loading indicator
+
+- 2026-12-15. `SearchCustomerView.seachCustomerField` applies the existing `.isLoading` class immediately before both typing-triggered and manual account requests. A private pending-request count removes it only after all overlapping callbacks complete; teardown resets the count and class. Validation, debounce, callbacks, search results and the existing manual loading overlay are unchanged. IDs SWWEB-001/002/003.
+- Reviewed both request/completion paths, API callback error coverage, teardown, focused source/diff, whitespace and preservation checks. No builds/tests or browser validation run; no staging or commit. Evidence: `.artifacts/planning/customer-search-loading-2026-12-15/`.
+
+## UI-CUSTOMER-SEARCH-HINT-001 — Keyboard navigation placeholder
+
+- 2026-12-15. Replaced the empty results placeholder in `SearchCustomerView.swift` with “Buscar cliente, usa flechas ⬆️ ⬇️ y ENTER para navegar”, using the arrow-icon style supplied by the user. Reuses the existing centered `Table.noResult(label:)` presentation and preserves user search/layout changes. IDs SWWEB-001/002. This is a presentation hint only; keyboard/search behavior is unchanged.
+- Focused source/diff, whitespace and preservation checks reviewed. Builds/tests and live browser rendering were not run; no staging or commit. Evidence: `.artifacts/planning/customer-search-hint-2026-12-15/`.
+
+## UI-U-BUTTON-ICON-001 — Chainable icons on large and small buttons
+
+- 2026-12-15. Added `.icon(_ image: Img) -> Self` to `ULargeButton` and `USmallButton` in `UButtons.swift`, using one fileprivate helper. A marked icon replaces its predecessor, keeps an explicit inline height or defaults to `1em`, and displays before the title. The WASM helper retains/seeds the first text node so Web title/state updates preserve the icon. Existing constructors, theme colors/classes and consumers are unchanged. IDs SWWEB-001/002/003.
+- Compile correction: the user-supplied build log shows successful native App/Service builds, followed by WASM failures for ambiguous `firstChild`/`ownerDocument` dynamic members and untyped `.null`. Added an explicit JavaScriptKit import, `JSValue` annotations on both property locals, and `JSValue.null`. Checked the installed overload declarations and focused correction diff; no rebuild/tests were run, so corrected WASM compilation remains unverified.
+- Reviewed installed Web title/DOM lifecycle behavior, focused source/diff and whitespace checks. A concurrent change to `SearchCustomerView.swift` was detected during the final hash audit and left untouched. No new tests for this reversible UI helper. Builds/tests were not run because this task has no separate authorization under AGENTS.md; live browser rendering remains unverified. No staging or commit. Evidence: `.artifacts/planning/u-button-icons-2026-12-15/`.
+
 Verified completed tasks live here.
 
 ## FISCAL-PDF-DOWNLOAD — Fetch issued fiscal PDFs through SkylineServer

@@ -1,0 +1,115 @@
+diff --git a/.agent/PROJECT_MEMORY.md b/.agent/PROJECT_MEMORY.md
+index 4e53c4c..d2b2f42 100644
+--- a/.agent/PROJECT_MEMORY.md
++++ b/.agent/PROJECT_MEMORY.md
+@@ -2,6 +2,10 @@
+ 
+ Durable facts and current state for PWASkyline. Link to authority instead of duplicating rules.
+ 
++## U button icons
++
++- `ULargeButton` and `USmallButton` accept `.icon(Img)` in fluent chains. Icon replacement, sizing and reactive-title compatibility are owned by `Controls/UButtons.swift` and documented in [Swift Web architecture](architecture/SWIFWEB_APP_ARCHITECTURE.md).
++
+ ## Product Identity
+ 
+ - **Project**: PWASkyline.
+diff --git a/.agent/TASKS_ARCHIVE.md b/.agent/TASKS_ARCHIVE.md
+index 1a0b5ba..5fd3d63 100644
+--- a/.agent/TASKS_ARCHIVE.md
++++ b/.agent/TASKS_ARCHIVE.md
+@@ -1,5 +1,10 @@
+ # Tasks Archive
+ 
++## UI-U-BUTTON-ICON-001 — Chainable icons on large and small buttons
++
++- 2026-12-15. Added `.icon(_ image: Img) -> Self` to `ULargeButton` and `USmallButton` in `UButtons.swift`, using one fileprivate helper. A marked icon replaces its predecessor, keeps an explicit inline height or defaults to `1em`, and displays before the title. The WASM helper retains/seeds the first text node so Web title/state updates preserve the icon. Existing constructors, theme colors/classes and consumers are unchanged. IDs SWWEB-001/002/003.
++- Reviewed installed Web title/DOM lifecycle behavior, focused source/diff and whitespace checks. A concurrent change to `SearchCustomerView.swift` was detected during the final hash audit and left untouched. No new tests for this reversible UI helper. Builds/tests were not run because this task has no separate authorization under AGENTS.md; live browser rendering remains unverified. No staging or commit. Evidence: `.artifacts/planning/u-button-icons-2026-12-15/`.
++
+ Verified completed tasks live here.
+ 
+ ## FISCAL-PDF-DOWNLOAD — Fetch issued fiscal PDFs through SkylineServer
+diff --git a/.agent/architecture/SWIFWEB_APP_ARCHITECTURE.md b/.agent/architecture/SWIFWEB_APP_ARCHITECTURE.md
+index e6999e5..464e403 100644
+--- a/.agent/architecture/SWIFWEB_APP_ARCHITECTURE.md
++++ b/.agent/architecture/SWIFWEB_APP_ARCHITECTURE.md
+@@ -4,6 +4,8 @@ Authoritative rules: `SWWEB-*`.
+ 
+ ## Verified Facts
+ 
++- `ULargeButton` and `USmallButton` expose chainable `.icon(_ image: Img) -> Self`. A shared helper replaces the previous marked icon, defaults an unset inline image height to `1em`, and aligns it before the title through flex order. In WASM the image remains after a leading text node (created empty if necessary), preserving the existing Web state-bound and `innerText` title updates without extra listeners or constructor changes. Theme classes/colors remain in place. Source/framework/diff reviewed; builds/tests and live browser rendering remain unverified.
++
+ - `SelectCalendarDate` uses `DateRangeSelection.calendar` (Gregorian America/Monterrey) for today, saved-date validation, month navigation, grid/header/weekday rendering and callback construction, returning unshifted Unix seconds. Navigation adds calendar months from the first day and extracts normalized 1...12 month/year values, retaining the current-month lower bound; invalid saved stamps fall back to business today. Each rendered grid captures its year/month for selection callbacks. Extracted production checks passed six conversion fixtures and 141 selection/navigation checks per host zone under UTC, Los Angeles and Monterrey, including December 17, 2026, year boundaries and retained-cell selection. Full App build and live browser behavior remain unverified.
+ 
+ - PWA input/report/export/printing/greeting/reminder code has no ad-hoc six-hour timestamp/hour arithmetic. Explicit fixed-zone definitions in trip parsers and the separate fiscal five-second adjustment remain. A subsequent range correction uses TCFundamentals DateRangeSelection.calendar (Gregorian America/Monterrey) for preset component extraction/reconstruction and manual range construction in all 12 consuming PWA views. Existing period lengths and endpoint precision are preserved. Other calendar-picker, trip-component and string-parser paths remain separate review items. API payload shapes and stored records are unchanged by the source migration itself.
+diff --git a/Sources/App/TierraCeroCustomUI/Controls/UButtons.swift b/Sources/App/TierraCeroCustomUI/Controls/UButtons.swift
+index ddaf923..ce8c7b3 100644
+--- a/Sources/App/TierraCeroCustomUI/Controls/UButtons.swift
++++ b/Sources/App/TierraCeroCustomUI/Controls/UButtons.swift
+@@ -14,6 +14,13 @@ public final class USmallButton: Button {
+         self.class(Class(TCTripBetaClass.uiButton))
+         self.class(Class(TCTripBetaClass.uiSmallButton))
+     }
++
++    /// Sets the leading icon, replacing a previously assigned image.
++    @discardableResult
++    public func icon(_ image: Img) -> Self {
++        setUButtonIcon(image, on: self)
++        return self
++    }
+ }
+ 
+ public final class ULargeButton: Button {
+@@ -25,4 +32,53 @@ public final class ULargeButton: Button {
+         self.class(Class(TCTripBetaClass.uiButton))
+         self.class(Class(TCTripBetaClass.uiLargeButton))
+     }
++
++    /// Sets the leading icon, replacing a previously assigned image.
++    @discardableResult
++    public func icon(_ image: Img) -> Self {
++        setUButtonIcon(image, on: self)
++        return self
++    }
++}
++
++@MainActor
++fileprivate func setUButtonIcon(_ image: Img, on button: Button) {
++    let iconClass = "tc-u-button-icon"
++    for child in button.properties.subElements where child.properties._classes.contains(iconClass) {
++        child.remove()
++    }
++
++    #if arch(wasm32)
++    // Web updates a button's first text node for state-bound titles. Keep that
++    // node ahead of the image, including when the initial title is empty.
++    let firstChild = button.domElement.firstChild
++    if firstChild.isNull || firstChild.isUndefined || firstChild.nodeType.number != 3 {
++        let document = button.domElement.ownerDocument
++        if let title = document.createTextNode.function?.callAsFunction(optionalThis: document.object, "") {
++            button.domElement.insertBefore.function?.callAsFunction(
++                optionalThis: button.domElement.object,
++                title,
++                firstChild.isUndefined ? .null : firstChild
++            )
++        }
++    }
++    let height = image.domElement.style.height.string ?? ""
++    #else
++    let height = image.properties.styles["height"] ?? ""
++    #endif
++
++    if height.isEmpty {
++        image.custom("height", "1em")
++    }
++    image
++        .class(Class(iconClass))
++        .custom("order", "-1")
++        .custom("flex-shrink", "0")
++        .custom("margin-right", "0.45em")
++
++    button
++        .custom("display", "inline-flex")
++        .custom("align-items", "center")
++        .custom("justify-content", "center")
++    button.appendChild(image)
+ }

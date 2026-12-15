@@ -250,7 +250,7 @@ public class SKLogInStyle: Stylesheet {
         Rule(Pointer(".tc-login-recovery-popup .tc-v-body-grid"))
             .position(.relative)
             .custom("padding", "16px")
-            .custom("gap", "12px")
+            //.custom("gap", "3px")
 
         Rule(Pointer(".tc-login-recovery-popup .tc-login-recovery-card"))
             .custom("padding", "18px !important")

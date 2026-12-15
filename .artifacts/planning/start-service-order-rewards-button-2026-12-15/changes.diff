@@ -1,0 +1,143 @@
+--- before/StartServiceOrder.swift
++++ after/StartServiceOrder.swift
+@@ -300,15 +300,33 @@
+         .class(.textFiledBlackDark)
+         .custom("width", "calc(100% - 10px)")
+     
+-    lazy var cardIdField = Div(self.$cardId.map{ $0.isEmpty ? "sw-23AB1234" : $0 })
+-        .custom("width", "calc(100% - 64px)")
+-        .class(.textFiledBlackDark)
+-        .cursor(.pointer)
+-        .color(.gray)
+-        .onClick {
+-            self.activateRewards()
+-        }
+-    
++    private lazy var rewardsButton = USmallButton(self.$cardId.map {
++        $0.isEmpty ? "Activar Recompensas" : "0 Puntos"
++    })
++    .icon(
++        Img()
++            .src("/skyline/media/rewards-level-up.png")
++            .alt("")
++            .height(28.px)
++    )
++    .attribute("type", "button")
++    .title("Recibirá puntos por cada compra o servicio. Aplican TyC.")
++    .fontSize(13.px)
++    .fontWeight(.bold)
++    .color(.init(r: 255, g: 225, b: 154))
++    .border(width: .thin, style: .solid, color: .init(r: 219, g: 169, b: 71))
++    .borderRadius(all: 8.px)
++    .custom("background", "linear-gradient(180deg, rgb(25, 78, 125), rgb(11, 39, 78))")
++    .custom("box-shadow", "inset 0 1px 0 rgba(255, 225, 154, 0.22), 0 0 10px rgba(77, 191, 255, 0.22)")
++    .custom("min-height", "34px")
++    .custom("padding", "2px 10px 2px 5px")
++    .marginRight(7.px)
++    .float(.right)
++    .disabled(self.$cardId.map { !$0.isEmpty })
++    .onClick { [weak self] in
++        self?.activateRewards()
++    }
++
+     lazy var dateDay = Strong(self.$sugestedPromiseDay)
+         .class(.textFiledBlackDark)
+         .width(100.percent)
+@@ -797,7 +815,7 @@
+         }
+ 
+     lazy var fileLoader: InputFile = InputFile()
+-        .accept(["application/vnd.ms-excel", "text/csv", "text/plain",]) // , ".heic"
++        .accept(["application/vnd.ms-excel", "text/csv", "text/plain"]) // , ".heic"
+         .hidden(true)
+ 
+     @DOM override var body: DOM.Content {
+@@ -824,7 +842,9 @@
+                         )
+                     }
+                 
+-                // TODO: Add rewards buttons
++                if configStoreProcessing.rewardsPrograme != nil {
++                    self.rewardsButton
++                }
+ 
+                 Div{
+ 
+@@ -854,6 +874,8 @@
+                 H2("Crear Nueva Orden")
+                     .color(.lightBlueText)
+ 
++                Div().clear(.both)
++
+             }
+             .paddingBottom(7.px)
+ 
+@@ -965,68 +987,6 @@
+                     .width(50.percent)
+                     .float(.left)
+                     
+-                }
+-                
+-                Div().clear(.both).marginTop(7.px)
+-                
+-                /// Rewards Programe
+-                if configStoreProcessing.rewardsPrograme != nil {
+-                    
+-                    Div{
+-                        
+-                        H3("Recompensas Premier")
+-                            .color(.lightBlueText)
+-                        
+-                        Div()
+-                            .marginTop(3.px)
+-                            .class(.clear)
+-                        
+-                        Img()
+-                            .src(self.$cardId.map{ $0.isEmpty ? "/skyline/media/rewards_unactive.png" : "/skyline/media/rewards_active.png" })
+-                            .custom("width", "calc(100% - 24px)")
+-                            .class(.iconWhite)
+-                        
+-                        Div()
+-                            .marginTop(3.px)
+-                            .class(.clear)
+-                        
+-                        Div{
+-                            
+-                            Img()
+-                                .src("skyline/media/add.png")
+-                                .paddingRight(7.px)
+-                                .height(32.px)
+-                                .float(.right)
+-                                .onClick {
+-                                    self.activateRewards()
+-                                }
+-                            
+-                            self.cardIdField
+-                            
+-                            Div()
+-                                .marginTop(3.px)
+-                                .class(.clear)
+-                            
+-                            Span("Recibira puntos por cada compra o servicio. Aplican TyC.")
+-                                .color(.darkOrange)
+-                            
+-                        }
+-                        .hidden(self.$cardId.map{ !$0.isEmpty })
+-                        
+-                        Div(self.$cardId.map{ $0.isEmpty ? "sw-23AB1234" : $0 })
+-                            .hidden(self.$cardId.map{ $0.isEmpty })
+-                            .custom("width", "calc(100% - 64px)")
+-                            .class(.textFiledBlackDark)
+-                            .cursor(.pointer)
+-                        
+-                        Div()
+-                            .marginTop(7.px)
+-                            .class(.clear)
+-                        
+-                    }
+-                }
+-                else {
+-                    // TODO: Add meth to ivite to join rewards programe
+                 }
+                 
+                 Div().clear(.both).marginTop(7.px)
