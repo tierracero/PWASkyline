@@ -1,0 +1,8 @@
+User explicitly approved focused Swift conversion checks.
+Harness extracts the picker DateComponents/calendar/date conversion and the installed dependency calendar property.
+Commands: env TZ=<zone> swift -module-cache-path /private/tmp/pwaskyline-select-calendar-module-cache .artifacts/planning/select-calendar-callback-2026-12-13/DateConversionCheck.swift
+UTC: PASS, six expected UTC instants and wall-time round trips; old Calendar.current conversion reproduces six-hour error.
+America/Los_Angeles: PASS, six expected UTC instants and wall-time round trips.
+America/Monterrey: PASS, six expected UTC instants and wall-time round trips.
+Fixtures: 16:00, midnight, year rollover at 23:59, leap day, modern summer, historical DST.
+No full App build, browser session, staging or commit.

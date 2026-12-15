@@ -1,0 +1,1 @@
+Exact approved replacement audit passed for 12 files. 24 manual constructors plus fiscal search helper. Unrelated existing edits preserved.

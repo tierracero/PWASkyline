@@ -299,7 +299,7 @@ class TripPrintEngine: Div {
                         Div("\(item.street) \(item.number), \(item.colonie), \(item.state.description), \(item.zipCode)")
                             .fontSize(10.px)
                     }
-                    Td(getDate(item.uts + (60 * 60 * 6)).formatedShort)
+                    Td(getDate(item.uts).formatedShort)
                     Td(item.distance?.fromCents.toString ?? "")
                 }
             )

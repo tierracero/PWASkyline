@@ -55,19 +55,35 @@ class SearchCustomerView: Div {
             VBodyGrid {
                 VGrid(.full) {
                     VBox(.raised) {
+
                         UMinorTitle("Ingrese teléfono, nombre de empresa, o nombre y apellido.")
                             .custom("line-height", "1.5")
 
-                        UField("Teléfono, empresa o nombre", required: false) {
-                            self.seachCustomerField
+                        Div {
+
+                            UField("Teléfono, empresa o nombre", required: false) {
+                                self.seachCustomerField
+                            }
+                            .custom("width", "calc(100% - 100)")
+                            .float(.left)
+
+                            Div()
+                            .width(10.px)
+                            .float(.left)
+
+
+                            ULargeButton("Buscar")
+                                .class(Class(TCCrystalSurfaceClass.goodButton))
+                                .marginTop(16.px)
+                                .onClick(self.searchCustomer)
+                                .width(90.px)
+                                .float(.left)
+
+
                         }
+
                         .marginTop(14.px)
 
-                        ULargeButton("Buscar Cliente")
-                            .class(Class(TCCrystalSurfaceClass.goodButton))
-                            .width(100.percent)
-                            .marginTop(16.px)
-                            .onClick(self.searchCustomer)
                     }
                 }
             }

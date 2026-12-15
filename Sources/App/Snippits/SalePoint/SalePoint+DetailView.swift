@@ -909,6 +909,10 @@ extension SalePointView {
                 charges: charges,
                 cardex: []
             ).innerHTML
+
+            Console.clear()
+
+            print(printBody)
             
             var purRefs = "{}"
             var _purRefs: [String:String] = [:]
@@ -1106,62 +1110,12 @@ extension SalePointView {
             let view = ToolFiscal(
                 loadType: .sale(id: sale.id),
                 folio: sale.folio,
-                callback: { id, folio, pdf, xml in
+                callback: { id, _, _, _ in
                     
                     self.fiscalDocumentStatus = .paid
                     
                     self.fiscalDocumentID = id
                     
-                    /*
-                    self.fiscalDiv.innerHTML = ""
-                    
-                    let _folio = (folio.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-                        .replace(from: "/", to: "%2f")
-                        .replace(from: "+", to: "%2b")
-                        .replace(from: "=", to: "%3d")
-                    
-                    let _pdf = (pdf.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-                        .replace(from: "/", to: "%2f")
-                        .replace(from: "+", to: "%2b")
-                        .replace(from: "=", to: "%3d")
-                    
-                    let _xml = (xml.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-                        .replace(from: "/", to: "%2f")
-                        .replace(from: "+", to: "%2b")
-                        .replace(from: "=", to: "%3d")
-                    
-                    let pdfLink = pdfLinkString(folio: _folio, pdf: _pdf)
-                    
-                    let xmlLink = xmlLinkString(folio: _folio, xml: _xml)
-                    
-                    self.fiscalDiv.appendChild(Div {
-                        
-                        A{
-                            Img()
-                                .src("/skyline/media/pdf_icon.png")
-                                .marginTop(18.px)
-                                .height(55.px)
-                        }
-                        .href(pdfLink)
-                        .margin(all: 7.px)
-                        .onClick { _, event in
-                            event.stopPropagation()
-                        }
-                        
-                        A {
-                            Img()
-                                .src("/skyline/media/xml_icon.png")
-                                .marginTop(18.px)
-                                .height(55.px)
-                        }
-                        .href(xmlLink)
-                        .margin(all: 7.px)
-                        .onClick { _, event in
-                            event.stopPropagation()
-                        }
-                        
-                    })
-                    */
                 })
             
             view.reciver = .init(
@@ -1508,7 +1462,6 @@ extension SalePointView {
 
         func documentLinks(_ document: FIAccountsServices) -> Div {
             let folio = encoded(documentFolio(document))
-            let pdf = encoded(document.pdf)
             let xml = encoded(document.xml)
 
             return Div {
@@ -1518,10 +1471,12 @@ extension SalePointView {
                             .src("/skyline/media/pdf_icon.png")
                             .height(42.px)
                     }
-                    .href(pdfLinkString(folio: folio, pdf: pdf))
+                    .href("#")
                     .margin(all: 5.px)
                     .onClick { _, event in
+                        event.preventDefault()
                         event.stopPropagation()
+                        API.fiscalV1.downloadPDF(id: document.id, filename: document.pdf)
                     }
                 }
 

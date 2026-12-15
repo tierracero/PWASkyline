@@ -2,6 +2,11 @@
 
 Verified completed tasks live here.
 
+## FISCAL-PDF-DOWNLOAD — Fetch issued fiscal PDFs through SkylineServer
+
+- Switched the five active issued-document PDF actions to a shared authenticated GET and removed an obsolete commented-out POS download. The selected invoice supplies its record UUID. XML actions and draft previews retain their own contracts. Architecture IDs API-001, API-002, API-003, and SEC-001.
+- Source and diff reviewed. Build and browser verification require separate user confirmation.
+
 ## MEDIA-UPLOAD-RETRY-001 — Retry failed asset/trip attachments
 
 - **Completed**: 2026-10-26 (source implementation and isolated checks).
@@ -936,6 +941,13 @@ Verified completed tasks live here.
 - User-approved scope: shared asset protocol/value/table and inventory projection, creation and trip contracts, server creation/trip/order/retirement event writers, Skyline/Repare/native registration/detail/order flows, and supporting docs. Added lastComment immediately before status, empty-string legacy JSON compatibility and fresh-table default; existing tenant SQL is provided separately and is not executed or registered as an automatic upgrade.
 - Per-item receiving comments persist in initial asset state and Kardex-linked notes. Nonempty trip event/update comments, order work descriptions, saved equipment resolutions at close, and retirement reasons replace the latest value and remain in the corresponding event note. The user explicitly chose to keep the previous value when no new comment is supplied. Delivered trip assets are excluded from later comment-only updates. All three apps collect receiving comments, show the latest value and prefill service-order descriptions; batch drafts preserve each unit's comment. Native Add Comment uses the current-status trip comment path.
 - Source/contract and focused diff review completed. Scoped whitespace checks and preservation audits are recorded in /private/tmp/asset-lastcomment-20261105. No build/tests, live app/API/database execution, dependency refresh, staging or commit. Shared revisions and the user-run tenant ALTER are required before deployment.
+
+## SELECT-CALENDAR-TIMEZONE-001 — Interpret callback time in Monterrey (2026-12-13)
+
+- `SelectCalendarDate.swift` uses the existing shared business calendar for callback date construction, preserving the user's removal of the manual six-hour timestamp addition and the callback contract. IDs: SWWEB-001, SWWEB-003; no architecture boundary change.
+- User-approved standalone Swift checks extracted the production conversion and installed calendar property: six epoch/round-trip fixtures passed under UTC, America/Los_Angeles and America/Monterrey, including midnight, year rollover, leap day and historical daylight-saving time. The UTC negative control reproduced the old six-hour error.
+- Source/diff/whitespace and tracked-file preservation audited. Full App build and live browser validation were not run. Evidence: `.artifacts/planning/select-calendar-callback-2026-12-13/`.
+- Date-selection follow-up: replaced zero-based month rollover with calendar-month addition and normalized extraction. Today, saved stamps, labels and weekday layout now share the callback's Monterrey calendar; each grid's callbacks capture its displayed year/month. Malformed/out-of-range saved stamps fall back to business today. Extracted production initialization/navigation/grid/weekday/callback checks passed 141 assertions in each of the same three host zones, including the exact December 17, 2026 stamp/instant, forward/back year transitions and retained December selection after navigation to February. Focused source/diff/whitespace and preservation audits passed; App build/live browser remain unverified. Evidence: `.artifacts/planning/select-calendar-selection-2026-12-13/`.
 
 ## INVENTORY-QUANTITY-GUARDS-001 — Reject invalid inventory quantities
 

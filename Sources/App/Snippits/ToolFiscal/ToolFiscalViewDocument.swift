@@ -68,8 +68,6 @@ class ToolFiscalViewDocument: Div {
     
     var emisorName = ""
     
-    var pdfLink = ""
-    
     var xmlLink = ""
    
     lazy var detailsView = Div{
@@ -111,8 +109,12 @@ class ToolFiscalViewDocument: Div {
                     .marginTop(18.px)
                     .height(75.px)
             }
-            .href(self.pdfLink)
+            .href("#")
             .margin(all: 7.px)
+            .onClick { _, event in
+                event.preventDefault()
+                API.fiscalV1.downloadPDF(id: self.doc.id, filename: self.doc.pdf)
+            }
             
             A {
                 Img()
@@ -507,17 +509,10 @@ class ToolFiscalViewDocument: Div {
             .replace(from: "+", to: "%2b")
             .replace(from: "=", to: "%3d")
         
-        let _pdf = (doc.pdf.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-            .replace(from: "/", to: "%2f")
-            .replace(from: "+", to: "%2b")
-            .replace(from: "=", to: "%3d")
-        
         let _xml = (doc.xml.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
             .replace(from: "/", to: "%2f")
             .replace(from: "+", to: "%2b")
             .replace(from: "=", to: "%3d")
-        
-        pdfLink = pdfLinkString(folio: _folio, pdf: _pdf)
         
         xmlLink = xmlLinkString(folio: _folio, xml: _xml)
         

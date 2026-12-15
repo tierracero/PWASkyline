@@ -1426,6 +1426,15 @@ function renderSalePrint(url, folio, contents, purRefs, pickRef, custFolio, cust
     frameDoc.document.write('</script>');
     frameDoc.document.write(`<script type="text/javascript" src="/skyline/js/JsBarcode.all.min.js">`);
     frameDoc.document.write('</script>');
+    // JsBarcode replaces the SVG inline style; keep receipt sizing in a stylesheet.
+    frameDoc.document.write(`<style>
+        svg#barcode, svg[id^="BC_"] {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>`);
     frameDoc.document.write('</head><body>');
     frameDoc.document.write(contents);
     frameDoc.document.write('</body></html>');

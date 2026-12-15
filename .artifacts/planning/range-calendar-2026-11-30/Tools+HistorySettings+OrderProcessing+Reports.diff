@@ -1,0 +1,38 @@
+--- Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift
++++ Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift
+@@ -353,7 +353,7 @@
+                 comps.hour = 0
+                 comps.minute = 0
+                 
+-                guard let _startAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _startAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }
+@@ -400,7 +400,7 @@
+                 comps.hour = 23
+                 comps.minute = 59
+                 
+-                guard let _endAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _endAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }
+@@ -1411,7 +1411,7 @@
+                 comps.hour = 0
+                 comps.minute = 0
+                 
+-                guard let _startAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _startAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }
+@@ -1458,7 +1458,7 @@
+                 comps.hour = 23
+                 comps.minute = 59
+                 
+-                guard let _endAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _endAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }

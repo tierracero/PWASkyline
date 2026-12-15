@@ -23,6 +23,7 @@ class ImagePOCContainer: Div {
     var file: String?
     @State var image: String?
     @State var imageLoader: String?
+    private var thumbnailLoader: Img?
     @State var descr: String
     var width: Int
     var height: Int
@@ -334,77 +335,106 @@ class ImagePOCContainer: Div {
         selectedAvatar.listen {
             self.isAvatar = (self.selectedAvatar.wrappedValue == self.image)
         }
-        
-        if let image = self.imageLoader {
-            loadImage(image)
-        }
-        
     }
     
-    override func didAddToDOM(){
-        
+    override func didAddToDOM() {
+        // Swift Web defers this callback after appending the card.
+        guard properties.parent != nil else { return }
+        super.didAddToDOM()
+        if let image = imageLoader {
+            loadImage(image)
+        }
     }
     
     func loadImage(_ image: String, edit: Bool = false) {
-     
-        let item = Img()
-            .src("\(self.path)thump_\(image)")
-            .onLoad {
-                
+        guard isInDOM else { return }
+        clearThumbnailLoader()
+
+        let source = pocid == nil ? "iCatch" : "CDN"
+        let log = "[ImagePOCContainer] card=\(viewid) media=\(mediaid?.uuidString ?? "pending") source=\(source)"
+        guard !path.isEmpty, !image.isEmpty else {
+            print("\(log) thumbnail skipped baseAvailable=\(!path.isEmpty) thumbnailNameAvailable=\(!image.isEmpty)")
+            return
+        }
+
+        let thumbnailURL = "\(path)thump_\(image)"
+        let loader = Img()
+        thumbnailLoader = loader
+        loader
+            .onLoad { [weak self, weak loader] in
+                guard let self, let loader, self.thumbnailLoader === loader else { return }
+
                 self.image = image
-                
                 self.imageDiv
-                    .custom("background-image", "url('\(self.path)thump_\(image)')")
-                
+                    .custom("background-image", "url('\(thumbnailURL)')")
                 self.isLoaded = true
-                
+                print("\(log) thumbnail loaded")
             }
-            .onError { event in
-                
-                guard let mediaid = self.mediaid else {
+            .onError { [weak self, weak loader] in
+                guard let self, let loader, self.thumbnailLoader === loader else { return }
+                print("\(log) thumbnail failed to load")
+
+                guard let mediaid = self.mediaid, let pocid = self.pocid else {
+                    print("\(log) recovery skipped because media or product is unregistered")
                     return
                 }
-                
-                guard let pocid = self.pocid else {
-                    return
-                }
-                
+
+                print("\(log) requesting thumbnail recovery")
                 API.custPOCV1.removeMedia(
                     poc: pocid,
                     id: mediaid,
                     img: image,
                     autoRemoval: true,
                     viewid: self.viewid
-                ) { resp in
-                    
+                ) { [weak self, weak loader] resp in
+                    guard let self, let loader, self.thumbnailLoader === loader else { return }
+
                     guard let resp else {
+                        print("\(log) recovery returned no response")
                         return
                     }
                     
                     guard resp.status == .ok else {
+                        print("\(log) recovery request failed")
                         return
                     }
                     
                     guard let payload = resp.data else {
+                        print("\(log) recovery response missing outcome")
                         showError(.generalError, resp.msg)
                         return
                     }
                     
                     switch payload {
                     case .deleted:
+                        print("\(log) recovery response reported media deleted")
                         self.removeMe(self.viewid)
                         self.remove()
                     case .recovery:
+                        print("\(log) recovery queued")
                         showSuccess(.operacionExitosa, "Imagen \(image) en recuperacion.")
                     }
                     
                 }
             }
-        
+
+        print("\(log) requesting thumbnail")
+        loader.src(thumbnailURL)
+
         if edit {
             self.editImage(image)
         }
         
+    }
+
+    private func clearThumbnailLoader() {
+        guard let loader = thumbnailLoader else { return }
+        // Detach browser callbacks before releasing their Swift owner.
+        #if arch(wasm32)
+        loader.domElement.onload = .null
+        loader.domElement.onerror = .null
+        #endif
+        thumbnailLoader = nil
     }
     
     func editImage(_ img: String? = nil){
@@ -644,6 +674,7 @@ class ImagePOCContainer: Div {
 
     override func didRemoveFromDOM() {
         super.didRemoveFromDOM()
+        clearThumbnailLoader()
         $pocid.removeAllListeners()
         $image.removeAllListeners()
         $imageLoader.removeAllListeners()

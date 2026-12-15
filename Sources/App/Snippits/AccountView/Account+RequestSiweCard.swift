@@ -596,20 +596,33 @@ extension AccountView {
                         loadingView.hide()
                         
                         guard let resp else {
-                            showError(.comunicationError, "No se pudo comunicar con el servir para obtener usuario")
+                            showError(.comunicationError, "Error al conecatar al servidor")
                             return
                         }
                         
-                        guard resp.status == .ok else {
+                        print("⭐️ create account ok")
+                        print(resp)
+                        
+                        guard resp.status == .ok else{
                             showError(.generalError, resp.msg)
                             return
                         }
                         
-                        guard let account = resp.data?.custAcct else {
-                            showError(.unexpectedResult, .unexpenctedMissingPayload)
+                        guard let data = resp.data else {
+                            showError( .generalError, .unexpenctedMissingPayload)
+                            return
+                        }
+
+                        guard data.status == .ok else{
+                            showError(.generalError, data.msg + ": " + (data.conflicts.map(\.description).joined(separator: "; ")))
                             return
                         }
                         
+                        guard let account = data.custAcct else{
+                            showError(.comunicationError, "Error al obtener cuenta contacte a Soporte TC")
+                            return
+                        }
+                              
                         self.accountId = account.id
                         
                         self.custAcct = .init(

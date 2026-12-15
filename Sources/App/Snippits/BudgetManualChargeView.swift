@@ -164,7 +164,7 @@ class BudgetManualChargeView: Div {
             
             /// Price
             Div{
-                Label("Precio")
+                Label("Precio de venta")
                     .color(.white)
                 Div{
                     
@@ -221,7 +221,7 @@ class BudgetManualChargeView: Div {
             
             /// Cost
             Div{
-                Label("Cost")
+                Label("Cost Interno")
                     .color(.lightGray)
                 Div{
                     self.costField

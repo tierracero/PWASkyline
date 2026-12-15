@@ -440,17 +440,10 @@ class PaymentConfirmationView: Div {
                         .replace(from: "+", to: "%2b")
                         .replace(from: "=", to: "%3d")
                     
-                    let _pdf = (pdf.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-                        .replace(from: "/", to: "%2f")
-                        .replace(from: "+", to: "%2b")
-                        .replace(from: "=", to: "%3d")
-                    
                     let _xml = (xml.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
                         .replace(from: "/", to: "%2f")
                         .replace(from: "+", to: "%2b")
                         .replace(from: "=", to: "%3d")
-                    
-                    let pdfLink = pdfLinkString(folio: _folio, pdf: _pdf)
                     
                     let xmlLink = xmlLinkString(folio: _folio, xml: _xml)
                     
@@ -462,10 +455,12 @@ class PaymentConfirmationView: Div {
                                 .marginTop(18.px)
                                 .height(55.px)
                         }
-                        .href(pdfLink)
+                        .href("#")
                         .margin(all: 7.px)
                         .onClick { _, event in
+                            event.preventDefault()
                             event.stopPropagation()
+                            API.fiscalV1.downloadPDF(id: id, filename: pdf)
                         }
                         
                         A {
@@ -550,6 +545,11 @@ class PaymentConfirmationView: Div {
                 charges: payload.charges,
                 cardex: payload.cardex
             ).innerHTML
+
+            Console.clear()
+
+            print(printBody)
+            
             
             var purRefs = "{}"
             var _purRefs: [String:String] = [:]

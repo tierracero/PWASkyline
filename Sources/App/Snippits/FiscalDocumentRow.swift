@@ -42,10 +42,12 @@ class FiscalDocumentRow: Div {
                 .marginTop(18.px)
                 .height(55.px)
         }
-        .href(self.pdfLink)
+        .href("#")
         .margin(all: 7.px)
         .onClick { _, event in
+            event.preventDefault()
             event.stopPropagation()
+            API.fiscalV1.downloadPDF(id: self.doc.id, filename: self.doc.pdf)
         }
         
         A {
@@ -67,8 +69,6 @@ class FiscalDocumentRow: Div {
     lazy var dataView = Div()
         .width(100.percent)
         .marginTop(3.px)
-    
-    var pdfLink = ""
     
     var xmlLink = ""
    
@@ -139,17 +139,10 @@ class FiscalDocumentRow: Div {
             .replace(from: "+", to: "%2b")
             .replace(from: "=", to: "%3d")
         
-        let _pdf = (doc.pdf.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-            .replace(from: "/", to: "%2f")
-            .replace(from: "+", to: "%2b")
-            .replace(from: "=", to: "%3d")
-        
         let _xml = (doc.xml.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
             .replace(from: "/", to: "%2f")
             .replace(from: "+", to: "%2b")
             .replace(from: "=", to: "%3d")
-        
-        pdfLink = pdfLinkString(folio: _folio, pdf: _pdf)
         
         xmlLink = xmlLinkString(folio: _folio, xml: _xml)
         

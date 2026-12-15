@@ -4,6 +4,8 @@ Authoritative rules: `PWA-*`.
 
 ## Verified Facts
 
+- `renderSalePrint` in source `skyline/js/main.js` constrains receipt and purchase-order SVG barcodes with iframe-head CSS (`max-width: 100%; height: auto`) because JsBarcode replaces SVG inline styles. Intrinsic aspect ratio/viewBox and encoded values are preserved; browser/physical-printer validation remains pending. Generated resource copies require normal packaging.
+
 - `Sources/Service/Service.swift` defines the service worker manifest and lifecycle callbacks.
 - `Package.swift` copies `favicon.ico`, `skyline`, `tutorial`, `images`, `js`, and `css` resources for the `Service` target.
 - `WebSources` contains JS/WASI/webpack bootstrap files.

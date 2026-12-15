@@ -61,7 +61,7 @@ private func tripLocationDateTimeInputUTS(
     }
 
 
-    return uts - (60 * 60 * 6)
+    return uts
 }
 
 class ManageLocationItem: Div {

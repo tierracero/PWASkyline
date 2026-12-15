@@ -1,0 +1,17 @@
+{
+  "scope": "PWA source only; no package/server changes",
+  "removedArithmeticSites": 43,
+  "changedSourceFiles": 18,
+  "remainingActivePwaArithmetic": 0,
+  "fixedZoneDeclarationsPreserved": 2,
+  "fiscalFiveSecondsPreserved": true,
+  "daytimeBaseRoundTripDeltaSeconds": 0,
+  "daytimeItemRoundTripDeltaSeconds": 0,
+  "remainingMidnightBaseRoundTripDeltaSeconds": 86400,
+  "remainingMidnightItemRoundTripDeltaSeconds": 86400,
+  "rawFiscalFilterDeltaFromBusinessMidnightSeconds": -21600,
+  "sharedDateRangeMonthBoundaryIssueUnchanged": true,
+  "serverWritesPerformed": false,
+  "packagesModifiedInThisStep": false,
+  "calendarRedesignExplicitlyDeferred": true
+}

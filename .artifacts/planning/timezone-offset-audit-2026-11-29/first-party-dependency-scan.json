@@ -1,0 +1,17 @@
+{
+  "packages": [
+    "InternetXAPICore",
+    "LanguagePack",
+    "MapKitCore",
+    "PowerMailCore",
+    "SiweAPICore",
+    "SkylineDocumentationCore",
+    "TaecelAPICore",
+    "TCFireSignal",
+    "TCSocialCore",
+    "WaWebAPICore",
+    "web"
+  ],
+  "filesScanned": 1782,
+  "hits": []
+}

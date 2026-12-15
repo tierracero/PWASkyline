@@ -970,6 +970,68 @@ class StartServiceOrder: Div {
                 
                 Div().clear(.both).marginTop(7.px)
                 
+                /// Rewards Programe
+                if configStoreProcessing.rewardsPrograme != nil {
+                    
+                    Div{
+                        
+                        H3("Recompensas Premier")
+                            .color(.lightBlueText)
+                        
+                        Div()
+                            .marginTop(3.px)
+                            .class(.clear)
+                        
+                        Img()
+                            .src(self.$cardId.map{ $0.isEmpty ? "/skyline/media/rewards_unactive.png" : "/skyline/media/rewards_active.png" })
+                            .custom("width", "calc(100% - 24px)")
+                            .class(.iconWhite)
+                        
+                        Div()
+                            .marginTop(3.px)
+                            .class(.clear)
+                        
+                        Div{
+                            
+                            Img()
+                                .src("skyline/media/add.png")
+                                .paddingRight(7.px)
+                                .height(32.px)
+                                .float(.right)
+                                .onClick {
+                                    self.activateRewards()
+                                }
+                            
+                            self.cardIdField
+                            
+                            Div()
+                                .marginTop(3.px)
+                                .class(.clear)
+                            
+                            Span("Recibira puntos por cada compra o servicio. Aplican TyC.")
+                                .color(.darkOrange)
+                            
+                        }
+                        .hidden(self.$cardId.map{ !$0.isEmpty })
+                        
+                        Div(self.$cardId.map{ $0.isEmpty ? "sw-23AB1234" : $0 })
+                            .hidden(self.$cardId.map{ $0.isEmpty })
+                            .custom("width", "calc(100% - 64px)")
+                            .class(.textFiledBlackDark)
+                            .cursor(.pointer)
+                        
+                        Div()
+                            .marginTop(7.px)
+                            .class(.clear)
+                        
+                    }
+                }
+                else {
+                    // TODO: Add meth to ivite to join rewards programe
+                }
+                
+                Div().clear(.both).marginTop(7.px)
+                
                 H3("Datos de Contacto")
                     .color(.lightBlueText)
                 
@@ -1055,6 +1117,7 @@ class StartServiceOrder: Div {
                 Div {
                     
                     Span("Correo")
+                    .color(.white)
 
                     self.email
                         .autocomplete(.off)
@@ -1545,66 +1608,6 @@ class StartServiceOrder: Div {
                 Div{
                     /// Charges
                     Div{
-                        
-                        /// Rewards Programe
-                        if configStoreProcessing.rewardsPrograme != nil {
-                            
-                            Div{
-                                
-                                H3("Recompensas Premier")
-                                    .color(.lightBlueText)
-                                
-                                Div()
-                                    .marginTop(3.px)
-                                    .class(.clear)
-                                
-                                Img()
-                                    .src(self.$cardId.map{ $0.isEmpty ? "/skyline/media/rewards_unactive.png" : "/skyline/media/rewards_active.png" })
-                                    .custom("width", "calc(100% - 24px)")
-                                    .class(.iconWhite)
-                                
-                                Div()
-                                    .marginTop(3.px)
-                                    .class(.clear)
-                                
-                                Div{
-                                    
-                                    Img()
-                                        .src("skyline/media/add.png")
-                                        .paddingRight(7.px)
-                                        .height(32.px)
-                                        .float(.right)
-                                        .onClick {
-                                            self.activateRewards()
-                                        }
-                                    
-                                    self.cardIdField
-                                    
-                                    Div()
-                                        .marginTop(3.px)
-                                        .class(.clear)
-                                    
-                                    Span("Recibira puntos por cada compra o servicio. Aplican TyC.")
-                                        .color(.darkOrange)
-                                    
-                                }
-                                .hidden(self.$cardId.map{ !$0.isEmpty })
-                                
-                                Div(self.$cardId.map{ $0.isEmpty ? "sw-23AB1234" : $0 })
-                                    .hidden(self.$cardId.map{ $0.isEmpty })
-                                    .custom("width", "calc(100% - 64px)")
-                                    .class(.textFiledBlackDark)
-                                    .cursor(.pointer)
-                                
-                                Div()
-                                    .marginTop(7.px)
-                                    .class(.clear)
-                                
-                            }
-                        }
-                        else {
-                            // TODO: Add meth to ivite to join rewards programe
-                        }
                         
                         H3("Cargos y Pagos")
                             .color(.lightBlueText)

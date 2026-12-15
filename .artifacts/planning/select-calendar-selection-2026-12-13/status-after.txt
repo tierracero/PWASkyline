@@ -1,0 +1,46 @@
+ M .agent/SOURCE_MAP.md
+ M .agent/TASKS_ARCHIVE.md
+ M .agent/architecture/API_AND_BACKEND.md
+ M .agent/architecture/PWA_ASSETS_AND_SERVICE_WORKER.md
+ M .agent/architecture/SWIFWEB_APP_ARCHITECTURE.md
+ D SWIFT6_BUILD_FIX_REPORT.md
+ D Sources/App/Functions/pdfLinkString.swift
+ M Sources/App/Functions/sendPost.swift
+ M Sources/App/SkylineWeb.swift
+ M Sources/App/Snippits/AccountView/Account+RequestSiweCard.swift
+ M Sources/App/Snippits/AdvancesSearchViewControler.swift
+ M Sources/App/Snippits/ConfirmProductView.swift
+ M Sources/App/Snippits/CreateNewCustomerDataView.swift
+ M Sources/App/Snippits/FiscalDocumentRow.swift
+ M Sources/App/Snippits/ImagePOCContainer.swift
+ M Sources/App/Snippits/ManagePOC/ManagePOC.swift
+ M Sources/App/Snippits/PDVPrintEngine.swift
+ M Sources/App/Snippits/PaymentConfirmationView.swift
+ M Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Activity.swift
+ M Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift
+ M Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Merms.swift
+ M Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Products.swift
+ M Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Transfers.swift
+ M Sources/App/Snippits/ProductTransferReportView.swift
+ M Sources/App/Snippits/SalePoint/SalePoint+DetailView.swift
+ M Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift
+ M Sources/App/Snippits/SelectCalendarDate.swift
+ M Sources/App/Snippits/ToolFiscal/ToolFiscal.swift
+ M Sources/App/Snippits/ToolFiscal/ToolFiscalViewDocument.swift
+ M Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift
+ M Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift
+ M Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift
+ M Sources/App/Snippits/TripControler/TripControler+ManageLocationBase.swift
+ M Sources/App/Snippits/TripControler/TripControler+ManageLocationItem.swift
+ M Sources/App/Snippits/TripControler/TripPrintEngine.swift
+ M Sources/App/ViewControlers/LoginViewcontroler.swift
+ M Sources/App/ViewControlers/WorkViewControler.swift
+ M Sources/Service/skyline/js/main.js
+?? .artifacts/planning/pdv-barcode-overflow-2026-11-30/
+?? .artifacts/planning/range-calendar-2026-11-30/
+?? .artifacts/planning/select-calendar-callback-2026-12-13/
+?? .artifacts/planning/select-calendar-selection-2026-12-13/
+?? .artifacts/planning/timezone-display-2026-11-29/
+?? .artifacts/planning/timezone-offset-audit-2026-11-29/
+?? .artifacts/planning/timezone-pwa-removal-2026-11-29/
+?? .artifacts/verification/timezone-display-2026-11-29/

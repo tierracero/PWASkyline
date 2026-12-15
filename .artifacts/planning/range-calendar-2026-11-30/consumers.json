@@ -1,0 +1,140 @@
+[
+  {
+    "file": "Sources/App/Snippits/ProductTransferReportView.swift",
+    "patched": true,
+    "uses": [
+      254,
+      263,
+      336,
+      390,
+      437
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/AdvancesSearchViewControler.swift",
+    "patched": true,
+    "uses": [
+      1265,
+      1281,
+      1288,
+      1656,
+      1710,
+      1757
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift",
+    "patched": true,
+    "uses": [
+      432,
+      451,
+      518,
+      572,
+      619
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ToolFiscal/ToolFiscal.swift",
+    "patched": true,
+    "uses": [
+      70,
+      1791,
+      1807,
+      1814,
+      3100
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift",
+    "patched": true,
+    "uses": [
+      255,
+      268,
+      284,
+      302,
+      356,
+      403,
+      1360,
+      1414,
+      1461
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift",
+    "patched": true,
+    "uses": [
+      268,
+      281,
+      297,
+      364,
+      419,
+      466
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift",
+    "patched": true,
+    "uses": [
+      380,
+      423,
+      527,
+      581,
+      628
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Products.swift",
+    "patched": true,
+    "uses": [
+      273,
+      282,
+      332,
+      386,
+      433
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Transfers.swift",
+    "patched": true,
+    "uses": [
+      217,
+      226,
+      263,
+      317,
+      364
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Activity.swift",
+    "patched": true,
+    "uses": [
+      137,
+      146,
+      170,
+      224,
+      271
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Merms.swift",
+    "patched": true,
+    "uses": [
+      164,
+      173,
+      202,
+      256,
+      303
+    ]
+  },
+  {
+    "file": "Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift",
+    "patched": true,
+    "uses": [
+      591,
+      623,
+      683,
+      737,
+      785
+    ]
+  }
+]

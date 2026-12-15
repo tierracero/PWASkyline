@@ -53,7 +53,7 @@ Repository file map for PWASkyline.
 | `Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift` | Order report UI and CSV exports for current, created, closed, payment, and delivered-equipment sections; current reports show per-store horizontal bucket counts, a unique folio total and separate status tables, mirrored in each store's CSV without date filters. |
 | `Sources/App/Styles/` | Swift Web style declarations (`MainStyle`, `SKMainStyle`, `SKLogInStyle`). |
 | `Sources/App/TierraCeroCustomUI/` | Scoped Tierra Cero layout controls and feature themes, including the production OrderView presentation and persistent speech-recognition control. |
-| `Sources/App/Functions/` | Free functions and browser helpers, including centralized POST transport and API response decoding instrumentation. |
+| `Sources/App/Functions/` | Free functions and browser helpers, including centralized POST transport, authenticated fiscal PDF downloads, and API response decoding instrumentation. |
 | `Sources/App/Extentions/` | Project extensions for Web elements and value types. |
 | `Sources/App/Extentions/BillingType+SignedAmount.swift` | App-only charge-direction helper for billing-aware balances and displayed subtotals; adjustment negates the supplied amount. |
 | `Sources/App/Enums/` | App enums. |

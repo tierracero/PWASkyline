@@ -109,7 +109,6 @@ class PDVPrintEngine: Div {
         }
     }
 
-    
     lazy var purchaseOrdersDiv = Div()
     
     lazy var transferOrdersDiv = Div()
@@ -365,7 +364,6 @@ class PDVPrintEngine: Div {
            )
         }
         
-        
         let costTax = calcSubTotal(
             substractedTaxCalculation: true,
             units: 100 * 10000,
@@ -380,23 +378,34 @@ class PDVPrintEngine: Div {
                 )
             ]
         )
+
+        let subTotal = costTax.subTotal / (10000).toInt64
+
+        let tax =  granTotal - subTotal
+
+        chargesData.appendChild(Tr {
+            Td("").colSpan(2)
+            Td("Sub T.")
+            Td( subTotal.formatMoney )
+        } )
+
+        chargesData.appendChild( Tr{
+            Td("").colSpan(2)
+            Td("IVA")
+            Td( tax.formatMoney )
+        } )
         
-        chargesData.appendChild(Tr{
-            Td("IVA").colSpan(2)
-            Td((costTax.subTotal / 10000).formatMoney).colSpan(2)
+        chargesData.appendChild( Tr{
+            Td("").colSpan(2)
+            Td("Total")
+            Td(granTotal.formatMoney)
         })
-        
-        chargesData.appendChild(Tr{
-            Td("Total").colSpan(2)
-            Td(granTotal.formatMoney).colSpan(2)
-        })
-        
         
         custPurchesOrder.forEach { order in
             
-            let view = Div{
+            let view = Div {
+
                 Div().height(48.px)
-                
                 
                 Img()
                     .src(self.logo)

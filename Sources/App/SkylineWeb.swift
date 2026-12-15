@@ -15,8 +15,8 @@ public struct SkylineWeb {
 	public private(set) var version: VersionControl = .init(
         mode: .beta,
         major: 0,
-        minor: 90,
-        patch: 36
+        minor: 91,
+        patch: 6
     )
 	
 	public init() {}
@@ -256,24 +256,24 @@ open class _SkyLine {
 	public private(set) var version: VersionControl = .init(
         mode: .beta,
         major: 0,
-        minor: 90,
-        patch: 36
+        minor: 91,
+        patch: 6
     )
 	
 	lazy var loadingView: LoadingView = LoadingView ()
     
     public lazy var minimizedGrid = Div()
+        .id("minimizedGrid")
         .position(.absolute)
         .bottom(12)
         .left(24)
-        .id("minimizedGrid")
     
 	public lazy var messageGrid = Div()
 		.position(.absolute)
+		.id("messageGrid")
         .zIndex(999999999)
 		.bottom(24)
 		.right(24)
-		.id("messageGrid")
     
     @State var wsevent = ""
 

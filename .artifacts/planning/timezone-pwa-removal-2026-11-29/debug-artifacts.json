@@ -1,0 +1,21 @@
+{
+  "directory": "DevPublic",
+  "files": [
+    {
+      "target": "app",
+      "bytes": 365800116,
+      "sha256": "e3bd7c9a67ed45b811de4dc04ab56b2656c58de585eda7fea2e47e0f0df3fae9",
+      "valid": true,
+      "gzipMatches": true,
+      "brotliMatches": true
+    },
+    {
+      "target": "service",
+      "bytes": 64591795,
+      "sha256": "10c955e8a95c6ac29a6433e49f670fa3decb7dd9eb051fc3a4bed1588c0c7437",
+      "valid": true,
+      "gzipMatches": true,
+      "brotliMatches": true
+    }
+  ]
+}

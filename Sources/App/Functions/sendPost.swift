@@ -5,10 +5,70 @@
 //
 
 import Foundation
+import JavaScriptKit
 import TCFundamentals
 import TCFireSignal
 import XMLHttpRequest
 import Web
+
+extension FiscalComponents {
+
+    static func downloadPDF(id: UUID, filename: String) {
+        guard let authorization = try? authorizationHeader(.apiHeader) else {
+            showError(.unexpectedResult, "No se pudo autorizar la descarga del PDF fiscal.")
+            return
+        }
+
+        let sessionToken = custCatchToken
+        let url = authenticatedURL(route: rout, version: version, service: "downloadPDF?id=\(id.uuidString)")
+
+        print("⭐️  downloadPDF")
+        print(url)
+        print("⭐️  downloadPDF")
+
+        let xhr = XMLHttpRequest()
+        xhr.open(method: "GET", url: url)
+        xhr.responseType = .blob
+        xhr.jsValue.timeout = 120_000.0.jsValue
+        xhr.setRequestHeader("Authorization", authorization)
+            .setRequestHeader("Accept", "application/pdf")
+            .setRequestHeader("AppName", applicationName)
+            .setRequestHeader("AppVersion", SkylineWeb().version.description)
+            .setRequestHeader("WSId", custCatchChatConnID)
+
+        xhr.jsValue.onloadend = JSOneshotClosure { _ in
+            MainActor.assumeIsolated {
+                xhr.jsValue.onloadend = .null
+                guard custCatchToken == sessionToken else { return }
+                guard xhr.status == 200,
+                      case let .blob(pdf) = xhr.response,
+                      pdf.size > 0,
+                      pdf.type == "application/pdf",
+                      let browserURL = JSObject.global.URL.function,
+                      let objectURL = browserURL.createObjectURL.function?
+                          .callAsFunction(this: browserURL, pdf.jsValue).string else {
+                    let message = xhr.status == 401
+                        ? "La sesión ha expirado. Inicia sesión y vuelve a intentar."
+                        : "No se pudo descargar el PDF fiscal."
+                    showError(.unexpectedResult, message)
+                    return
+                }
+
+                let link = A().href(objectURL)
+                link.domElement.download = (filename.isEmpty ? "CFDI-\(id.uuidString).pdf" : filename).jsValue
+                WebApp.shared.document.body.appendChild(link)
+                link.click()
+                link.remove()
+                Web.Dispatch.asyncAfter(30) {
+                    _ = browserURL.revokeObjectURL.function?.callAsFunction(this: browserURL, objectURL)
+                }
+            }
+            return .undefined
+        }.jsValue
+
+        xhr.send()
+    }
+}
 
 enum ErrorReportingPolicy: Equatable {
     case automatic
@@ -469,7 +529,8 @@ private func authenticatedURL(
     version: ServerVersion?,
     service: String
 ) -> String {
-    var server = "https://api.tierracero.co"
+    let server = "https://api.tierracero.co"
+    /*
     switch developmentMode {
     case .local:
         server = "https://localhost:8800/api"
@@ -478,6 +539,7 @@ private func authenticatedURL(
     case .produccion:
         break
     }
+    */
     return requestURL(server: server, route: route, version: version, service: service)
 }
 

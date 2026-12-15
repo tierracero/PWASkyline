@@ -141,6 +141,7 @@ class SideMenuView: Div {
                 .width(50.percent)
                 .float(.left)
             }
+            .marginBottom(23.px)
                     
         }
         .class(Class(TCTripBetaClass.popUpPanel))

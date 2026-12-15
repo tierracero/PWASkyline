@@ -1,0 +1,20 @@
+{
+  "Sources/App/ViewControlers/WorkViewControler.swift": 5,
+  "Sources/App/ViewControlers/LoginViewcontroler.swift": 1,
+  "Sources/App/Snippits/ProductTransferReportView.swift": 2,
+  "Sources/App/Snippits/AdvancesSearchViewControler.swift": 2,
+  "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift": 5,
+  "Sources/App/Snippits/SelectCalendarDate.swift": 1,
+  "Sources/App/Snippits/ToolFiscal/ToolFiscal.swift": 2,
+  "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift": 4,
+  "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift": 2,
+  "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift": 5,
+  "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Products.swift": 2,
+  "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Transfers.swift": 2,
+  "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Activity.swift": 2,
+  "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Merms.swift": 2,
+  "Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift": 2,
+  "Sources/App/Snippits/TripControler/TripControler+ManageLocationBase.swift": 2,
+  "Sources/App/Snippits/TripControler/TripPrintEngine.swift": 1,
+  "Sources/App/Snippits/TripControler/TripControler+ManageLocationItem.swift": 1
+}

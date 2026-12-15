@@ -21,6 +21,8 @@ class SelectCalendarDate: Div {
     
     /// folio, date, sale, pdv, eSale, rental
     var type: FolioTypes?
+
+    private let calendar = DateRangeSelection.calendar
     
     @State var selectedDateStamp: String
     
@@ -58,9 +60,9 @@ class SelectCalendarDate: Div {
     
     @State var currentMonthName = "Mes Actual"
     
-    @State var realMonth = getDate(nil).month
-    @State var realYear = getDate(nil).year
-    @State var realDay = getDate(nil).day
+    @State var realMonth = 0
+    @State var realYear = 0
+    @State var realDay = 0
     
     @State var selectedDay = 0
     @State var selectedMonth = 0
@@ -198,31 +200,26 @@ class SelectCalendarDate: Div {
             self.yearName = String($0)
         }
         
-        self.day = Date().day
-        self.month = Date().month
-        self.year = Date().year
-        
-        if !selectedDateStamp.isEmpty {
-            
-            let parts = selectedDateStamp.explode("/")
-            
-            guard parts.count == 3 else {
-                return
-            }
-            guard let _day = Int(parts[2]) else {
-                return
-            }
-            guard let _month = Int(parts[1]) else {
-                return
-            }
-            guard let _year = Int(parts[0]) else {
-                return
-            }
-            
+        let today = calendar.dateComponents([.year, .month, .day], from: Date())
+        self.realDay = today.day!
+        self.realMonth = today.month!
+        self.realYear = today.year!
+        self.day = self.realDay
+        self.month = self.realMonth
+        self.year = self.realYear
+
+        let parts = selectedDateStamp.explode("/")
+        if parts.count == 3,
+           let _year = Int(parts[0]),
+           let _month = Int(parts[1]),
+           let _day = Int(parts[2]),
+           let date = calendar.date(from: DateComponents(year: _year, month: _month, day: _day)),
+           calendar.component(.year, from: date) == _year,
+           calendar.component(.month, from: date) == _month,
+           calendar.component(.day, from: date) == _day {
             self.day = _day
             self.month = _month
             self.year = _year
-            
         }
         
         drawCalendar()
@@ -234,59 +231,21 @@ class SelectCalendarDate: Div {
     }
     
     func changeCalandarMonth(add: Bool){
-        
-        var comps = DateComponents()
-        comps.day = 1
-        comps.month = self.month
-        comps.year = self.year
-        
-        // Valdidate we cant go lower than present month
-        if !add {
-            
-            var thisMonthCalendarComponants = DateComponents()
-            thisMonthCalendarComponants.day = 1
-            thisMonthCalendarComponants.month = Date().month
-            thisMonthCalendarComponants.year = Date().year
-            
-            /// this is the ral life calander date  i cant go befor this date
-            guard let thisMonthCalendar = Calendar.current.date(from: thisMonthCalendarComponants) else {
-                return
-            }
-            
-            if comps.month == 0 {
-                comps.month = 11
-                comps.year = (comps.year! - 1)
-            }
-            else{
-                comps.month = (comps.month! - 1)
-            }
-            
-            guard let summondCalendar = Calendar.current.date(from: comps) else {
-                return
-            }
-            
-            if summondCalendar < thisMonthCalendar {
-                print("🔴 Can NOT go back")
-                return
-            }
-            
-            print("🟢 Can  go back")
-            
+
+        guard let displayedMonth = calendar.date(from: DateComponents(year: self.year, month: self.month, day: 1)),
+              let nextMonth = calendar.date(byAdding: .month, value: add ? 1 : -1, to: displayedMonth),
+              let thisMonth = calendar.dateInterval(of: .month, for: Date())?.start else {
+            return
         }
-        else{
-            
-            if comps.month == 11 {
-                comps.month = 0
-                comps.year = (comps.year! + 1)
-            }
-            else{
-                comps.month = (comps.month! + 1)
-            }
+
+        // Do not navigate back before the current business month.
+        if !add && nextMonth < thisMonth {
+            return
         }
-        
-        self.month = comps.month!
-        self.year = comps.year!
-    
+
+        self.month = calendar.component(.month, from: nextMonth)
+        self.year = calendar.component(.year, from: nextMonth)
+
         drawCalendar()
         
     }
@@ -309,22 +268,17 @@ class SelectCalendarDate: Div {
                 .height(35.px)
         )
         
-        var comps = DateComponents()
-        comps.day = 1
-        comps.month = self.month
-        comps.year = self.year
-        
-        guard let date = Calendar.current.date(from: comps) else {
+        let displayedYear = self.year
+        let displayedMonth = self.month
+        let comps = DateComponents(year: displayedYear, month: displayedMonth, day: 1)
+
+        guard let date = calendar.date(from: comps),
+              let range = calendar.range(of: .day, in: .month, for: date) else {
             return
         }
-        
-        currentMonthName = date.monthName
-        
-        let dateComponents = DateComponents(year: self.year, month: self.month)
-        let calendar = Calendar.current
-        let _date = calendar.date(from: dateComponents)!
-        
-        let range = calendar.range(of: .day, in: .month, for: _date)!
+
+        let monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+        currentMonthName = monthNames[calendar.component(.month, from: date) - 1]
         let numberOfDay = range.count
         
         print("⭐️ numberOfDay \(numberOfDay)")
@@ -337,7 +291,7 @@ class SelectCalendarDate: Div {
             
             if !hasFirstWeek {
                 
-                while _cc < date.weekday {
+                while _cc < calendar.component(.weekday, from: date) - 1 {
                     tr.appendChild(
                         Td("")
                             .backgroundColor(.hex(0xf0f0f0))
@@ -353,7 +307,7 @@ class SelectCalendarDate: Div {
             
             var payloadColor: Color = .transparent
             
-            if let workload = workMap[self.year]?[self.month]?[cday] {
+            if let workload = workMap[displayedYear]?[displayedMonth]?[cday] {
                 
                 //print("⭐️  paylod for \(self.year.toString)/\(self.month.toString)/\(cday)  ⭐️")
                 
@@ -415,7 +369,7 @@ class SelectCalendarDate: Div {
             
             var cursor: CursorType = .pointer
             
-            if (self.year == self.realYear) && (self.month == self.realMonth) {
+            if (displayedYear == self.realYear) && (displayedMonth == self.realMonth) {
                 if cday < self.realDay {
                     /// Worlpayload does not apply sice day has passed
                     payloadColor = .transparent
@@ -455,7 +409,7 @@ class SelectCalendarDate: Div {
                     .verticalAlign(.top)
                     .cursor(cursor)
                     .backgroundColor(self.$selectedDateStamp.map {
-                        if "\(self.year)/\(self.month)/\(cday)" != $0 {
+                        if "\(displayedYear)/\(displayedMonth)/\(cday)" != $0 {
                             return .white
                         }
                         else{
@@ -463,7 +417,7 @@ class SelectCalendarDate: Div {
                         }
                     })
                     .color(self.$selectedDateStamp.map{
-                        if "\(self.year)/\(self.month)/\(cday)" != $0 {
+                        if "\(displayedYear)/\(displayedMonth)/\(cday)" != $0 {
                             return .lightBlueText
                         }
                         else{
@@ -472,7 +426,7 @@ class SelectCalendarDate: Div {
                     })
                     .onClick {
                         
-                        if (self.year == self.realYear) && (self.month == self.realMonth) {
+                        if (displayedYear == self.realYear) && (displayedMonth == self.realMonth) {
                             if cday < self.realDay {
                                 return
                             }
@@ -519,19 +473,21 @@ class SelectCalendarDate: Div {
                         self.day = cday
                         
                         let _dateComponents = DateComponents(
-                            year: self.year,
-                            month: self.month,
+                            year: displayedYear,
+                            month: displayedMonth,
                             day: cday,
                             hour: _hour,
                             minute: _min
                         )
                         
-                        let _calendar = Calendar.current
+                        // Interpret the entered time in Skyline's business timezone.
+                        let _calendar = self.calendar
+
                         let _td = _calendar.date(from: _dateComponents)!
                         
                         self.callback(
-                            "\(self.year)/\(self.month)/\(cday)",
-                            _td.timeIntervalSince1970.value + (60 * 60 * 6),
+                            "\(displayedYear)/\(displayedMonth)/\(cday)",
+                            _td.timeIntervalSince1970.value,
                             self.highPriority
                         )
                         self.remove()
@@ -603,11 +559,12 @@ class SelectCalendarDate: Div {
         comps.month = self.month
         comps.year = self.year
         
-        guard let date = Calendar.current.date(from: comps) else {
+        guard let date = calendar.date(from: comps) else {
             return "N/A"
         }
-        
-        return date.weekdayName
+
+        let names = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"]
+        return names[calendar.component(.weekday, from: date) - 1]
     }
     
     func drawWeek(){

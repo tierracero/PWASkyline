@@ -1,0 +1,20 @@
+--- Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift
++++ Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift
+@@ -734,7 +734,7 @@
+                 comps.hour = 0
+                 comps.minute = 0
+                 
+-                guard let _startAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _startAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }
+@@ -782,7 +782,7 @@
+                 comps.minute = 59
+                 comps.second = 59
+                 
+-                guard let _endAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _endAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }

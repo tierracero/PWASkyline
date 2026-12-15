@@ -1,0 +1,23 @@
+{
+  "browserZone": "America/Monterrey",
+  "browserOffsetMinutes": 360,
+  "wasiSDK": "6.3.3",
+  "foundationCurrent": "GMT",
+  "foundationCurrentOffsetSeconds": 0,
+  "monterreyNamedLookupSucceeded": true,
+  "sampleEpoch": 1796011260,
+  "oldLabel": "Lun 30/Nov 26 16:01",
+  "correctedLabel": "Dom 29/Nov 26 22:01",
+  "nativeCasesPassed": 4,
+  "wasiCasesPassed": 4,
+  "timestampPreserved": true,
+  "published": true,
+  "pwaDependencyUpdated": true,
+  "revision": "9244a9e",
+  "pwaBuildVerified": true,
+  "pwaBrowserVerified": true,
+  "debugBuildDuration": "1m54s",
+  "liveNote": "Dom 29/Nov 26 22:01",
+  "oldLiveNoteAbsent": true,
+  "debugArtifactsVerified": true
+}

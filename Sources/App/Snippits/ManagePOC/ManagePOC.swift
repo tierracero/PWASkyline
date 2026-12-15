@@ -3373,10 +3373,13 @@ class ManagePOC: Div {
         print("🟡 003")
 
 
+        print("[ManagePOC] rendering \(data.images.count) media cards")
         data.images.forEach { image in
             
             if image.width == 0 || image.height == 0 {
-                
+
+                let log = "[ManagePOC] media=\(image.id)"
+                print("\(log) requesting missing image dimensions")
                 API.custAPIV1.correctImageSizeRegistration(
                     type: .product,
                     relid: data.poc.id,
@@ -3385,16 +3388,21 @@ class ManagePOC: Div {
                 ) { resp in
                     
                     guard let resp else {
+                        print("\(log) image dimension lookup returned no response")
                         return
                     }
                     
                     guard resp.status == .ok else {
+                        print("\(log) image dimension lookup failed")
                         return
                     }
                     
                     guard let size = resp.data else{
+                        print("\(log) image dimension response missing size")
                         return
                     }
+
+                    print("\(log) image dimensions received \(size.width)x\(size.height)")
                     
                     let view: ImagePOCContainer = .init(
                         type: image.type,

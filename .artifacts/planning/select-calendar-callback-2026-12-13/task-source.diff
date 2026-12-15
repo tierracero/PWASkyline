@@ -1,0 +1,14 @@
+--- before/SelectCalendarDate.swift
++++ after/SelectCalendarDate.swift
+@@ -526,8 +526,9 @@
+                             minute: _min
+                         )
+                         
+-                        let _calendar = Calendar.current
+-                        
++                        // Interpret the entered time in Skyline's business timezone.
++                        let _calendar = DateRangeSelection.calendar
++
+                         let _td = _calendar.date(from: _dateComponents)!
+                         
+                         self.callback(

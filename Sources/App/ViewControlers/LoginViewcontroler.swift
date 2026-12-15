@@ -551,7 +551,7 @@ public class LoginViewcontroler: PageController {
         
         metaDescription = "Login"
         
-        let _hour = Date().hour - 6
+        let _hour = Date().hour
         
         if _hour > 4 && _hour < 12 {
             self.hello = "Buenos Dias ☕️"

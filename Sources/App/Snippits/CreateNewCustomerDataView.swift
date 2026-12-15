@@ -1960,12 +1960,16 @@ class CreateNewCustomerDataView: Div {
                 showError( .generalError, .unexpenctedMissingPayload)
                 return
             }
+
+            guard data.status == .ok else{
+                showError(.generalError, data.msg + ": " + (data.conflicts.map(\.description).joined(separator: "; ")))
+                return
+            }
             
             guard let custAcct = data.custAcct else{
                 showError(.comunicationError, "Error al obtener cuenta contacte a Soporte TC")
                 return
             }
-            
             
             showSuccess(.operacionExitosa, "Cuenta creada \(custAcct.folio)")
                 

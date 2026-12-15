@@ -1,0 +1,51 @@
+<html><head><meta charset="utf-8"><title>Imprimir SALE-12345678901234567890</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><script type="text/javascript" src="https://tierracero.com/dev/skyline/js/QRCode.js"></script><script type="text/javascript" src="/skyline/js/JsBarcode.all.min.js"></script><style>
+        svg#barcode, svg[id^="BC_"] {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style></head><body><div style="width:300px"><svg id="barcode"></svg><svg id="BC_TEST"></svg></div></body></html><script type="text/javascript">
+         var options = {
+          text: "https://example.test/c/SALE-12345678901234567890",
+          width: 180,
+          height: 180,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+         }
+
+         var element = document.querySelector("#qrInternal");
+         var my_qr_code = new QRCode(element, options);
+
+        JsBarcode("#barcode", "SALE-12345678901234567890", {
+          lineColor: "#000",
+          width: 3,
+          height: 50,
+          displayValue: true
+        });
+
+
+        
+         var options = {
+          text: "https://example.test/c/PURCHASE-12345678901234567890",
+          width: 77,
+          height: 77,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+         }
+
+         var element = document.querySelector("#QR_TEST");
+         var my_qr_code = new QRCode(element, options);
+        
+                
+        JsBarcode("#BC_TEST", "PURCHASE-12345678901234567890", {
+          lineColor: "#000",
+          width: 3,
+          height: 50,
+          displayValue: true
+        });
+        
+        
+</script>

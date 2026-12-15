@@ -12,8 +12,6 @@ import Web
 
 private func tripLocationDateInputValue(_ uts: Int64) -> String {
 
-    let uts = uts + (60 * 60 * 6)
-
     let date = getDate(uts)
     let month = date.month < 10 ? "0\(date.month)" : date.month.toString
     let day = date.day < 10 ? "0\(date.day)" : date.day.toString
@@ -22,8 +20,6 @@ private func tripLocationDateInputValue(_ uts: Int64) -> String {
 }
 
 private func tripLocationTimeInputValue(_ uts: Int64) -> String {
-    
-    let uts = uts + (60 * 60 * 6)
 
     let date = getDate(uts)
     let hour = date.hour < 10 ? "0\(date.hour)" : date.hour.toString

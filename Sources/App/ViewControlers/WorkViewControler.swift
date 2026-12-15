@@ -4183,7 +4183,7 @@ class WorkViewControler: PageController {
             
         case .startingOperation:
             
-            let hour = getDate(executedAt).hour - 6
+            let hour = getDate(executedAt).hour
             
             if hour > 7 && (lastExecution > 40000) {
                 process = true
@@ -4191,7 +4191,7 @@ class WorkViewControler: PageController {
             
         case .byTen:
             
-            let hour = getDate(executedAt).hour - 6
+            let hour = getDate(executedAt).hour
             
             if hour > 10 && (lastExecution > 40000) {
                 process = true
@@ -4199,7 +4199,7 @@ class WorkViewControler: PageController {
             
         case .byTwelve:
             
-            let hour = getDate(executedAt).hour - 6
+            let hour = getDate(executedAt).hour
             
             if hour > 12 && (lastExecution > 40000) {
                 process = true
@@ -4207,7 +4207,7 @@ class WorkViewControler: PageController {
             
         case .byFifteen:
             
-            let hour = getDate(executedAt).hour - 6
+            let hour = getDate(executedAt).hour
             
             if hour > 15 && (lastExecution > 40000) {
                 process = true
@@ -4215,7 +4215,7 @@ class WorkViewControler: PageController {
             
         case .byEighteen:
             
-            let hour = getDate(executedAt).hour - 6
+            let hour = getDate(executedAt).hour
             
             if hour > 18 && (lastExecution > 40000) {
                 process = true

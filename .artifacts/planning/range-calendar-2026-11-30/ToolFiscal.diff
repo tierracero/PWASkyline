@@ -1,0 +1,12 @@
+--- Sources/App/Snippits/ToolFiscal/ToolFiscal.swift
++++ Sources/App/Snippits/ToolFiscal/ToolFiscal.swift
+@@ -67,8 +67,7 @@
+         return nil
+     }
+ 
+-    var calendar = Calendar(identifier: .gregorian)
+-    calendar.timeZone = .current
++    let calendar = DateRangeSelection.calendar
+     var components = DateComponents()
+     components.year = year
+     components.month = month

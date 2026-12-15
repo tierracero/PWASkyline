@@ -1,0 +1,9 @@
+# Time-zone correction audit
+
+Browser read-only console on localhost confirmed America/Monterrey, offsetMinutes=360. Matching Swift 6.3.3 WASI/Wasmer probe independently confirmed Foundation current/calendar GMT and successful named Monterrey lookup. The old display source reproduced `Lun 30/Nov 26 16:01` for epoch 1796011260; corrected source returns `Dom 29/Nov 26 22:01`.
+
+The old success branch reconstructed Monterrey components with Calendar.current, then extracted the hour through Monterrey again. Calendar.current also supplied the wrong civil day. This, rather than an unverified failed lookup, is the reproduced cause. The fallback also altered the instant and has been removed from the three display properties.
+
+Local TCFundamentals Date.time/formatedShort/formatedLong now read original Date components using one consistent display calendar. Labels, 24-hour formatting and Unix instants remain unchanged. Other date APIs and business logic are untouched. Native regression suite (4 cases) and the WASI reproduction/assertions pass for the reported time and midnight/month/year transitions. git diff --check passes; package baseline was clean, now only Date.swift and DateDisplayTests.swift differ. The two reviewed package files were committed and pushed as 9244a9e after explicit user approval. Both native and WASI PWA dependency paths now select that revision.
+
+User explicitly approved publishing TCFundamentals and updating the PWA dependency. The pre-existing stray `he` in the PWA manifest was removed as the necessary manifest-parse repair; no other manifest behavior changed. PWA remains uncommitted. Normal debug packaging succeeded in 1m54s. Live local PWA order fobo01-5003 now shows Dom 29/Nov 26 22:01; the old Lun 30/Nov 26 16:01 is absent. Independent debug WASM/compression/asset verification passed. No release build or production deployment was performed in this date-display correction.

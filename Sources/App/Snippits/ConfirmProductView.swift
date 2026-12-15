@@ -215,8 +215,6 @@ class ConfirmProductView: Div {
                 Div().class(.clear)
             }
             
-            
-            
             Div().class(.clear)
             
             /// Productr Image
@@ -327,9 +325,9 @@ class ConfirmProductView: Div {
                 // Cost
                 Div{
                     Label("Costo")
-                    Div{
+                    Div{ 
                         
-                        InputText(self.$cost.map{  $0.formatMoney })
+                        InputText(self.$price)
                             .height(23.px)
                             .class(.textFiledLight)
                             .textAlign(.right)
@@ -636,6 +634,10 @@ class ConfirmProductView: Div {
         position(.fixed)
         left(0.px)
         top(0.px)
+
+        $cost.listen { cost in
+            self.price = cost.formatMoney
+        }
         
         $storeIdSelectListener.listen {
             
@@ -643,7 +645,14 @@ class ConfirmProductView: Div {
                 self.cost = 0
             }
             else {
-                self.cost = self.poc?.pricea ?? 0
+                switch self.costType {
+                case .cost_a:
+                    self.cost = self.poc?.pricea ?? 0
+                case .cost_b:
+                    self.cost = self.poc?.priceb ?? 0
+                case .cost_c:
+                    self.cost = self.poc?.pricec ?? 0
+                }
             }
             
             self.loadStore()
@@ -726,9 +735,8 @@ class ConfirmProductView: Div {
             else {
                 self.pocDescr = poc.description
             }
-            
+
             if self.isWarenty {
-                
                 self.cost = 0
                 
             }
@@ -742,6 +750,7 @@ class ConfirmProductView: Div {
                 case .cost_c:
                     self.cost = poc.pricec
                 }
+
                 
             }
             

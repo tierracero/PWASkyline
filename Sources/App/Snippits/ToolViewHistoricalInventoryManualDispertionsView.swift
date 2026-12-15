@@ -569,7 +569,7 @@ class ToolViewHistoricalInventoryManualDispertionsView: Div {
                 comps.hour = 0
                 comps.minute = 0
                 
-                guard let _startAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                guard let _startAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
                     return
                 }
@@ -616,14 +616,14 @@ class ToolViewHistoricalInventoryManualDispertionsView: Div {
                 comps.hour = 23
                 comps.minute = 59
                 
-                guard let _endAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                guard let _endAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
                     return
                 }
                 
-                startAtUTS = _startAtUTS + (60 * 60 * 6)
+                startAtUTS = _startAtUTS
                 
-                endAtUTS = _endAtUTS + (60 * 60 * 6)
+                endAtUTS = _endAtUTS
                 
             }
             
@@ -1816,11 +1816,10 @@ class ToolViewHistoricalInventoryManualDispertionsView: Div {
                 
                 item.items.forEach { iitem in
                     
-                    guard var soldAt = iitem.soldAt else {
+                    guard let soldAt = iitem.soldAt else {
                         return
                     }
                     
-                    soldAt -= (60 * 60 * 6)
                     
                     let date = getDate(soldAt)
                     
@@ -2287,11 +2286,10 @@ class ToolViewHistoricalInventoryManualDispertionsView: Div {
                 
                 item.items.forEach { iitem in
                     
-                    guard var soldAt = iitem.soldAt else {
+                    guard let soldAt = iitem.soldAt else {
                         return
                     }
                     
-                    soldAt -= (60 * 60 * 6)
                     
                     let date = getDate(soldAt)
                     
@@ -2351,11 +2349,10 @@ class ToolViewHistoricalInventoryManualDispertionsView: Div {
                 
                 item.items.forEach { iitem in
                     
-                    guard var soldAt = iitem.soldAt else {
+                    guard let soldAt = iitem.soldAt else {
                         return
                     }
                     
-                    soldAt -= (60 * 60 * 6)
                     
                     let date = getDate(soldAt)
                     

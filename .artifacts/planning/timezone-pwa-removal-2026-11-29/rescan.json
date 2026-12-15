@@ -1,0 +1,17 @@
+{
+  "remainingActiveTimestampHourArithmetic": 0,
+  "remainingZoneDefinitions": [
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationBase.swift",
+      "line": 34,
+      "kind": "zone definition",
+      "code": "timeZone: TimeZone = TimeZone(secondsFromGMT: -6 * 60 * 60) ?? .current"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationItem.swift",
+      "line": 32,
+      "kind": "zone definition",
+      "code": "timeZone: TimeZone = TimeZone(secondsFromGMT: -6 * 60 * 60) ?? .current"
+    }
+  ]
+}

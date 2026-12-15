@@ -1,0 +1,20 @@
+--- Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift
++++ Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift
+@@ -416,7 +416,7 @@
+                 comps.hour = 0
+                 comps.minute = 0
+                 
+-                guard let _startAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _startAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }
+@@ -463,7 +463,7 @@
+                 comps.hour = 23
+                 comps.minute = 59
+                 
+-                guard let _endAtUTS = Calendar.current.date(from: comps)?.timeIntervalSince1970.toInt64 else {
++                guard let _endAtUTS = DateRangeSelection.calendar.date(from: comps)?.timeIntervalSince1970.toInt64 else {
+                     showError(.unexpectedResult, "Error al crear estampa de tiempo, contacte a Soporte TC")
+                     return
+                 }

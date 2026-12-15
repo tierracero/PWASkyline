@@ -1,0 +1,685 @@
+{
+  "filesScanned": 2211,
+  "hits": [
+    {
+      "file": "Sources/App/ViewControlers/WorkViewControler.swift",
+      "line": 4186,
+      "match": "hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let hour = getDate(executedAt).hour - 6"
+    },
+    {
+      "file": "Sources/App/ViewControlers/WorkViewControler.swift",
+      "line": 4194,
+      "match": "hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let hour = getDate(executedAt).hour - 6"
+    },
+    {
+      "file": "Sources/App/ViewControlers/WorkViewControler.swift",
+      "line": 4202,
+      "match": "hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let hour = getDate(executedAt).hour - 6"
+    },
+    {
+      "file": "Sources/App/ViewControlers/WorkViewControler.swift",
+      "line": 4210,
+      "match": "hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let hour = getDate(executedAt).hour - 6"
+    },
+    {
+      "file": "Sources/App/ViewControlers/WorkViewControler.swift",
+      "line": 4218,
+      "match": "hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let hour = getDate(executedAt).hour - 6"
+    },
+    {
+      "file": "Sources/App/ViewControlers/LoginViewcontroler.swift",
+      "line": 554,
+      "match": "hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let _hour = Date().hour - 6"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductTransferReportView.swift",
+      "line": 442,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductTransferReportView.swift",
+      "line": 444,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/AdvancesSearchViewControler.swift",
+      "line": 1762,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/AdvancesSearchViewControler.swift",
+      "line": 1764,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift",
+      "line": 624,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift",
+      "line": 626,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift",
+      "line": 1823,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "soldAt -= (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift",
+      "line": 2294,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "soldAt -= (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolViewHistoricalInventoryManualDispertionsView.swift",
+      "line": 2358,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "soldAt -= (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/SelectCalendarDate.swift",
+      "line": 534,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "_td.timeIntervalSince1970.value + (60 * 60 * 6),"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolFiscal/ToolFiscal.swift",
+      "line": 53,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "uts += ((60 * 60 * 6) + 5)"
+    },
+    {
+      "file": "Sources/App/Snippits/ToolFiscal/ToolFiscal.swift",
+      "line": 87,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return Int64(date.timeIntervalSince1970) + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift",
+      "line": 414,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift",
+      "line": 416,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift",
+      "line": 1478,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+OrderProcessing/Tools+HistorySettings+OrderProcessing+Reports.swift",
+      "line": 1480,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift",
+      "line": 471,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/Tools/HistorySettings/Tools+HistorySettings+TripProcessing/Tools+HistorySettings+TripProcessing+Reports.swift",
+      "line": 473,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift",
+      "line": 633,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift",
+      "line": 635,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift",
+      "line": 5287,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "soldAt -= (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift",
+      "line": 5807,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "soldAt -= (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Inventory.swift",
+      "line": 5871,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "soldAt -= (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Products.swift",
+      "line": 438,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Products.swift",
+      "line": 440,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Transfers.swift",
+      "line": 369,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Transfers.swift",
+      "line": 371,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Activity.swift",
+      "line": 276,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Activity.swift",
+      "line": 278,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Merms.swift",
+      "line": 308,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/ProductManager/Audit/ProductManager+Audit+Merms.swift",
+      "line": 310,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift",
+      "line": 790,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "startAtUTS = _startAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/SalePoint/SalePoint+HistoryView.swift",
+      "line": 792,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "endAtUTS = _endAtUTS + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationBase.swift",
+      "line": 15,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let uts = uts + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationBase.swift",
+      "line": 26,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let uts = uts + (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationBase.swift",
+      "line": 38,
+      "match": "6 * 60 * 60",
+      "active": true,
+      "kind": "fixed-zone declaration",
+      "code": "timeZone: TimeZone = TimeZone(secondsFromGMT: -6 * 60 * 60) ?? .current"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripPrintEngine.swift",
+      "line": 302,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "Td(getDate(item.uts + (60 * 60 * 6)).formatedShort)"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationItem.swift",
+      "line": 32,
+      "match": "6 * 60 * 60",
+      "active": true,
+      "kind": "fixed-zone declaration",
+      "code": "timeZone: TimeZone = TimeZone(secondsFromGMT: -6 * 60 * 60) ?? .current"
+    },
+    {
+      "file": "Sources/App/Snippits/TripControler/TripControler+ManageLocationItem.swift",
+      "line": 64,
+      "match": "60 * 60 * 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return uts - (60 * 60 * 6)"
+    },
+    {
+      "file": "Sources/App/Extentions/Date.swift",
+      "line": 49,
+      "match": "21600",
+      "active": false,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let date = Date(timeIntervalSince1970: self.timeIntervalSince1970 - 21600)"
+    },
+    {
+      "file": "Sources/App/Extentions/Date.swift",
+      "line": 63,
+      "match": "21600",
+      "active": false,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let date = Date(timeIntervalSince1970: self.timeIntervalSince1970 - 21600)"
+    },
+    {
+      "file": "Sources/App/Extentions/Date.swift",
+      "line": 70,
+      "match": "21600",
+      "active": false,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let date = Date(timeIntervalSince1970: self.timeIntervalSince1970 - 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 80,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "let uts = Date().timeIntervalSince1970 - 21600 // six hours"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 111,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 111,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 134,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 134,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 158,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 158,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 181,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 181,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 199,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 199,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 230,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 230,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 268,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 268,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 286,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 286,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 314,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 314,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 358,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 358,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 377,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 377,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 423,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 423,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 473,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 473,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 491,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 491,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 519,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 519,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 548,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 548,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 580,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/General/Enums/DateRangeSelection.swift",
+      "line": 580,
+      "match": "21600",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "return .init(startAt: startAt + 21600, endAt: endAt + 21600)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/Functions/getDate.swift",
+      "line": 59,
+      "match": "_hour - 6",
+      "active": true,
+      "kind": "timestamp/hour arithmetic",
+      "code": "hour = (_hour - 6)"
+    },
+    {
+      "file": "/Users/victorcantu/Development/Packages/TCFundamentals/Sources/TCFundamentals/Extention/Date.swift",
+      "line": 360,
+      "match": "+6000",
+      "active": true,
+      "kind": "ISO offset literal",
+      "code": "return \"\\(caladar.component(.year, from: self))-\\(month)-\\(day)T\\(hour):\\(min):00+6000\""
+    }
+  ]
+}

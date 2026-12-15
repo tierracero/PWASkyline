@@ -50,7 +50,7 @@ private func fiscalOfficialDateUnixTimestamp(_ value: String) -> Int64? {
 
     var uts = date.timeIntervalSince1970
 
-    uts += ((60 * 60 * 6) + 5)
+    uts += 5
 
     return Int64(uts)
 }
@@ -67,8 +67,7 @@ private func fiscalSearchDateTimestamp(_ value: String, endOfDay: Bool) -> Int64
         return nil
     }
 
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = .current
+    let calendar = DateRangeSelection.calendar
     var components = DateComponents()
     components.year = year
     components.month = month
@@ -83,8 +82,7 @@ private func fiscalSearchDateTimestamp(_ value: String, endOfDay: Bool) -> Int64
         return nil
     }
 
-    // Match the existing DateRangeSelection/report timestamp convention.
-    return Int64(date.timeIntervalSince1970) + (60 * 60 * 6)
+    return Int64(date.timeIntervalSince1970)
 }
 
 class ToolFiscal: Div {
@@ -2377,17 +2375,10 @@ class ToolFiscal: Div {
                     .replace(from: "+", to: "%2b")
                     .replace(from: "=", to: "%3d")
                 
-                let _pdf = (payload.pdf.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
-                    .replace(from: "/", to: "%2f")
-                    .replace(from: "+", to: "%2b")
-                    .replace(from: "=", to: "%3d")
-                
                 let _xml = (payload.xml.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")
                     .replace(from: "/", to: "%2f")
                     .replace(from: "+", to: "%2b")
                     .replace(from: "=", to: "%3d")
-                
-                let pdfLink = pdfLinkString(folio: _folio, pdf: _pdf)
                 
                 let xmlLink = xmlLinkString(folio: _folio, xml: _xml)
                 
@@ -2443,7 +2434,12 @@ class ToolFiscal: Div {
                         .src("/skyline/media/pdf_icon.png")
                         .height(90.percent)
                 }
-                .href(pdfLink).margin(all: 7.px))
+                .href("#")
+                .margin(all: 7.px)
+                .onClick { _, event in
+                    event.preventDefault()
+                    API.fiscalV1.downloadPDF(id: payload.id, filename: payload.pdf)
+                })
                 
                 self.infoDiv.appendChild(A {
                     Img()
@@ -4742,6 +4738,10 @@ extension ToolFiscal {
     
     func changeFiscalProfile(){
         
+        print("changeFiscalProfile")
+
+        print("profiles.count: \(profiles.count)")
+
         if profiles.count > 2 {
             
             choseFiscalProfilesView.innerHTML = ""
@@ -4776,6 +4776,12 @@ extension ToolFiscal {
             }
             
             profile = _prof
+
+            print("⭐️ profile")
+            print(profile?.rfc ?? "N/A")
+            
+            
+
         }
     }
     
