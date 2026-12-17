@@ -72,3 +72,7 @@ The `.devcontainer/Dockerfile` installs the `.devcontainer/wasm-opt` wrapper so 
 ## Vendor Favorites
 
 Vendor create/edit and vendor-search snippets consume the shared favorite field. The favorite button uses `API.custAPIV1.setFavoriteVendor(vendorId:favorite:)`; stars change only after success and duplicate submissions are blocked per vendor. `CatchControler` owns an in-memory favorite-vendor cache for the current user; `SearchVendorView` reads it after its first successful `getVendors(.favorites)` load. Successful star changes and create/edit saves add or remove records from the cache, and logout clears it. The listing wrapper accepts `GetVendorsType` with all as default. Source review completed; build/browser verification remains unrun.
+
+## SOC favorites
+
+Service Manager rows save favorite changes through custSOC.isFavorite. Successful toggles, creates and edits refresh socsfaves and socsgeneral without restarting the workspace.

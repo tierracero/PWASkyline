@@ -118,3 +118,7 @@ Do not edit unless explicitly scoped:
 - `Sources/App/VirtualControlers/CatchControler.swift`: current-user in-memory cache of favorite vendors, updated after favorite mutations and cleared on logout.
 - `SearchVendorView.swift`: create/edit favorite checkbox and search-row stars; all existing entry points reuse this picker.
 - `SearchProductVendor.swift` / `SearchProductVendorItem.swift`: vendor stars beside product matches, sharing state across repeated vendor rows.
+
+## SOC favorites
+
+- `Sources/App/API/CustSOCEndpoint/CustSOC+IsFavorite.swift` sends favorite changes and refreshes the two SOC lists from customer configuration.
