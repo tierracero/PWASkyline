@@ -36,7 +36,7 @@ final class MapView: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.semiFull) {
-            VTitle("Mapa") {
+            VHeader("Mapa") {
                 USmallTitle("Ubicación registrada")
             } onClose: {
                 self.remove()

@@ -1,0 +1,1 @@
+Reviewed SWWEB-001/002. Limit edit to selector row in StartServiceOrder. Use static flex sizing and state-bound visibility. Check isolated diff and preserve clear handler.

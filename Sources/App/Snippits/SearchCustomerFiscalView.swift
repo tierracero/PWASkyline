@@ -100,7 +100,7 @@ class SearchCustomerFiscalView: Div {
         
         VPopUp(.custome(w: 820, h: 610)) {
             
-            VTitle("Buscar Cuenta Fiscal", icon: "fiscal_icon.png") {
+            VHeader("Buscar Cuenta Fiscal", icon: "fiscal_icon.png") {
             } onClose: {
                 self.remove()
             }

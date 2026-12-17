@@ -120,7 +120,7 @@ class CreateTripView: Div {
     @DOM override var body: DOM.Content {
         VPopUp(.full) {
 
-            VTitle("Crear Nuevo Viaje", icon: "icon_route.png") {
+            VHeader("Crear Nuevo Viaje", icon: "icon_route.png") {
 
                 USmallButton("Crear Viaje")
                     .custom("background", "var(--tc-beta-orange)")

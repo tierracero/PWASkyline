@@ -63,7 +63,7 @@ final class ConfirmAdddressLocationView: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.fitContent(w: 800)) {
-            VTitle("Confirmar dirección y ubicación") {
+            VHeader("Confirmar dirección y ubicación") {
                 USmallTitle(self.store.name)
             } onClose: {
                 if !self.isSaving { self.remove() }

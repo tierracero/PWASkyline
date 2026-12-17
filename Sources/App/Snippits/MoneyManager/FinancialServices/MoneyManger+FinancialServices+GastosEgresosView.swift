@@ -180,7 +180,7 @@ extension MoneyManagerView.FinancialServicesView {
 
         @DOM override var body: DOM.Content {
             VPopUp(.fitContent(w: 900)) {
-                VTitle(
+                VHeader(
                     self.isEditing ? "Editar gasto / egreso | \(self.ownerType.description)" : "Registrar gasto / egreso | \(self.ownerType.description)",
                     icon: "icon-money.png"
                 ) {

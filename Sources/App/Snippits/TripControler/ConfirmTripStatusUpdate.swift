@@ -187,7 +187,7 @@ final class ConfirmTripStatusUpdate: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.semiFull) {
-            VTitle(self.actionTitle, icon: "icon_route.png") {
+            VHeader(self.actionTitle, icon: "icon_route.png") {
             } onClose: {
                 self.remove()
             }

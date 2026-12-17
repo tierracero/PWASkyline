@@ -1,0 +1,1 @@
+Reviewed SWWEB-001/002. Break the selector initializer cycle in StartServiceOrder, preserve keyboard and autofocus behavior, check against Web event signatures and review the isolated diff.

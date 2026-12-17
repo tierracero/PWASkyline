@@ -1,0 +1,1 @@
+Reviewed SWWEB-001/002. Style only three order tag dropdowns and matching inputs. Preserve DOM, event handlers, selection and validation icons. Check task diff and status.

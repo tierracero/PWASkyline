@@ -483,7 +483,7 @@ class StartServiceOrderEquipmentView: Div {
             }.hidden(!configServiceTags.secondIDTagRequiered)
             Div().class(.clear)
             
-            if configServiceTags.useBrandModelMode {
+            if configServiceTags.selectBrandModelMode == .selector {
                 
                 ///`tag1`
                 Div{
@@ -1151,7 +1151,7 @@ class StartServiceOrderEquipmentView: Div {
         left(0.px)
         top(0.px)
         
-        if configServiceTags.useBrandModelMode {
+        if configServiceTags.selectBrandModelMode == .selector {
             
             self.$tag1SelctedItemID.listen {
                 if let _ = $0 {

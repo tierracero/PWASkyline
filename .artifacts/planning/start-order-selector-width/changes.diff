@@ -1,0 +1,28 @@
+--- 
++++ 
+@@ -411,5 +411,4 @@
+             self.userSelectorButton
+-            .float(.left)
+-            .custom("width", self.$selectedUserID.map{ $0.isEmpty ? "100%" : "calc(100% - 50px)" }, force: true)
+-
++                .custom("flex", "1 1 0")
++                .custom("min-width", "0")
+ 
+@@ -417,10 +416,11 @@
+                 .attribute("type", "button")
++                .attribute("aria-label", "Quitar usuario")
+                 .class(Class(TCTripBetaClass.uiSmallButton))
++                .custom("flex", "0 0 42px")
++                .display(self.$selectedUserID.map { $0.isEmpty ? .none : .block })
+                 .onClick { [weak self] in self?.chooseUser("") }
+-
+-        }
+-        
+-
+-        
+-        
++        }
++        .display(.flex)
++        .custom("gap", "8px")
++
+         Div {

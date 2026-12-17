@@ -36,7 +36,7 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
 
             VPopUp(.fitContent(w: 450)) {
 
-                VTitle("Tipo de tienda a crear", icon: "icon_store.png") {
+                VHeader("Tipo de tienda a crear", icon: "icon_store.png") {
                     USmallTitle("Nueva tienda")
                 } onClose: {
                     self.remove()

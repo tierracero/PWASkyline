@@ -1,0 +1,157 @@
+--- 
++++ 
+@@ -344,11 +344,113 @@
+             self.selectDate()
+         }
+     
+-    lazy var selectUser = Select(self.$selectedUserID)
+-        .class(.textFiledBlackDark)
+-        .width(99.percent)
+-        .fontSize(23.px)
++    @State private var userSearch = ""
++    @State private var userSelectorOpen = false
++    @State private var userSearchResults: [String] = []
++    @State private var highlightedUserIndex = 0
++
++    private lazy var userSearchField = InputText(self.$userSearch)
++        .placeholder("Buscar usuario...")
++        .attribute("aria-label", "Buscar usuario")
++        .attribute("autocomplete", "off")
++        .width(100.percent)
+         .height(38.px)
++        .onKeyDown { [weak self] _, event in
++            guard let self, !event.isComposing else { return }
++            switch event.code {
++            case "ArrowDown", "ArrowUp":
++                event.preventDefault()
++                event.stopPropagation()
++                let count = self.userSearchResults.count
++                guard count > 0 else { return }
++                let step = event.code == "ArrowDown" ? 1 : -1
++                self.highlightedUserIndex = (self.highlightedUserIndex + step + count) % count
++            case "Enter", "NumpadEnter":
++                event.preventDefault()
++                event.stopPropagation()
++                guard !event.repeat,
++                      self.userSearchResults.indices.contains(self.highlightedUserIndex) else { return }
++                self.chooseUser(self.userSearchResults[self.highlightedUserIndex])
++            case "Escape":
++                event.preventDefault()
++                event.stopPropagation()
++                self.userSelectorOpen = false
++                self.userSelectorButton.focus(preventScroll: true)
++            default:
++                break
++            }
++        }
++
++    private lazy var userSelectorButton = Button(self.$selectedUserID.map { id in
++        userCathByUUID.values.first(where: { $0.id.uuidString == id })?.username ?? "Seleccione Usuario"
++    })
++        .attribute("type", "button")
++        .attribute("aria-expanded", "false")
++        .class(Class(TCTripBetaClass.uiControl))
++        .width(100.percent)
++        .height(38.px)
++        .onClick { [weak self] in
++            guard let self else { return }
++            self.userSelectorOpen.toggle()
++            if self.userSelectorOpen {
++                self.userSearch = ""
++                self.filterUsers()
++                Dispatch.asyncAfter(0.05) { [weak self] in
++                    guard let self, self.userSelectorOpen, self.isInDOM else { return }
++                    self.userSearchField.focus(preventScroll: true)
++                }
++            }
++        }
++
++    lazy var selectUser = Div {
++        self.userSelectorButton
++        Div {
++            self.userSearchField
++            Button("Sin asignar")
++                .attribute("type", "button")
++                .class(Class(TCTripBetaClass.uiSmallButton))
++                .onClick { [weak self] in self?.chooseUser("") }
++            Div {
++                ForEach(self.$userSearchResults) { id in
++                    Button(userCathByUUID.values.first(where: { $0.id.uuidString == id })?.username ?? "")
++                        .attribute("type", "button")
++                        .class(Class(TCTripBetaClass.uiControl))
++                        .width(100.percent)
++                        .custom("text-align", "left")
++                        .color(self.$highlightedUserIndex.map { index in
++                            self.userSearchResults.indices.contains(index) && self.userSearchResults[index] == id
++                                ? .init(r: 73, g: 185, b: 245) : .white
++                        })
++                        .onClick { [weak self] in self?.chooseUser(id) }
++                }
++                Div("Sin resultados")
++                    .hidden(self.$userSearchResults.map { !$0.isEmpty })
++            }
++            .custom("max-height", "180px")
++            .overflow(.auto)
++        }
++        .custom("padding", "7px")
++        .custom("background", "rgb(5, 23, 39)")
++        .custom("border", "1px solid rgb(36, 90, 124)")
++        .custom("border-radius", "7px")
++        .hidden(self.$userSelectorOpen.map { !$0 })
++    }
++    .width(99.percent)
++
++    private func filterUsers() {
++        let query = userSearch.trimmingCharacters(in: .whitespacesAndNewlines)
++        userSearchResults = userCathByUUID.values
++            .filter { query.isEmpty || $0.username.localizedCaseInsensitiveContains(query) }
++            .sorted { $0.username.localizedStandardCompare($1.username) == .orderedAscending }
++            .map { $0.id.uuidString }
++        highlightedUserIndex = 0
++    }
++
++    private func chooseUser(_ id: String) {
++        selectedUserID = id
++        userSelectorOpen = false
++        userSelectorButton.focus(preventScroll: true)
++    }
+ 
+     let mapId = "map_" + callKey(32)
+ 
+@@ -2542,18 +2644,13 @@
+             }
+         }
+ 
+-        self.selectUser.appendChild(
+-            Option("Seleccione Usuario")
+-                .value("")
+-        )
+-        
+-        userCathByUUID.forEach { _, user in
+-            self.selectUser.appendChild(
+-                Option(user.username)
+-                    .value(user.id.uuidString)
+-            )
+-        }
+-        
++        self.$userSelectorOpen.listen { [weak self] open in
++            self?.userSelectorButton.attribute("aria-expanded", open ? "true" : "false")
++        }
++        self.$userSearch.listen { [weak self] _ in
++            self?.filterUsers()
++        }
++
+         if configGeneral.autoCalculateOfDates {
+             
+             API.custOrderV1.getWorkLoadPromis(storeid: custCatchStore) { resp in
+@@ -2766,6 +2863,10 @@
+         $_contacto2.removeAllListeners()
+         $cardId.removeAllListeners()
+         $selectedUserID.removeAllListeners()
++        $userSearch.removeAllListeners()
++        $userSelectorOpen.removeAllListeners()
++        $userSearchResults.removeAllListeners()
++        $highlightedUserIndex.removeAllListeners()
+         $requierServiceAddress.removeAllListeners()
+         $manualAddressInput.removeAllListeners()
+         $foundAddressByZipCode.removeAllListeners()

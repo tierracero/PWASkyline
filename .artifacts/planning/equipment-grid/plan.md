@@ -1,0 +1,1 @@
+Reviewed SWWEB-001/002. Only equipmentPanel tag region. Two equal tracks, hidden cells collapse, larger labels and spacing. Preserve events, config and brand order. Audit boundaries and handlers.

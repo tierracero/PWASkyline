@@ -1261,7 +1261,7 @@ class ToolFiscal: Div {
         Div {
 
             /// Header and grouped fiscal actions.
-            VTitle(
+            VHeader(
                 self.$hiringMode.map { ($0 == nil) ? "Facturacion" : $0!.description },
                 icon: "fiscal_icon.png"
             ) {

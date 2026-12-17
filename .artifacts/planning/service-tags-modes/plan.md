@@ -1,0 +1,1 @@
+Reviewed SWWEB-001/002, API-001/002, STATE-001. Pin published model, bind both mode fields, retain boolean compatibility, migrate existing readers, update session after successful save. Check shared request encoding with TCFireSignal contract coverage. Review scoped diffs and settings paths.

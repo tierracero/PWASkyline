@@ -38,7 +38,7 @@ extension CustAssetsView {
 
         @DOM override var body: DOM.Content {
             VPopUp(.fitContent(w: 580)) {
-                VTitle("Crear Sección", icon: "commertial_assets_icon.png") {
+                VHeader("Crear Sección", icon: "commertial_assets_icon.png") {
                     USmallTitle(self.section.name)
                 } onClose: {
                     self.remove()

@@ -65,7 +65,7 @@ final class SearchComertialAsset: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.fitContent(w: 800)) {
-            VTitle("Buscar Activo", icon: "icon_merchandise.png") {
+            VHeader("Buscar Activo", icon: "icon_merchandise.png") {
                 
                 if self.currentLocation == .subAccount {
                      USmallButton("+ Activo")

@@ -1,0 +1,1 @@
+Reviewed plan. SWWEB-001/002. Replace StartServiceOrder selectUser with inline searchable selector, sorted cached users, preserve selectedUserID and workedBy payload. Focus search on opening, Arrow/Enter/Escape support, clear selection and empty state. Preserve all other current user edits. Audit exact diff and source patterns. Build/test not run for this task.

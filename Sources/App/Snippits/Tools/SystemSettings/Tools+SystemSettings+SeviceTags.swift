@@ -36,7 +36,8 @@ extension ToolsView.SystemSettings {
         @State var secondIDTagPlaceholder: String
 
         /// Use special interface  for  tag1 (brand)  and tag2 (model) input
-        @State var useBrandModelMode: Bool
+        @State var selectBrandModelMode: String
+        @State var orderPricePickerMode: String
 
         @State var tag1: Bool
         @State var tag1Name: String
@@ -114,7 +115,8 @@ extension ToolsView.SystemSettings {
             self.secondIDTagName = configServiceTags.secondIDTagName
             self.secondIDTagDescr = configServiceTags.secondIDTagDescr
             self.secondIDTagPlaceholder = configServiceTags.secondIDTagPlaceholder
-            self.useBrandModelMode = configServiceTags.useBrandModelMode
+            self.selectBrandModelMode = configServiceTags.selectBrandModelMode.rawValue
+            self.orderPricePickerMode = configServiceTags.orderPricePickerMode.rawValue
             self.tag1 = configServiceTags.tag1
             self.tag1Name = configServiceTags.tag1Name
             self.tag1Placeholder = configServiceTags.tag1Placeholder
@@ -221,7 +223,15 @@ extension ToolsView.SystemSettings {
             
 
         /// Use special interface  for  tag1 (brand)  and tag2 (model) input
-        lazy var useBrandModelModeCheckbox = InputCheckbox().toggle(self.$useBrandModelMode)
+        lazy var brandModeSelect = Select(self.$selectBrandModelMode)
+            .class(.textFiledBlackDark)
+            .attribute("aria-label", "Marca y modelo")
+            .width(100.percent)
+
+        lazy var priceModeSelect = Select(self.$orderPricePickerMode)
+            .class(.textFiledBlackDark)
+            .attribute("aria-label", "Precio de la orden")
+            .width(100.percent)
 
         lazy var tag1Checkbox = InputCheckbox().toggle(self.$tag1)
         lazy var tag1NameField: InputText = InputText(self.$tag1Name)
@@ -846,8 +856,8 @@ extension ToolsView.SystemSettings {
 
                             Div{
                                 self.checkTag10NameField
-                                .color(self.$checkTag10.map{  !$0 ? .gray : .white })
-                                .disabled(self.$checkTag10.map{  !$0 })
+                                .color(self.$checkTag10.map{ !$0 ? .gray : .white })
+                                .disabled(self.$checkTag10.map{ !$0 })
                             }
                             .width(50.percent)
                             .align(.right)
@@ -862,31 +872,38 @@ extension ToolsView.SystemSettings {
                     .class(.oneHalf)
                     .color(.white)
 
-                    Div{
+                    Div {
 
-                            /* MARK: Tags */
-                            Div{
-                                Div{
-                                    H2("Modo de Formulario")
-                                    .color(.darkGoldenRod)
-                                }
-                                .width(50.percent)
-                                .float(.left)
+                        H2("Manejo Marca y modelo")
+                        .color(.darkGoldenRod)
 
-                                Div{
+                        Div().height(7.px)
 
-                                    self.useBrandModelModeCheckbox
-                                    .marginLeft(7.px)
-                                    .float(.right)
+                        Div {
+                            Div(self.$orderPricePickerMode.map { ConfigOrderPricePickerMode(rawValue: $0)?.helpText ?? "" })
+                            self.brandModeSelect
+                        }
+                        .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
+                        .custom("align-items", "center")
+                        .custom("display", "grid")
+                        .custom("gap", "12px")
+                        .marginBottom(12.px)
 
-                                    H2("Seleccionador")
 
-                                }
-                                .width(50.percent)
-                                .align(.right)
-                                .float(.left)
+                            Div {
+                                
+                                self.brandModeSelect
+                                H2("Agregar Cargos").color(.darkGoldenRod)
+                                self.priceModeSelect
                             }
-                            Div().clear(.both).height(12.px)
+                            .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
+                            .custom("align-items", "center")
+                            .custom("display", "grid")
+                            .custom("gap", "12px")
+                            .marginBottom(12.px)
+
+                            //
+                            
 
                             Div{
                                 H2("Campos de formulario")
@@ -1266,7 +1283,12 @@ extension ToolsView.SystemSettings {
         override func buildUI() {
             super.buildUI()
             
-            //ConfigTypeOfServiceObject
+            for mode in ConfigSelectBrandModelMode.allCases {
+                brandModeSelect.appendChild(Option(mode.description).value(mode.rawValue).selected(mode.rawValue == selectBrandModelMode))
+            }
+            for mode in ConfigOrderPricePickerMode.allCases {
+                priceModeSelect.appendChild(Option(mode.description).value(mode.rawValue).selected(mode.rawValue == orderPricePickerMode))
+            }
 
             ConfigTypeOfServiceObject.allCases.forEach { item in
                 typeOfServiceObjectSelect.appendChild(Option(item.description).value(item.rawValue))
@@ -1491,66 +1513,74 @@ extension ToolsView.SystemSettings {
                 return
             }
 
+            guard let brandMode = ConfigSelectBrandModelMode(rawValue: selectBrandModelMode),
+                  let priceMode = ConfigOrderPricePickerMode(rawValue: orderPricePickerMode) else {
+                showError(.invalidFormat, "Seleccione los modos de marca y precio")
+                return
+            }
+            let customerID = custCatchID
+            let tags = ConfigServiceTags(
+                typeOfServiceObject: typeOfServiceObject,
+                idTagName: idTagName,
+                idTagDescr: idTagDescr,
+                idTagPlaceholder: idTagPlaceholder,
+                secondIDTagRequiered: secondIDTagRequiered,
+                secondIDTagName: secondIDTagName,
+                secondIDTagDescr: secondIDTagDescr,
+                secondIDTagPlaceholder: secondIDTagPlaceholder,
+                useBrandModelMode: brandMode == .selector,
+                selectBrandModelMode: brandMode,
+                orderPricePickerMode: priceMode,
+                tag1: tag1,
+                tag1Name: tag1Name,
+                tag1Placeholder: tag1Placeholder,
+                tag2: tag2,
+                tag2Name: tag2Name,
+                tag2Placeholder: tag2Placeholder,
+                tag3: tag3,
+                tag3Name: tag3Name,
+                tag3Placeholder: tag3Placeholder,
+                tag4: tag4,
+                tag4Name: tag4Name,
+                tag4Placeholder: tag4Placeholder,
+                tag5: tag5,
+                tag5Name: tag5Name,
+                tag5Placeholder: tag5Placeholder,
+                tag6: tag6,
+                tag6Name: tag6Name,
+                tag6Placeholder: tag6Placeholder,
+                checkTag1: checkTag1,
+                checkTag1Name: checkTag1Name,
+                checkTag2: checkTag2,
+                checkTag2Name: checkTag2Name,
+                checkTag3: checkTag3,
+                checkTag3Name: checkTag3Name,
+                checkTag4: checkTag4,
+                checkTag4Name: checkTag4Name,
+                checkTag5: checkTag5,
+                checkTag5Name: checkTag5Name,
+                checkTag6: checkTag6,
+                checkTag6Name: checkTag6Name,
+                checkTag7: checkTag7,
+                checkTag7Name: checkTag7Name,
+                checkTag8: checkTag8,
+                checkTag8Name: checkTag8Name,
+                checkTag9: checkTag9,
+                checkTag9Name: checkTag9Name,
+                checkTag10: checkTag10,
+                checkTag10Name: checkTag10Name,
+                tagDescrName: tagDescrName,
+                tagDescrPlaceholder: tagDescrPlaceholder,
+                additionalMainTags: additionalMainTags,
+                serviceMap: serviceMap,
+                sideStatus: sideStatus,
+                diagnosticResolutionActions: diagnosticResolutionActions
+            )
             loadingView.show()
-            
             API.custAPIV1.saveConfigs(
                 configStoreProcessing: nil,
                 configContactTags: nil,
-                configServiceTags: .init(
-                    typeOfServiceObject: typeOfServiceObject,
-                    idTagName: idTagName,
-                    idTagDescr: idTagDescr,
-                    idTagPlaceholder: idTagPlaceholder,
-                    secondIDTagRequiered: secondIDTagRequiered,
-                    secondIDTagName: secondIDTagName,
-                    secondIDTagDescr: secondIDTagDescr,
-                    secondIDTagPlaceholder: secondIDTagPlaceholder,
-                    useBrandModelMode: useBrandModelMode,
-                    tag1: tag1,
-                    tag1Name: tag1Name,
-                    tag1Placeholder: tag1Placeholder,
-                    tag2: tag2,
-                    tag2Name: tag2Name,
-                    tag2Placeholder: tag2Placeholder,
-                    tag3: tag3,
-                    tag3Name: tag3Name,
-                    tag3Placeholder: tag3Placeholder,
-                    tag4: tag4,
-                    tag4Name: tag4Name,
-                    tag4Placeholder: tag4Placeholder,
-                    tag5: tag5,
-                    tag5Name: tag5Name,
-                    tag5Placeholder: tag5Placeholder,
-                    tag6: tag6,
-                    tag6Name: tag6Name,
-                    tag6Placeholder: tag6Placeholder,
-                    checkTag1: checkTag1,
-                    checkTag1Name: checkTag1Name,
-                    checkTag2: checkTag2,
-                    checkTag2Name: checkTag2Name,
-                    checkTag3: checkTag3,
-                    checkTag3Name: checkTag3Name,
-                    checkTag4: checkTag4,
-                    checkTag4Name: checkTag4Name,
-                    checkTag5: checkTag5,
-                    checkTag5Name: checkTag5Name,
-                    checkTag6: checkTag6,
-                    checkTag6Name: checkTag6Name,
-                    checkTag7: checkTag7,
-                    checkTag7Name: checkTag7Name,
-                    checkTag8: checkTag8,
-                    checkTag8Name: checkTag8Name,
-                    checkTag9: checkTag9,
-                    checkTag9Name: checkTag9Name,
-                    checkTag10: checkTag10,
-                    checkTag10Name: checkTag10Name,
-                    tagDescrName: tagDescrName,
-                    tagDescrPlaceholder: tagDescrPlaceholder,
-                    additionalMainTags: additionalMainTags,
-                    serviceMap: serviceMap,
-                    sideStatus: sideStatus,
-                    diagnosticResolutionActions: diagnosticResolutionActions
-                ),
+                configServiceTags: tags,
                 configGeneral: nil
             ) { resp in
                 
@@ -1566,6 +1596,8 @@ extension ToolsView.SystemSettings {
                     return
                 }
                 
+                guard customerID == custCatchID else { return }
+                configServiceTags = tags
                 showSuccess(.operacionExitosa, "Actualizado")
                 
             }
@@ -1585,7 +1617,8 @@ extension ToolsView.SystemSettings {
             $secondIDTagName.removeAllListeners()
             $secondIDTagDescr.removeAllListeners()
             $secondIDTagPlaceholder.removeAllListeners()
-            $useBrandModelMode.removeAllListeners()
+            $selectBrandModelMode.removeAllListeners()
+            $orderPricePickerMode.removeAllListeners()
             $tag1.removeAllListeners()
             $tag1Name.removeAllListeners()
             $tag1Placeholder.removeAllListeners()

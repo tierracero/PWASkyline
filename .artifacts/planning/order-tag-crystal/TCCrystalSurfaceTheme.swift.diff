@@ -1,0 +1,70 @@
+--- 
++++ 
+@@ -103,6 +103,8 @@
+     static let customerCreation = "tc-crystal-customer-creation"
+     static let customerLookup = "tc-crystal-customer-lookup"
+     static let customerSearch = "tc-crystal-customer-search"
++    static let orderTagInput = "tc-order-tag-input"
++    static let orderTagResults = "tc-order-tag-results"
+     static let startServiceOrder = "tc-crystal-start-service-order"
+     static let startServiceOrderActions = "tc-start-service-order-actions"
+     static let startServiceOrderChargeActions = "tc-start-service-order-charge-actions"
+@@ -225,6 +227,9 @@
+         let customerSearchRoot = "\(root).\(TCCrystalSurfaceClass.customerSearch)"
+         let customerLookupRoot = "\(root).\(TCCrystalSurfaceClass.customerLookup)"
+         let startOrder = "\(root).\(TCCrystalSurfaceClass.startServiceOrder)"
++        let tagInput = "\(startOrder) input.\(TCCrystalSurfaceClass.orderTagInput)"
++        let tagResults = "\(startOrder) .\(TCCrystalSurfaceClass.orderTagResults)"
++        let tagArrow = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")"
+         let startOrderPanel = "\(startOrder) .\(TCTripBetaClass.popUpPanel)"
+         let startOrderTitle = "\(startOrderPanel) > .\(TCTripBetaClass.title)"
+         let startOrderBody = "\(startOrderPanel) > .\(TCTripBetaClass.bodyGrid)"
+@@ -330,6 +335,48 @@
+         }
+ 
+         WebApp.current.addStylesheet {
++            CSSRule(Pointer(tagInput))
++                .custom("background-image", tagArrow)
++                .custom("background-position", "right 7px center")
++                .custom("background-size", "14px 14px")
++                .custom("background-repeat", "no-repeat")
++                .custom("padding-right", "26px")
++
++            CSSRule(Pointer("\(tagInput).isOk"))
++                .custom("background-image", "\(tagArrow), url('/skyline/media/checkmark2.png')")
++                .custom("background-position", "right 7px center, right 26px center")
++                .custom("background-size", "14px 14px, 16px 16px")
++                .custom("padding-right", "46px")
++
++            CSSRule(Pointer("\(tagInput).isNok"))
++                .custom("background-image", "\(tagArrow), url('/skyline/media/cross.png')")
++                .custom("background-position", "right 7px center, right 26px center")
++                .custom("background-size", "14px 14px, 16px 16px")
++                .custom("padding-right", "46px")
++
++            CSSRule(Pointer("\(tagInput).isLoading"))
++                .custom("background-image", "\(tagArrow), url('/skyline/media/loader.gif')")
++                .custom("background-position", "right 7px center, right 26px center")
++                .custom("background-size", "14px 14px, 16px 16px")
++                .custom("padding-right", "46px")
++
++            CSSRule(Pointer(tagResults))
++                .custom("background", "linear-gradient(145deg, rgba(10, 39, 63, 0.97), rgba(3, 18, 32, 0.95))")
++                .custom("backdrop-filter", "blur(14px)")
++                .custom("border", "1px solid var(--tc-crystal-border)")
++                .custom("box-shadow", "0 10px 26px rgba(0, 0, 0, 0.42)")
++
++            // Tint the existing row color so the keyboard selection stays visible.
++            CSSRule(Pointer("\(tagResults) > div:first-child > div"))
++                .custom("background-image", "linear-gradient(rgba(5, 26, 45, 0.88), rgba(3, 19, 34, 0.88))")
++                .custom("border-color", "var(--tc-crystal-border) !important")
++
++            CSSRule(Pointer("\(tagResults) > div:first-child > div:hover"))
++                .custom("border-color", "var(--tc-crystal-blue) !important")
++
++            CSSRule(Pointer("\(tagResults) strong"))
++                .custom("color", "var(--tc-crystal-ink) !important")
++
+             CSSRule(Pointer(startOrderPanel))
+                 .custom("flex-direction", "column")
+                 // .custom("gap", "12px")

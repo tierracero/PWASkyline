@@ -41,7 +41,7 @@ extension CustAssetsView {
 
         @DOM override var body: DOM.Content {
             VPopUp(.fitContent(w: 580)) {
-                VTitle("Crear Categoría") {
+                VHeader("Crear Categoría") {
                     Div()
                 } onClose: {
                     self.remove()

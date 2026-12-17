@@ -18,13 +18,14 @@ extension CustComponents {
 			"sincCustConfig",
 			EmptyPayload()
 		) { data in
-			guard let data else{
+
+			guard let data else {
 				callback(nil)
 				return
 			}
+
 			do{
-				let resp = try decodeAPIResponse(APIResponseGeneric<SincCustConfigResponse>.self, from: data)
-				callback(resp)
+				callback(try decodeAPIResponse(APIResponseGeneric<SincCustConfigResponse>.self, from: data))
 			}
 			catch{
 

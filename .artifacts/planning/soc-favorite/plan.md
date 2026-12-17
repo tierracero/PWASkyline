@@ -1,0 +1,1 @@
+Reviewed SWWEB-001 API-001/003 DATA-001. Carry isFavorite through CustSOC models/table, existing save/get/list contracts, PWA editor and Android bindings. New rows default false, absent edits preserve. Existing schemas manual SQL only. Inspect diffs and key coverage.

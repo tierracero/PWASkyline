@@ -227,7 +227,7 @@ final class CustAssetsView: Div {
 
         VPopUp(.semiFull) {
 
-            VTitle("Control de Activos", icon: "commertial_assets_icon.png") {
+            VHeader("Control de Activos", icon: "commertial_assets_icon.png") {
                 self.searchField
                 self.searchButton
             } onClose: {

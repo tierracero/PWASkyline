@@ -1,0 +1,128 @@
+--- 
++++ 
+@@ -616,6 +616,7 @@
+     lazy var tag1 = InputText(self.$_tag1)
+         .placeholder(configServiceTags.tag1Placeholder)
+         .class(.textFiledBlackDark)
++        .class(Class(TCCrystalSurfaceClass.orderTagInput))
+         .width(100.percent)
+         .autocomplete(.off)
+         .onFocus {
+@@ -631,7 +632,7 @@
+                 Td{
+                     Span("Aun no hay registros")
+                         .marginBottom(7.px)
+-                        .color(.gray)
++                        .color(.lightGray)
+                     
+                     Div().class(.clear)
+                     
+@@ -645,7 +646,7 @@
+                         Label("Agregar")
+                             .cursor(.pointer)
+                             .fontSize(32.px)
+-                            .color(.black)
++                            .color(.lightBlueText)
+                     }
+                     .cursor(.pointer)
+                     .onClick {
+@@ -673,13 +674,11 @@
+             .cursor(.pointer)
+             .marginTop(7.px)
+             .align(.center)
+-            .color(.black)
++            .color(.lightBlueText)
+             .onClick(self.addOrderManagerBrand)
+         
+     }
+-    .border(width: .medium, style: .solid, color: .lightGray)
+-    .boxShadow(h: 2.px, v: 2.px, blur: 12.px, color: .gray)
+-    .backgroundColor(.init(r: 255, g: 255, b: 255, a: 0.8))
++    .class(Class(TCCrystalSurfaceClass.orderTagResults))
+     .padding(v: 7.px, h: 3.px)
+     .borderRadius(all: 12.px)
+     .position(.absolute)
+@@ -695,6 +694,7 @@
+     lazy var tag2 = InputText(self.$_tag2)
+         .placeholder(configServiceTags.tag2Placeholder)
+         .class(.textFiledBlackDark)
++        .class(Class(TCCrystalSurfaceClass.orderTagInput))
+         .width(100.percent)
+         .autocomplete(.off)
+         .onFocus {
+@@ -709,7 +709,7 @@
+             Tr{
+                 Td{
+                     Span("Aun no hay registros")
+-                        .color(.gray)
++                        .color(.lightGray)
+                         .marginBottom(7.px)
+                     
+                     Div().class(.clear)
+@@ -724,7 +724,7 @@
+                         
+                         Label("Agregar")
+                             .fontSize(32.px)
+-                            .color(.black)
++                            .color(.lightBlueText)
+                             .cursor(.pointer)
+                     }
+                     .cursor(.pointer)
+@@ -753,14 +753,12 @@
+             .marginTop(7.px)
+             .fontSize(24.px)
+             .align(.center)
+-            .color(.black)
++            .color(.lightBlueText)
+             .onClick{
+                 self.addOrderManagerModel()
+             }
+     }
+-    .border(width: .medium, style: .solid, color: .lightGray)
+-    .boxShadow(h: 2.px, v: 2.px, blur: 12.px, color: .gray)
+-    .backgroundColor(.init(r: 255, g: 255, b: 255, a: 0.8))
++    .class(Class(TCCrystalSurfaceClass.orderTagResults))
+     .padding(v: 7.px, h: 3.px)
+     .borderRadius(all: 12.px)
+     .position(.absolute)
+@@ -776,6 +774,7 @@
+     lazy var tag3 = InputText(self.$_tag3)
+         .placeholder(configServiceTags.tag3Placeholder)
+         .class(.textFiledBlackDark)
++        .class(Class(TCCrystalSurfaceClass.orderTagInput))
+         .autocomplete(.off)
+         .width(100.percent)
+         .onFocus {
+@@ -791,7 +790,7 @@
+                 Td{
+                     Span("Aun no hay registros")
+                         .marginBottom(7.px)
+-                        .color(.gray)
++                        .color(.lightGray)
+                     
+                     Div().class(.clear)
+                     
+@@ -805,7 +804,7 @@
+                         Label("Agregar")
+                             .cursor(.pointer)
+                             .fontSize(32.px)
+-                            .color(.black)
++                            .color(.lightBlueText)
+                         
+                     }
+                     .cursor(.pointer)
+@@ -835,12 +834,10 @@
+             .marginTop(7.px)
+             .fontSize(24.px)
+             .align(.center)
+-            .color(.black)
++            .color(.lightBlueText)
+             .onClick(self.addOrderManagerType)
+     }
+-    .border(width: .medium, style: .solid, color: .lightGray)
+-    .boxShadow(h: 2.px, v: 2.px, blur: 12.px, color: .gray)
+-    .backgroundColor(.init(r: 255, g: 255, b: 255, a: 0.8))
++    .class(Class(TCCrystalSurfaceClass.orderTagResults))
+     .padding(v: 7.px, h: 3.px)
+     .borderRadius(all: 12.px)
+     .position(.absolute)

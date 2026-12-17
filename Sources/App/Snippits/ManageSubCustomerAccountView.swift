@@ -150,7 +150,7 @@ final class ManageSubCustomerAccountView: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.fitContent(w: 1000)) {
-            VTitle(self.isEditing ? "Editar Subcuenta" : "Crear Subcuenta") {
+            VHeader(self.isEditing ? "Editar Subcuenta" : "Crear Subcuenta") {
                 USmallTitle(self.isEditing ? "Actualizar cuenta relacionada" : "Nueva cuenta relacionada")
             } onClose: {
                 if !self.isSaving { self.remove() }

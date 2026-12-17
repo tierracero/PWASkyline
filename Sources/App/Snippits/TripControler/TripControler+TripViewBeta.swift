@@ -430,7 +430,7 @@ final class TripViewBeta: Div {
     @DOM override var body: DOM.Content {
         VPopUp(.full) {
 
-            VTitle("Detalle del Viaje · \(self.trip.folio)", icon: "icon_route.png") {
+            VHeader("Detalle del Viaje · \(self.trip.folio)", icon: "icon_route.png") {
                 USmallButton("Carta Liberación")
                     .onClick {
                         self.printReleaseLetter()

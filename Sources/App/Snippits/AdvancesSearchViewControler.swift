@@ -649,7 +649,7 @@ class AdvancesSearchViewControler: Div {
                     Div().class(.clear).height(7.px)
                     
 
-                    if configServiceTags.useBrandModelMode {
+                    if configServiceTags.selectBrandModelMode == .selector {
                         
                         ///`tag1`
                         Div{
@@ -1198,7 +1198,7 @@ class AdvancesSearchViewControler: Div {
             .left(0.px)
             .top(0.px)
         
-        if configServiceTags.useBrandModelMode {
+        if configServiceTags.selectBrandModelMode == .selector {
             
             $tag1SelctedItemID.listen {
                 if let _ = $0 {

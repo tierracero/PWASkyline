@@ -13,7 +13,7 @@
 ## UI-CUSTOMER-SEARCH-CREATE-001 — Discreet create-account title action
 
 - 2026-12-15. Resolved the `SearchCustomerView` title-bar TODO with a small “Crear Cuenta” button using the existing secondary styling, 13px text and 80% opacity. It forwards the trimmed current search term with an empty account array through `completeSearch`, reusing all callers' established creation flow and one-shot completion protection. IDs SWWEB-001/002/003.
-- Reviewed the VTitle action layout, empty-array caller contracts, current-term forwarding, late-response guard, focused diff/whitespace and baseline preservation. The existing no-result action and user-owned Table.swift changes remain untouched. Builds/tests and live browser validation were not run; no staging or commit. Evidence: `.artifacts/planning/customer-search-create-button-2026-12-15/`.
+- Reviewed the VHeader action layout, empty-array caller contracts, current-term forwarding, late-response guard, focused diff/whitespace and baseline preservation. The existing no-result action and user-owned Table.swift changes remain untouched. Builds/tests and live browser validation were not run; no staging or commit. Evidence: `.artifacts/planning/customer-search-create-button-2026-12-15/`.
 
 ## UI-CUSTOMER-SEARCH-GLOW-001 — Blue selected-result border and halo
 

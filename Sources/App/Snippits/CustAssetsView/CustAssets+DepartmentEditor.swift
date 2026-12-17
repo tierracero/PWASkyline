@@ -70,7 +70,7 @@ extension CustAssetsView {
 
             VPopUp(.fitContent(w: 580)) {
 
-                VTitle(
+                VHeader(
                     self.department == nil ? "Crear Departamento" : "Editar Departamento"
                 ) {
                     Div()

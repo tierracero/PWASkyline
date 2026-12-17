@@ -202,7 +202,7 @@ extension ToolsView {
                                 socid: nil,
                                 titleText:  "Agregar en " + (self.selectedDepatment?.name ?? ""),
                                 quickView: false
-                            ) { socid, name, price, avatar in
+                            ) { socid, name, price, avatar, _ in
                                 // No row to update since new product
                             } created: { soc in
 
@@ -350,6 +350,7 @@ extension ToolsView {
 
         func addServiceItem(soc: CustSOCQuick, levelid: UUID) {
             
+            var favorite = soc.isFavorite
             let view = ServiceItemSOCView(soc: soc) { update in
                 
                 let view = ManageSOCView(
@@ -359,9 +360,10 @@ extension ToolsView {
                     socid: soc.id,
                     titleText: "",
                     quickView: false
-                ) { socid, name, price, avatar in
+                ) { socid, name, price, avatar, savedFavorite in
 
-                    update(name, "", price, avatar)
+                    if let savedFavorite { favorite = savedFavorite }
+                    update(name, "", price, avatar, favorite)
                     
                     if let depid = self.selectedDepatment?.id {
                         
@@ -380,6 +382,7 @@ extension ToolsView {
                                         priceb: soc.pricea,
                                         pricec: soc.priceb,
                                         avatar: avatar,
+                                        isFavorite: favorite,
                                         status: soc.status
                                     ))
                                 }
@@ -435,6 +438,16 @@ extension ToolsView {
                 
             }
 
+            view.favoriteChanged = { [weak self] value in
+                favorite = value
+                guard let self else { return }
+                if let index = self.sericesRefrences[levelid]?.firstIndex(where: { $0.id == soc.id }) {
+                    self.sericesRefrences[levelid]?[index].isFavorite = value
+                }
+                if let index = self.services.firstIndex(where: { $0.id == soc.id }) {
+                    self.services[index].isFavorite = value
+                }
+            }
             serviceRowRefrence[soc.id] = view
 
             serviceContiner.appendChild(view)

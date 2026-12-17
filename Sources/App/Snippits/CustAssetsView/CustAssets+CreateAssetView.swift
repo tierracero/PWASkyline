@@ -86,7 +86,7 @@ extension CustAssetsView {
             
             VPopUp(.fitContent(w: 900)) {
                 
-                VTitle("Crear Activo", icon: "commertial_assets_icon.png") {
+                VHeader("Crear Activo", icon: "commertial_assets_icon.png") {
                     USmallTitle(
                         self.category.map { "\(self.department.name) · \($0.name)" } ?? self.department.name
                     )

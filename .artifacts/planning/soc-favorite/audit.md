@@ -1,0 +1,1 @@
+Reviewed Swift protocol and table mapping, FireSignal keys, Android requests, server insert, optional update, both quick projections, detail, PWA callback and UI. No database commands executed. No builds or tests run.

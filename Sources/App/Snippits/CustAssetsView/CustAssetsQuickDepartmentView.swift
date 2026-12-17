@@ -119,7 +119,7 @@ extension CustAssetsView {
 
             VPopUp(.compact) {
 
-                VTitle("Control de Activos", icon: "commertial_assets_icon.png") {
+                VHeader("Control de Activos", icon: "commertial_assets_icon.png") {
                     USmallTitle("Crear Activo")
                 } onClose: {
                     self.remove()

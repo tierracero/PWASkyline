@@ -31,7 +31,7 @@ final class CustAssetItemCreateOrder: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.fitContent(w: 650)) {
-            VTitle("Orden de servicio del activo") {
+            VHeader("Orden de servicio del activo") {
                 USmallTitle(self.payload.item.folio)
             } onClose: {
                 self.remove()

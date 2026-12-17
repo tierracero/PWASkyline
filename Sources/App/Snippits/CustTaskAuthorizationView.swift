@@ -86,7 +86,7 @@ class CustTaskAuthorizationView: Div {
     @DOM override var body: DOM.Content {
         VPopUp(.custome(w: 900, h: 760)) {
             
-            VTitle("Tareas y notificaciones", icon: "icon_alert.png") {
+            VHeader("Tareas y notificaciones", icon: "icon_alert.png") {
 
                 USmallTitle("\(self.alerts.count) pendientes")
                     .class(Class(TCCustTaskAuthorizationClass.countBadge))
@@ -167,7 +167,7 @@ class CustTaskAuthorizationView: Div {
 
 
         VPopUp(.fitContent(w: 560)) {
-            VTitle("Configurar alertas", icon: "icon_settings.png") {
+            VHeader("Configurar alertas", icon: "icon_settings.png") {
                 USmallTitle("Preferencias")
             } onClose: {
                 self.changeSettingViewIsHidden = true

@@ -113,7 +113,7 @@ extension MoneyManagerView.FinancialServicesView {
         /// SearchVendorView
         @DOM override var body: DOM.Content {
             VPopUp(.fitContent(w: 900)) {
-                VTitle(
+                VHeader(
                     self.$user.map {
                         ($0?.id == custCatchID) ? "Reportar gasto / compra" : "Otorgar capital"
                     },

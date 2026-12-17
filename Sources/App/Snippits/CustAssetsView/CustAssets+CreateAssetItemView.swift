@@ -153,7 +153,7 @@ extension CustAssetsView {
             
             VPopUp(.fitContent(w: 820)) {
                 
-                VTitle("Ingresar unidad | \(self.department.name)", icon: "commertial_assets_icon.png") {
+                VHeader("Ingresar unidad | \(self.department.name)", icon: "commertial_assets_icon.png") {
                     USmallTitle(self.asset.name)
                 } onClose: {
                     self.remove()

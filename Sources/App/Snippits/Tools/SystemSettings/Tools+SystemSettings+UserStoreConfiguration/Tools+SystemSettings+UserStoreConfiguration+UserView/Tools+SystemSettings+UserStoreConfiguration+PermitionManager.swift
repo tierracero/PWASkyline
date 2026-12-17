@@ -87,7 +87,7 @@ extension ToolsView.SystemSettings.UserStoreConfiguration.UserView {
         @DOM override var body: DOM.Content {
             VPopUp(.custome(w: 900, h: 760)) {
 
-                VTitle("Agregar Permisos", icon: "icon_permition.png") {
+                VHeader("Agregar Permisos", icon: "icon_permition.png") {
                     USmallTitle("Catálogo de accesos")
                 } onClose: {
                     self.remove()

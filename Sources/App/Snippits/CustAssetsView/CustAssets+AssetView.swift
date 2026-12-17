@@ -152,7 +152,7 @@ extension CustAssetsView {
 
             VPopUp(.full) {
 
-                VTitle(self.$title.map{ "Activo \(self.department?.assetType.description ?? "N/D") | \($0)" }, icon: "commertial_assets_icon.png") {
+                VHeader(self.$title.map{ "Activo \(self.department?.assetType.description ?? "N/D") | \($0)" }, icon: "commertial_assets_icon.png") {
                     USmallTitle("Editar activo")
                 } onClose: {
                     self.remove()

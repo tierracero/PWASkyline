@@ -212,7 +212,7 @@ class AddChargeFormView: Div {
         
         VPopUp(.custome(w: 600, h: 330)) {
 
-            VTitle("Ingresar cargo", icon: "icon-money.png") {
+            VHeader("Ingresar cargo", icon: "icon-money.png") {
 
             } onClose: {
                 self.remove()
@@ -761,6 +761,11 @@ class AddChargeFormView: Div {
             self.priceb = soc.priceb.formatMoney
             
             self.pricec = soc.pricec.formatMoney
+
+            if case .order = self.authorizationContext,
+               configServiceTags.orderPricePickerMode == .selector {
+                self.changePriceViewIsHidden = false
+            }
             
             self.costAmount = soc.cost.formatMoney
             

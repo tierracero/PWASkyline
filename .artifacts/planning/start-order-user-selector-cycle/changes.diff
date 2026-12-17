@@ -1,0 +1,44 @@
+--- 
++++ 
+@@ -351,3 +351,3 @@
+ 
+-    private lazy var userSearchField = InputText(self.$userSearch)
++    private lazy var userSearchField: InputText = InputText(self.$userSearch)
+         .placeholder("Buscar usuario...")
+@@ -357,3 +357,3 @@
+         .height(38.px)
+-        .onKeyDown { [weak self] _, event in
++        .onKeyDown { [weak self] (_: InputText, event: KeyboardEvent) in
+             guard let self, !event.isComposing else { return }
+@@ -383,3 +383,3 @@
+ 
+-    private lazy var userSelectorButton = Button(self.$selectedUserID.map { id in
++    private lazy var userSelectorButton: Button = Button(self.$selectedUserID.map { id in
+         userCathByUUID.values.first(where: { $0.id.uuidString == id })?.username ?? "Seleccione Usuario"
+@@ -392,13 +392,15 @@
+         .onClick { [weak self] in
+-            guard let self else { return }
+-            self.userSelectorOpen.toggle()
+-            if self.userSelectorOpen {
+-                self.userSearch = ""
+-                self.filterUsers()
+-                Dispatch.asyncAfter(0.05) { [weak self] in
+-                    guard let self, self.userSelectorOpen, self.isInDOM else { return }
+-                    self.userSearchField.focus(preventScroll: true)
+-                }
+-            }
+-        }
++            self?.toggleUserSelector()
++        }
++
++    private func toggleUserSelector() {
++        userSelectorOpen.toggle()
++        guard userSelectorOpen else { return }
++        userSearch = ""
++        filterUsers()
++        Dispatch.asyncAfter(0.05) { [weak self] in
++            guard let self, self.userSelectorOpen, self.isInDOM else { return }
++            self.userSearchField.focus(preventScroll: true)
++        }
++    }
+ 

@@ -34,7 +34,8 @@ class ManageSOCView: Div {
         _ socid: UUID,
         _ name: String,
         _ price: Int64,
-        _ avatar: String
+        _ avatar: String,
+        _ savedFavorite: Bool?
     ) -> ())
     
     private var created: ((
@@ -57,7 +58,8 @@ class ManageSOCView: Div {
             _ socid: UUID,
             _ name: String,
             _ price: Int64,
-            _ avatar: String
+            _ avatar: String,
+            _ savedFavorite: Bool?
         ) -> ()),
         created: @escaping ( (
             _ soc: CustSOCQuick
@@ -149,6 +151,7 @@ class ManageSOCView: Div {
     
     @State var pricep = ""
     
+    @State var isFavorite = false
     @State var inPromo = false
     
     /// ComisionBy
@@ -888,6 +891,13 @@ class ManageSOCView: Div {
                     
                     Div().class(.clear).marginTop(3.px)
                     
+                    Div {
+                        Label("★ Favorito").color(.orange).marginRight(7.px)
+                        InputCheckbox().toggle(self.$isFavorite)
+                            .attribute("aria-label", "Servicio favorito")
+                    }
+                    .float(.right)
+
                     Label("Nombre del Servicio").color(.lightGray)
                     
                     Div().class(.clear).marginTop(3.px)
@@ -1528,7 +1538,7 @@ class ManageSOCView: Div {
                                         socid: soc.id,
                                         titleText: "",
                                         quickView: false
-                                    ) { socid, newname, price, avatar in
+                                    ) { socid, newname, price, avatar, _ in
                                         name = newname
                                     } created: { _ in
                                         // no accion nedes
@@ -1718,7 +1728,7 @@ class ManageSOCView: Div {
                 .load("\(_path)thump_\($0)")
             
             if let socid = self.socid {
-                self.edited( socid, self.name, (Float(self.pricea.replace(from: ",", to: "")) ?? 0).toCents, $0)
+                self.edited( socid, self.name, (Float(self.pricea.replace(from: ",", to: "")) ?? 0).toCents, $0, nil)
             }
         }
         
@@ -2207,6 +2217,7 @@ class ManageSOCView: Div {
             self.autoCalcCost = false
             
             self.autoExpireAt = payload.soc.autoExpireAt?.toString ?? ""
+            self.isFavorite = payload.soc.isFavorite
             self.name = payload.soc.name
             self.code = payload.soc.name
             self.smallDescription = payload.soc.smallDescription
@@ -2663,6 +2674,7 @@ class ManageSOCView: Div {
         
         if let socid {
              
+            let savedFavorite = isFavorite
             API.custSOCV1.updateSOC(
                 id: socid,
                 serviceType: socCodeType,
@@ -2693,6 +2705,7 @@ class ManageSOCView: Div {
                 comisionBy: _comisionBy,
                 comision: _comisionAmount,
                 inPromo: inPromo,
+                isFavorite: savedFavorite,
                 createOds: false,
                 efect: self.efect
             ) { resp in
@@ -2709,7 +2722,8 @@ class ManageSOCView: Div {
                     return
                 }
                 
-                self.edited(socid, self.name, _pricea.toCents, self.selectedAvatar)
+                API.custSOCV1.refreshSOCLists()
+                self.edited(socid, self.name, _pricea.toCents, self.selectedAvatar, savedFavorite)
                 
                 showSuccess(.operacionExitosa, "SOC Actualizado")
                 
@@ -2752,6 +2766,7 @@ class ManageSOCView: Div {
                 comisionBy: _comisionBy,
                 comision: _comisionAmount,
                 inPromo: inPromo,
+                isFavorite: isFavorite,
                 createOds: false,
                 efect: self.efect
             ) { resp in
@@ -2773,6 +2788,7 @@ class ManageSOCView: Div {
                     return
                 }
                 
+                API.custSOCV1.refreshSOCLists()
                 self.created(soc)
                 
                 self.socid = soc.id
@@ -2954,6 +2970,7 @@ class ManageSOCView: Div {
         $priceb.removeAllListeners()
         $pricec.removeAllListeners()
         $pricep.removeAllListeners()
+        $isFavorite.removeAllListeners()
         $inPromo.removeAllListeners()
         $comisionBy.removeAllListeners()
         $comisionAmount.removeAllListeners()

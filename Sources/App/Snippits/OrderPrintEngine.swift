@@ -124,6 +124,7 @@ class OrderPrintEngine: Div {
         switch configStore.print.document {
         case .letter:
             Div {
+
                 Table {
                     /// LOGO and DATA
                     Tr{
@@ -205,14 +206,14 @@ class OrderPrintEngine: Div {
                         .rowSpan(3)
                         .align(.center)
                     }
-                    ///
+                    
                     Tr{
                         Td{
                             Strong(self.order.name)
                         }.colSpan(2)
                         
                     }
-                    ///
+                    
                     Tr{
                         Td{
                             if !self.order.street.isEmpty || !self.order.colony.isEmpty || !self.order.city.isEmpty {
@@ -248,6 +249,7 @@ class OrderPrintEngine: Div {
                     }
                 }
                 .width(100.percent)
+                
             }
             .height(470.px)
             .overflowX(.hidden)

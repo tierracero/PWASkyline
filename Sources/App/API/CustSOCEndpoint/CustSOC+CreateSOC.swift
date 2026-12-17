@@ -49,6 +49,7 @@ extension CustSOCComponents {
         comisionBy: ComisionBy,
         comision: Int,
         inPromo: Bool,
+        isFavorite: Bool,
         createOds: Bool,
         efect: [CustSOCCodeStratergy],
         callback: @escaping ( (_ resp: APIResponseGeneric<CustSOCQuick>?) -> () )
@@ -93,6 +94,7 @@ extension CustSOCComponents {
                 comisionBy: comisionBy,
                 comision: comision,
                 inPromo: inPromo,
+                isFavorite: isFavorite,
                 createOds: createOds, 
                 efect: efect
             )

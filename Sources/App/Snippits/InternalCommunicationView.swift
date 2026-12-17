@@ -71,7 +71,7 @@ class InternalCommunicationView: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.custome(w: 920, h: 760)) {
-            VTitle("Comunicaciones internas", icon: "icon_add_message.png") {
+            VHeader("Comunicaciones internas", icon: "icon_add_message.png") {
                 USmallTitle(self.$messageCount.map { "\($0) pendientes" })
                     .class(Class(TCInternalCommunicationClass.countBadge))
             }

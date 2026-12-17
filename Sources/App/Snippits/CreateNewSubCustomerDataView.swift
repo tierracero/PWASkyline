@@ -103,7 +103,7 @@ final class CreateNewSubCustomerDataView: Div {
 
     @DOM override var body: DOM.Content {
         VPopUp(.fitContent(w: 1000)) {
-            VTitle("Crear Subcuenta") {
+            VHeader("Crear Subcuenta") {
                 USmallTitle("Nueva cuenta relacionada")
             } onClose: {
                 if !self.isSaving { self.remove() }

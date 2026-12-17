@@ -41,7 +41,7 @@ extension CustAssetsView {
 
         @DOM override var body: DOM.Content {
             VPopUp(.fitContent(w: 580)) {
-                VTitle("Crear Ubicación", icon: "commertial_assets_icon.png") {
+                VHeader("Crear Ubicación", icon: "commertial_assets_icon.png") {
                     USmallTitle("Nueva ubicación de activos")
                 } onClose: {
                     self.remove()

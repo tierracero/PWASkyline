@@ -91,7 +91,7 @@ class SearchCustomerView: Div {
         
         VPopUp(.fitContent(w: 560)) {
 
-            VTitle("Buscar Cliente", icon: "icon_user.png") {
+            VHeader("Buscar Cliente", icon: "icon_user.png") {
                 USmallButton("Crear Cuenta")
                     .fontSize(13.px)
                     .opacity(0.8)

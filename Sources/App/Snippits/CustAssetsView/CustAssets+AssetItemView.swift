@@ -141,7 +141,7 @@ extension CustAssetsView {
         @DOM override var body: DOM.Content {
             VPopUp(.full) {
 
-                VTitle(self.$title, icon: "commertial_assets_icon.png") {
+                VHeader(self.$title, icon: "commertial_assets_icon.png") {
                     USmallTitle("Detalle de inventario")
                 } onClose: {
                     self.remove()

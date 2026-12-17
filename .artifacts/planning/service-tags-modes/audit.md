@@ -1,0 +1,1 @@
+All configuration initializer labels match the updated model in order. Seven legacy boolean reads replaced. Existing SaveConfigsRequest carries the full object. Added round-trip coverage. Local resolved revision includes enums but the separate legacy decode fallback requires a subsequent shared package release. No builds or tests run.

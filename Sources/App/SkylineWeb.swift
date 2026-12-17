@@ -97,6 +97,10 @@ public var paymentMeths: [PaymentMethsRow] = []
 
 public var custWebFilesLogos: CustWebFilesLogos? = nil
 
+public var socsfaves: [CustSOCQuick] = []
+public var socsgeneral: [CustSOCQuick] = []
+public var socDeps: [CustSvcDepsQuick] = []
+
 public var configStoreProduct: ConfigStoreProduct = .init()
 
 public var configContactTags: ConfigContactTags = .init()

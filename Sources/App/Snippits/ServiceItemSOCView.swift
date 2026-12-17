@@ -15,13 +15,16 @@ class ServiceItemSOCView: Div {
     nonisolated override class var name: String { "div" }
     
     let soc: CustSOCQuick
+    @State var favorite = false
+    @State var saving = false
+    var favoriteChanged: ((Bool) -> Void)?
     
     private var callback: ((
         _ update: @escaping (
             _ title: String,
             _ subTitle: String,
             _ price: Int64,
-            _ avatar: String
+            _ avatar: String, _ favorite: Bool
         ) -> ()
     ) -> ())
     
@@ -32,7 +35,7 @@ class ServiceItemSOCView: Div {
                 _ title: String,
                 _ subTitle: String,
                 _ price: Int64,
-                _ avatar: String
+                _ avatar: String, _ favorite: Bool
             ) -> ()
         ) -> ())
     ) {
@@ -62,8 +65,25 @@ class ServiceItemSOCView: Div {
             .width(50.px)
             .float(.left)
         
+        Button(self.$favorite.map { $0 ? "★" : "☆" })
+            .attribute("type", "button")
+            .attribute("aria-label", "Cambiar servicio favorito")
+            .attribute("title", "Marcar o desmarcar como favorito")
+            .disabled(self.$saving)
+            .color(self.$favorite.map { $0 ? .init(r: 242, g: 184, b: 56) : .init(r: 150, g: 160, b: 178) })
+            .backgroundColor(.transparent)
+            .custom("border", "0")
+            .fontSize(26.px)
+            .width(40.px)
+            .float(.left)
+            .cursor(.pointer)
+            .onClick { [weak self] _, event in
+                event.stopPropagation()
+                self?.toggleFavorite()
+            }
+
         Div(self.$name)
-            .custom("width", "calc(100% - 200px)")
+            .custom("width", "calc(100% - 242px)")
             .class(.oneLineText)
             .marginRight(7.px)
             .float(.left)
@@ -83,12 +103,36 @@ class ServiceItemSOCView: Div {
         
     }
     
+    private func toggleFavorite() {
+        guard !saving else { return }
+        let next = !favorite
+        let session = custCatchID
+        saving = true
+        API.custSOCV1.isFavorite(socId: soc.id, isFavorite: next) { response in
+            self.saving = false
+            guard session == custCatchID else { return }
+            guard let response else {
+                showError(.comunicationError, .serverConextionError)
+                return
+            }
+            guard response.status == .ok else {
+                showError(.generalError, response.msg)
+                return
+            }
+            self.favorite = next
+            self.favoriteChanged?(next)
+            API.custSOCV1.refreshSOCLists()
+        }
+    }
+
     override func buildUI() {
         super.buildUI()
         
         onClick {
             
-            self.callback { name, subTitle, price, avatar in
+            guard !self.saving else { return }
+            self.callback { name, subTitle, price, avatar, favorite in
+                self.favorite = favorite
                 
                 self.name = name
                 
@@ -108,6 +152,7 @@ class ServiceItemSOCView: Div {
         self.class(.rowItem, .hiddeToolItem)
         
         name = soc.name
+        favorite = soc.isFavorite
         
         if !soc.avatar.isEmpty {
             avatar.load("conetnido/thump_\(soc.avatar)")
@@ -117,6 +162,8 @@ class ServiceItemSOCView: Div {
     
     override func didRemoveFromDOM() {
         super.didRemoveFromDOM()
+        $favorite.removeAllListeners()
+        $saving.removeAllListeners()
         $name.removeAllListeners()
         $price.removeAllListeners()
     }

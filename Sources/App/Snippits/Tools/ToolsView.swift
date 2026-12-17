@@ -35,7 +35,7 @@ class ToolsView: Div {
     @DOM override var body: DOM.Content {
         VPopUp(.custome(w: 980, h: 620)) {
 
-            VTitle("Ajustes y Herramientas", icon: "icon_settings.png") {
+            VHeader("Ajustes y Herramientas", icon: "icon_settings.png") {
                 USmallTitle("Configuración del sistema")
             } onClose: {
                 self.remove()

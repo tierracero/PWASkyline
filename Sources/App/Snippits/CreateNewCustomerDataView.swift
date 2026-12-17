@@ -410,7 +410,7 @@ class CreateNewCustomerDataView: Div {
         /// Personal Account
         if self.acctType == .personal {
             VBox(.raised) {
-                VTitle("Datos del Cliente") {} onClose: {
+                VHeader("Datos del Cliente") {} onClose: {
                     self.remove()
                 }
                 Div{
@@ -979,7 +979,7 @@ class CreateNewCustomerDataView: Div {
         else {
 
             VBox(.raised) {
-                VTitle("Datos de la empresa") {} onClose: {
+                VHeader("Datos de la empresa") {} onClose: {
                     self.remove()
                 }
                 Div{
@@ -1417,7 +1417,7 @@ class CreateNewCustomerDataView: Div {
         
         Div{
             VBox(.raised) {
-                VTitle("Confirmar PIN") {} onClose: {
+                VHeader("Confirmar PIN") {} onClose: {
                     self.confirmViewPINisHidden = true
                 }
                 Div{

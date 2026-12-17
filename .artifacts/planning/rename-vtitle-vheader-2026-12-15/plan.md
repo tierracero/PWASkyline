@@ -1,0 +1,1 @@
+Reviewed plan. SWWEB-001 and SWWEB-002. Rename Swift VTitle class and file to VHeader, update all source references and stable documentation. Preserve CSS classes, initializer and runtime behavior. Verify exact token substitutions, no stale references, whitespace and git status. No build/tests for this mechanical rename.

@@ -634,7 +634,7 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
             
             VPopUp(.full) {
 
-                VTitle(
+                VHeader(
                     self.$storeName.map {
                         if self.id != nil {
                             return $0.isEmpty ? "Manejar \(self.storeType.description)" : "Manejar \(self.storeType.description) | \($0)"

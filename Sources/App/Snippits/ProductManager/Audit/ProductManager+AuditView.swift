@@ -37,7 +37,7 @@ extension ProductManagerView {
         @DOM override var body: DOM.Content {
             VPopUp(.full) {
 
-                VTitle("Sistema de auditoría", icon: "icon_report.png") {
+                VHeader("Sistema de auditoría", icon: "icon_report.png") {
 
                     Div()
                     .marginRight(7.px)

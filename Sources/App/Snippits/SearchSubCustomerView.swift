@@ -61,7 +61,7 @@ final class SearchSubCustomerView: Div {
     @DOM override var body: DOM.Content {
         VPopUp(.fitContent(w: 560)) {
 
-            VTitle("Buscar Subcliente", icon: "icon_user.png") {
+            VHeader("Buscar Subcliente", icon: "icon_user.png") {
                 USmallTitle("Cuenta: \(self.parentName)")
             } onClose: {
                 self.remove()

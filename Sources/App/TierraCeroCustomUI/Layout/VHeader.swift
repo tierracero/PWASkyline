@@ -1,12 +1,12 @@
 //
-//  VTitle.swift
+//  VHeader.swift
 //
 
 import Foundation
 import Web
 
 /// Popup title bar with an action area and a consistent close control.
-public final class VTitle: Div {
+public final class VHeader: Div {
     public nonisolated override class var name: String { "div" }
 
     private let titleContentView = Div()

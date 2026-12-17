@@ -205,6 +205,10 @@ public func loadBasicConfiguration(
                 }
 
 
+                guard custCatchID == _custCatchID else { return }
+                socsfaves = config.socsfaves
+                socsgeneral = config.socsgeneral
+
                 configStoreProduct = config.configStoreProduct
                 
                 configContactTags = config.configContactTags
@@ -416,25 +420,40 @@ public func loadBasicConfiguration(
                     
                 }
                 
-                callback(settings.account.status)
+                let finishLoading = {
+                    callback(settings.account.status)
 
-                let currentTime = getNow()
-                let internalCommunications = settings.internalCommunications.filter {
-                    guard let expiredAt = $0.expiredAt else {
-                        return true
+                    let currentTime = getNow()
+                    let internalCommunications = settings.internalCommunications.filter {
+                        guard let expiredAt = $0.expiredAt else {
+                            return true
+                        }
+                        return expiredAt >= currentTime
                     }
-                    return expiredAt >= currentTime
+
+                    if !internalCommunications.isEmpty {
+                        Dispatch.async {
+                            addToDom(InternalCommunicationView(
+                                internalCommunications: internalCommunications,
+                                onDismiss: internalCommunicationsCompletion
+                            ))
+                        }
+                    } else {
+                        internalCommunicationsCompletion()
+                    }
                 }
 
-                if !internalCommunications.isEmpty {
-                    Dispatch.async {
-                        addToDom(InternalCommunicationView(
-                            internalCommunications: internalCommunications,
-                            onDismiss: internalCommunicationsCompletion
-                        ))
+                if firtsLoad {
+                    socDeps = []
+                    API.custSOCV1.getDepartments { response in
+                        guard custCatchID == _custCatchID else { return }
+                        if let response, response.status == .ok {
+                            socDeps = response.data ?? []
+                        }
+                        finishLoading()
                     }
                 } else {
-                    internalCommunicationsCompletion()
+                    finishLoading()
                 }
                 
             }
