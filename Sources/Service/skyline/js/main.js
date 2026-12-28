@@ -1101,68 +1101,211 @@ function generalPrint(htmlBody){
     }, 500);
     return false;
 }
-function closeUIView(){
-    
-    if ( document.getElementById(`no`) !== null){
-        console.log("found no")
-        document.getElementById(`no`).click();
-        return
-    }
-    else{
-        
-        if ( document.getElementById(`uiView4`) !== null){
-            console.log("found uiView4")
-            document.getElementById(`uiView4`).click();
-            return
+// Swift fills the catalog on focus. Render it after that handler has run.
+if (!window.skylineEquipmentDropdown) {
+    window.skylineEquipmentDropdown = true;
+    document.addEventListener("focusin", event => {
+        const input = event.target;
+        if (!input.matches("input[data-equipment-list]")) return;
+        const list = document.getElementById(input.dataset.equipmentList);
+        if (!list) return;
+        const add = document.getElementById(list.id + "-add");
+
+        const menu = document.createElement("div");
+        menu.id = list.id + "-options";
+        menu.setAttribute("role", "listbox");
+        menu.style.cssText = `
+            position:fixed; z-index:2147483646; box-sizing:border-box; overflow-y:auto;
+            overscroll-behavior:contain; scroll-padding-bottom:38px; background:#101e2c; color:white;
+            border:1px solid #235173; border-radius:7px; font:14px/1.3 system-ui;
+            box-shadow:0 8px 22px rgba(0,0,0,.55); cursor:pointer;`;
+        document.body.appendChild(menu);
+        input.setAttribute("role", "combobox");
+        input.setAttribute("aria-controls", menu.id);
+        input.setAttribute("aria-autocomplete", "list");
+        const controller = new AbortController();
+        const options = { signal: controller.signal };
+        let active = -1;
+
+        function position() {
+            if (menu.hidden) return;
+            const rect = input.getBoundingClientRect();
+            const below = window.innerHeight - rect.bottom - 6;
+            const above = below < 140 && rect.top > below;
+            Object.assign(menu.style, {
+                left: rect.left + "px", width: rect.width + "px",
+                top: above ? "auto" : rect.bottom + 2 + "px",
+                bottom: above ? window.innerHeight - rect.top + 2 + "px" : "auto",
+                maxHeight: Math.max(0, Math.min(260, above ? rect.top - 6 : below)) + "px"
+            });
         }
-        else{
-            
-            if ( document.getElementById(`uiView3`) !== null){
-                console.log("found uiView3")
-                document.getElementById(`uiView3`).click();
-                return
+        function highlight(index) {
+            const previous = menu.children[active];
+            if (previous) {
+                previous.style.background = previous.id === menu.id + "-add" ? "#10293e" : "";
+                previous.setAttribute("aria-selected", "false");
             }
-            else{
-                
-                if ( document.getElementById(`uiView2`) !== null){
-                    console.log("found uiView2")
-                    document.getElementById(`uiView2`).click();
-                    return
-                }
-                else{
-                    if ( document.getElementById(`uiView1`) !== null){
-                        console.log("found uiView1")
-                        document.getElementById(`uiView1`).click()
-                        return
-                    }
-                    else{
-                        if ( document.getElementById(`subView`) !== null){
-                            console.log("found subView")
-                            document.getElementById(`subView`).click();
-                            return
-                        }
-                        else{
-                            if ( document.getElementById(`view`) !== null){
-                                console.log("found view")
-                                document.getElementById(`view`).click();
-                                return
-                            }
-                            else{
-                                if ( document.getElementById(`sideMenu`) !== null){
-                                    console.log("found sideMenu")
-                                    document.getElementById(`sideMenu`).click();
-                                    return
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            active = index;
+            const row = menu.children[index];
+            if (!row) return;
+            row.style.background = "#245579";
+            row.setAttribute("aria-selected", "true");
+            input.setAttribute("aria-activedescendant", row.id);
+            row.scrollIntoView({ block: "nearest" });
         }
-        
-    }
-    
+        function hide() {
+            menu.hidden = true;
+            active = -1;
+            input.setAttribute("aria-expanded", "false");
+            input.removeAttribute("aria-activedescendant");
+        }
+        function render(term) {
+            hide();
+            menu.replaceChildren();
+            const query = term.trim().toLocaleLowerCase();
+            for (const option of list.options) {
+                if (!option.value.toLocaleLowerCase().includes(query)) continue;
+                const row = document.createElement("div");
+                row.id = menu.id + "-" + menu.childElementCount;
+                row.setAttribute("role", "option");
+                row.textContent = option.value;
+                row.style.cssText = "padding:8px 10px; overflow-wrap:anywhere";
+                if (menu.childElementCount) row.style.borderTop = "1px solid #07375b";
+                menu.appendChild(row);
+            }
+            if (add) {
+                const footer = document.createElement("div");
+                footer.id = menu.id + "-add";
+                footer.setAttribute("role", "option");
+                footer.textContent = add.textContent;
+                footer.style.cssText = "position:sticky;bottom:0;background-color:#10293e;color:#ffbf24;" +
+                    "border-top:1px solid #235173;text-align:center;font-weight:600;padding:9px 0";
+                menu.appendChild(footer);
+            }
+            if (!menu.childElementCount) return;
+            menu.hidden = false;
+            input.setAttribute("aria-expanded", "true");
+            position();
+            const exact = Array.from(menu.children).findIndex(row =>
+                row.textContent.toLocaleLowerCase() === input.value.trim().toLocaleLowerCase()
+            );
+            highlight(exact >= 0 ? exact : 0);
+        }
+        function advance() {
+            if (!input.hasAttribute("data-equipment-brand") || !input.value.trim()) return;
+            const model = input.parentElement.parentElement.querySelector("input[data-equipment-model]");
+            if (model && !model.disabled) model.focus();
+        }
+        function choose(row) {
+            if (add && row.id === menu.id + "-add") {
+                input.blur();
+                add.click();
+                return;
+            }
+            input.value = row.textContent;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            hide();
+            input.select();
+            advance();
+        }
+        menu.addEventListener("mousedown", e => e.preventDefault());
+        menu.addEventListener("mouseover", e => {
+            if (e.target.parentElement === menu) highlight(Array.prototype.indexOf.call(menu.children, e.target));
+        });
+        menu.addEventListener("click", e => {
+            if (e.target.parentElement === menu) choose(e.target);
+        });
+        input.addEventListener("input", () => render(input.value), options);
+        input.addEventListener("click", () => { if (menu.hidden) render(""); }, options);
+        input.addEventListener("keydown", e => {
+            if (e.isComposing) return;
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                if (menu.hidden) { render(""); e.preventDefault(); return; }
+                const count = menu.childElementCount;
+                if (!count) return;
+                highlight(e.key === "ArrowDown" ? (active + 1) % count : active <= 0 ? count - 1 : active - 1);
+            } else if (e.key === "Escape" && !menu.hidden) {
+                hide();
+            } else if (e.key === "Enter") {
+                if (active >= 0) choose(menu.children[active]);
+                else { hide(); advance(); }
+            } else return;
+            e.preventDefault();
+            e.stopPropagation();
+        }, options);
+        window.addEventListener("resize", position, options);
+        window.addEventListener("scroll", position, { ...options, capture: true });
+        function cleanup() {
+            controller.abort();
+            observer.disconnect();
+            hide();
+            menu.remove();
+            input.removeAttribute("aria-controls");
+        }
+        const observer = new MutationObserver(() => { if (!input.isConnected) cleanup(); });
+        observer.observe(document.body, { childList: true, subtree: true });
+        input.addEventListener("blur", cleanup, { once: true });
+        input.select();
+        render("");
+    });
 }
+
+function closeUIView() {
+    const visible = element => element.getClientRects().length > 0 &&
+        getComputedStyle(element).visibility === "visible" &&
+        !element.closest("[hidden], [inert], [aria-hidden='true']");
+    // Within each layer, later siblings win ties in stacking order.
+    function topLayer(parent, selector) {
+        let top = null;
+        let highest = -Infinity;
+        for (const layer of parent.querySelectorAll(selector)) {
+            if (!visible(layer) || !layer.childElementCount) continue;
+            const ancestor = layer.parentElement?.closest(selector);
+            if (ancestor && ancestor !== parent && parent.contains(ancestor)) continue;
+            const z = Number.parseInt(getComputedStyle(layer).zIndex, 10) || 0;
+            if (z >= highest) {
+                highest = z;
+                top = layer;
+            }
+        }
+        return top;
+    }
+
+    const layers = "[data-add-to-dom-super-view], .tc-v-popup, [role='dialog'], dialog[open]";
+    let scope = document;
+    let next;
+    while ((next = topLayer(scope, layers))) scope = next;
+
+    // Use the actual close action so unsaved-work prompts still run.
+    const legacy = ["sideMenu", "view", "subView", "uiView1", "uiView2", "uiView3", "uiView4", "no"];
+    const controls = Array.from(scope.querySelectorAll(
+        ['[aria-label="Cerrar"]', ...legacy.map(id => "#" + id)].join(", ")
+    ));
+    // Unwrapped legacy screens use numbered close buttons to identify depth.
+    if (scope === document) {
+        controls.sort((a, b) => legacy.indexOf(a.id) - legacy.indexOf(b.id));
+    }
+    for (let i = controls.length - 1; i >= 0; i--) {
+        const control = controls[i];
+        if (!visible(control)) continue;
+        if (control.matches(':disabled, [aria-disabled="true"]') ||
+            getComputedStyle(control).pointerEvents === "none") return false;
+        control.click();
+        return true;
+    }
+    return false;
+}
+
+// The script can be loaded again when the workspace is reopened.
+if (window.skylineEscapeHandler) {
+    document.removeEventListener("keydown", window.skylineEscapeHandler);
+}
+window.skylineEscapeHandler = function (event) {
+    if (event.key !== "Escape" || event.isComposing || event.repeat || event.defaultPrevented) return;
+    if (closeUIView()) event.preventDefault();
+};
+document.addEventListener("keydown", window.skylineEscapeHandler);
+
 function isValidEmail(email){
     var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
     return reg.test(email)
@@ -3099,6 +3242,7 @@ class PinPaternCanvas {
         console.log("⚪️  CANVAS")
         var div = document.getElementById("pinpatterCanvas")
         window.removeEventListener('resize', this.resize, true);
+        if (!div) return;
         div.removeEventListener('mousemove', this.draw, true);
         div.removeEventListener('mousedown', this.setPosition, true);
         div.removeEventListener('mouseenter', this.setPosition, true);

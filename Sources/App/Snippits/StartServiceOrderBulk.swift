@@ -1139,6 +1139,7 @@ class SeviceOrderBulkItem: Div {
     func extractPayload() -> OrderExtractPayload {
         .init(
             id: self.item.id,
+            systemSubcategory: "other",
             idOne: self.idOne.trimmingCharacters(in: .whitespacesAndNewlines),
             idTwo: self.idTwo.trimmingCharacters(in: .whitespacesAndNewlines),
             firstName: self.firstName.trimmingCharacters(in: .whitespacesAndNewlines),

@@ -205,7 +205,6 @@ public func loadBasicConfiguration(
                 }
 
 
-                guard custCatchID == _custCatchID else { return }
                 socsfaves = config.socsfaves
                 socsgeneral = config.socsgeneral
 
@@ -214,6 +213,10 @@ public func loadBasicConfiguration(
                 configContactTags = config.configContactTags
                 
                 configServiceTags = config.configServiceTags
+                CatchControler.shared.cacheServiceOrderSettings(
+                    category: config.systemCategories,
+                    records: config.subcategoryConfigs
+                )
 
                 configStoreProcessing = config.configStoreProcessing
                 
@@ -446,7 +449,6 @@ public func loadBasicConfiguration(
                 if firtsLoad {
                     socDeps = []
                     API.custSOCV1.getDepartments { response in
-                        guard custCatchID == _custCatchID else { return }
                         if let response, response.status == .ok {
                             socDeps = response.data ?? []
                         }

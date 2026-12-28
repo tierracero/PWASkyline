@@ -193,14 +193,13 @@ extension CustAssetsView {
             isLoadingKardexHistory = false
             mapRequest = UUID()
             let generation = editorGeneration
-            let sessionId = custCatchID
             let identifier: HybridIdentifier = assetItemId.map { .id($0) } ?? itemId
 
             loadingView.show()
 
             API.custAssetsV1.getAssetItem(itemId: identifier) { [weak self] response in
                 loadingView.hide()
-                guard let self, self.acceptsEditor(generation, sessionId: sessionId) else { return }
+                guard let self, self.acceptsEditor(generation) else { return }
                 self.isLoadingItem = false
 
                 guard let response else {
@@ -253,9 +252,9 @@ extension CustAssetsView {
                 self.categorie = payload.categorie
                 self.render(payload)
                 self.onLoaded?(payload.item)
-                self.refreshOrderAvailability(payload, generation: generation, sessionId: sessionId)
-                self.loadLocationOptions(payload, generation: generation, sessionId: sessionId)
-                if self.acceptsEditor(generation, sessionId: sessionId), self.activeTab == .kardex {
+                self.refreshOrderAvailability(payload, generation: generation)
+                self.loadLocationOptions(payload, generation: generation)
+                if self.acceptsEditor(generation), self.activeTab == .kardex {
                     self.loadKardex()
                 }
             }
@@ -509,8 +508,8 @@ extension CustAssetsView {
             }
         }
 
-        private func acceptsEditor(_ generation: UUID, sessionId: UUID) -> Bool {
-            isInDOM && editorGeneration == generation && custCatchID == sessionId
+        private func acceptsEditor(_ generation: UUID) -> Bool {
+            isInDOM && editorGeneration == generation
         }
 
         private func refreshSectionOptions() {
@@ -549,10 +548,9 @@ extension CustAssetsView {
 
         private func loadLocationOptions(
             _ payload: CustAssetsComponents.GetAssetItemResponse,
-            generation: UUID,
-            sessionId: UUID
+            generation: UUID
         ) {
-            guard acceptsEditor(generation, sessionId: sessionId) else { return }
+            guard acceptsEditor(generation) else { return }
             let scope: (CustCommercialAssetsLocationLinkedType, UUID)
             if let section = payload.section {
                 scope = (section.linkType, section.linkedTo)
@@ -572,7 +570,7 @@ extension CustAssetsView {
 
             if scope.0 == .customer {
                 API.custAssetsV1.listStoreArchitecture(relationId: scope.1) { [weak self] response in
-                    guard let self, self.acceptsEditor(generation, sessionId: sessionId) else { return }
+                    guard let self, self.acceptsEditor(generation) else { return }
                     guard let response else {
                         self.isBusy = false
                         showError(.comunicationError, .serverConextionError)
@@ -594,7 +592,7 @@ extension CustAssetsView {
             }
 
             API.custAPIV1.loadStore(storeId: scope.1) { [weak self] response in
-                guard let self, self.acceptsEditor(generation, sessionId: sessionId) else { return }
+                guard let self, self.acceptsEditor(generation) else { return }
                 guard let response else {
                     self.isBusy = false
                     showError(.comunicationError, .serverConextionError)
@@ -612,7 +610,7 @@ extension CustAssetsView {
                 }
                 let type: CustAssetsComponents.InitiateAssetItemViewType = scope.0 == .warehose ? .warehose(store) : .store(store)
                 API.custAssetsV1.getAssetsSection(type: type) { [weak self] response in
-                    guard let self, self.acceptsEditor(generation, sessionId: sessionId) else { return }
+                    guard let self, self.acceptsEditor(generation) else { return }
                     guard let response else {
                         self.isBusy = false
                         showError(.comunicationError, .serverConextionError)
@@ -681,7 +679,6 @@ extension CustAssetsView {
 
             let normalizedSerial = serial.purgeSpaces.purgeHtml
             let generation = editorGeneration
-            let sessionId = custCatchID
             isBusy = true
             isSaving = true
             loadingView.show()
@@ -694,7 +691,7 @@ extension CustAssetsView {
                 name: name
             ) { [weak self] response in
                 loadingView.hide()
-                guard let self, self.acceptsEditor(generation, sessionId: sessionId) else { return }
+                guard let self, self.acceptsEditor(generation) else { return }
                 self.isSaving = false
                 guard let response else {
                     self.isBusy = false
@@ -832,12 +829,11 @@ extension CustAssetsView {
 
             let request = mapRequest
             let generation = editorGeneration
-            let sessionId = custCatchID
             AssetItemMapBridge.install(in: self)
             mapContainer.appendChild(emptyState("Cargando mapa…"))
 
             API.v1.jwt { [weak self] token in
-                guard let self, self.acceptsEditor(generation, sessionId: sessionId),
+                guard let self, self.acceptsEditor(generation),
                       self.mapRequest == request, self.assetItemId == item.id else { return }
                 self.mapContainer.innerHTML = ""
                 guard let token,
@@ -888,7 +884,7 @@ extension CustAssetsView {
             historyLocations = []
             loadKardexPage(
                 assetItemId: assetItemId, page: 0, previousEventId: nil,
-                request: historyRequest, generation: editorGeneration, sessionId: custCatchID
+                request: historyRequest, generation: editorGeneration
             )
         }
 
@@ -897,11 +893,10 @@ extension CustAssetsView {
             page: Int,
             previousEventId: UUID?,
             request: UUID,
-            generation: UUID,
-            sessionId: UUID
+            generation: UUID
         ) {
             API.custAssetsV1.getAssetItemKardex(assetItemId: assetItemId, page: page) { [weak self] response in
-                guard let self, self.acceptsEditor(generation, sessionId: sessionId),
+                guard let self, self.acceptsEditor(generation),
                       self.historyRequest == request, self.assetItemId == assetItemId else { return }
 
                 guard let response else {
@@ -930,7 +925,7 @@ extension CustAssetsView {
                     self.loadKardexPage(
                         assetItemId: assetItemId, page: page + 1,
                         previousEventId: payload.events.last?.id,
-                        request: request, generation: generation, sessionId: sessionId
+                        request: request, generation: generation
                     )
                 } else {
                     self.isLoadingKardexHistory = false
@@ -1192,8 +1187,7 @@ extension CustAssetsView {
 
         private func refreshOrderAvailability(
             _ payload: CustAssetsComponents.GetAssetItemResponse,
-            generation: UUID,
-            sessionId: UUID
+            generation: UUID
         ) {
             canStartServiceOrder = false
             let item = payload.item
@@ -1205,12 +1199,12 @@ extension CustAssetsView {
             let requestId = UUID()
             orderAvailabilityRequest = requestId
             API.custAPIV1.loadStore(storeId: currentStoreId) { [weak self] locationResponse in
-                guard let self, self.acceptsEditor(generation, sessionId: sessionId),
+                guard let self, self.acceptsEditor(generation),
                       self.orderAvailabilityRequest == requestId,
                       locationResponse?.status == .ok,
                       locationResponse?.data?.config.operationType == .internal else { return }
                 API.custAccountV1.load(id: .id(accountId)) { [weak self] accountResponse in
-                    guard let self, self.acceptsEditor(generation, sessionId: sessionId),
+                    guard let self, self.acceptsEditor(generation),
                           self.orderAvailabilityRequest == requestId,
                           accountResponse?.status == .ok,
                           accountResponse?.data?.custAcct.id == accountId else { return }

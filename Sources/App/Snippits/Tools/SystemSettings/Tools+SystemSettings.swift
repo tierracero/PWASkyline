@@ -239,14 +239,16 @@ extension ToolsView {
                     return
                 }
                 
+                CatchControler.shared.cacheServiceOrderSettings(
+                    category: payload.systemCategories,
+                    records: payload.subcategoryConfigs
+                )
                 self.seviceOrderDiv.appendChild(SeviceOrder(
                     configStoreProcessing: payload.configStoreProcessing,
                     configContactTags: payload.configContactTags
                 ))
                 
-                self.seviceTagsDiv.appendChild(SeviceTags(
-                    configServiceTags: payload.configServiceTags
-                ))
+                self.seviceTagsDiv.appendChild(SeviceTags(settings: payload))
 
                 self.storeProductDiv.appendChild(StoreProducts(
                     configStoreProduct: payload.configStoreProduct

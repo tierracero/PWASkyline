@@ -397,7 +397,6 @@ final class CustAssetsView: Div {
         }
 
         let requestId = UUID()
-        let sessionId = custCatchID
         searchRequestId = requestId
         isSearching = true
 
@@ -406,7 +405,6 @@ final class CustAssetsView: Div {
 
             self.searchRequestId = nil
             self.isSearching = false
-            guard custCatchID == sessionId else { return }
 
             guard let response else {
                 showError(.comunicationError, .serverConextionError)

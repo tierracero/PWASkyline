@@ -186,6 +186,7 @@ class OrderPrintServiceLeterEngine: Div {
         var total: Int64 = 0
         
         equipments.forEach { eq in
+            let configServiceTags = serviceTagsForEquipment(eq.systemSubcategory)
             
             var tag1 = ""
             var tag2 = ""
@@ -199,6 +200,23 @@ class OrderPrintServiceLeterEngine: Div {
             let tag3Value = eq.tag3.purgeSpaces
             let tag4Value = eq.tag4.purgeSpaces
             let tag5Value = eq.tag5.purgeSpaces
+            let extraFields: [(String, String)] = [
+                (configServiceTags.tag7Name, eq.tag7),
+                (configServiceTags.tag8Name, eq.tag8),
+                (configServiceTags.tag9Name, eq.tag9),
+                (configServiceTags.tag10Name, eq.tag10),
+                (configServiceTags.selectTag1.name, configServiceTags.selectTag1.responseText(for: eq.selectTag1)),
+                (configServiceTags.selectTag2.name, configServiceTags.selectTag2.responseText(for: eq.selectTag2)),
+                (configServiceTags.selectTag3.name, configServiceTags.selectTag3.responseText(for: eq.selectTag3)),
+                (configServiceTags.selectTag4.name, configServiceTags.selectTag4.responseText(for: eq.selectTag4)),
+                (configServiceTags.selectTag5.name, configServiceTags.selectTag5.responseText(for: eq.selectTag5)),
+                (configServiceTags.selectTag6.name, configServiceTags.selectTag6.responseText(for: eq.selectTag6)),
+                (configServiceTags.selectTag7.name, configServiceTags.selectTag7.responseText(for: eq.selectTag7)),
+                (configServiceTags.selectTag8.name, configServiceTags.selectTag8.responseText(for: eq.selectTag8)),
+                (configServiceTags.selectTag9.name, configServiceTags.selectTag9.responseText(for: eq.selectTag9)),
+                (configServiceTags.selectTag10.name, configServiceTags.selectTag10.responseText(for: eq.selectTag10))
+            ]
+            let extraText = extraFields.filter { !$0.1.isEmpty }.map { " \($0.0) \($0.1)" }.joined()
             let tag6Value = eq.tag6.purgeSpaces
 
             if !tag1Value.isEmpty { tag1 = "\(configServiceTags.tag1Name) \(tag1Value)" }
@@ -211,11 +229,11 @@ class OrderPrintServiceLeterEngine: Div {
 
             Console.clear()
             
-            print("\(tag1) \(tag2) \(tag3) \(tag4) \(tag5) \(tag6)")
+            print("\(tag1) \(tag2) \(tag3) \(tag4) \(tag5) \(tag6)\(extraText)")
 
             var eqObjOne = Div {
                 Strong("Equipo \(cc):")
-                Span("\(tag1) \(tag2) \(tag3) \(tag4) \(tag5) \(tag6)".purgeSpaces).marginLeft(3.px)
+                Span("\(tag1) \(tag2) \(tag3) \(tag4) \(tag5) \(tag6)\(extraText)".purgeSpaces).marginLeft(3.px)
                 Br()
                 Span(configServiceTags.tagDescrName)
                 Span(eq.tagDescr).marginLeft(3.px)
@@ -226,7 +244,7 @@ class OrderPrintServiceLeterEngine: Div {
                 
                 eqObjOne = Div {
                     Strong("Equipo \(cc):")
-                    Span("\(eq.tag1) \(eq.tag2) \(eq.tag3) \(eq.tag4) \(tag5) \(tag6)").marginLeft(3.px)
+                    Span("\(eq.tag1) \(eq.tag2) \(eq.tag3) \(eq.tag4) \(tag5) \(tag6)\(extraText)").marginLeft(3.px)
                     Br()
                     Span(configServiceTags.tagDescrName)
                     Span(eq.tagDescr).marginLeft(3.px)
@@ -237,7 +255,7 @@ class OrderPrintServiceLeterEngine: Div {
             else if(configGeneral.docuWelcome.count > 1800){
                 eqObjOne = Div {
                     Strong("\(cc):")
-                    Span("\(eq.tag1) \(eq.tag2) \(eq.tag3) \(eq.tag4)  \(tag5) \(tag6)").marginLeft(3.px)
+                    Span("\(eq.tag1) \(eq.tag2) \(eq.tag3) \(eq.tag4)  \(tag5) \(tag6)\(extraText)").marginLeft(3.px)
                     Span(eq.tagDescr).marginLeft(3.px)
                     Br()
                 }

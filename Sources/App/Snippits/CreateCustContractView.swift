@@ -305,6 +305,8 @@ class CreateCustContractView: Div {
             return "Tipo de objeto"
         case .relId:
             return "ID de activo"
+        case .systemSubcategory:
+            return "Subcategoría"
         case .IDTag1:
             return serviceTags.idTagName
         case .IDTag2:
@@ -321,6 +323,34 @@ class CreateCustContractView: Div {
             return serviceTags.tag5Name
         case .tag6:
             return serviceTags.tag6Name
+        case .tag7:
+            return serviceTags.tag7Name
+        case .tag8:
+            return serviceTags.tag8Name
+        case .tag9:
+            return serviceTags.tag9Name
+        case .tag10:
+            return serviceTags.tag10Name
+        case .selectTag1:
+            return serviceTags.selectTag1.name
+        case .selectTag2:
+            return serviceTags.selectTag2.name
+        case .selectTag3:
+            return serviceTags.selectTag3.name
+        case .selectTag4:
+            return serviceTags.selectTag4.name
+        case .selectTag5:
+            return serviceTags.selectTag5.name
+        case .selectTag6:
+            return serviceTags.selectTag6.name
+        case .selectTag7:
+            return serviceTags.selectTag7.name
+        case .selectTag8:
+            return serviceTags.selectTag8.name
+        case .selectTag9:
+            return serviceTags.selectTag9.name
+        case .selectTag10:
+            return serviceTags.selectTag10.name
         case .tagCheck1:
             return serviceTags.checkTag1Name
         case .tagCheck2:
@@ -348,7 +378,7 @@ class CreateCustContractView: Div {
 
     func relationPlaceholder(_ key: EquipmentObject.CodingKeys) -> String {
         switch key {
-        case .refid, .type, .relId:
+        case .refid, .type, .relId, .systemSubcategory:
             return ""
         case .IDTag1:
             return serviceTags.idTagPlaceholder
@@ -366,6 +396,34 @@ class CreateCustContractView: Div {
             return serviceTags.tag5Placeholder
         case .tag6:
             return serviceTags.tag6Placeholder
+        case .tag7:
+            return serviceTags.tag7Placeholder
+        case .tag8:
+            return serviceTags.tag8Placeholder
+        case .tag9:
+            return serviceTags.tag9Placeholder
+        case .tag10:
+            return serviceTags.tag10Placeholder
+        case .selectTag1:
+            return ""
+        case .selectTag2:
+            return ""
+        case .selectTag3:
+            return ""
+        case .selectTag4:
+            return ""
+        case .selectTag5:
+            return ""
+        case .selectTag6:
+            return ""
+        case .selectTag7:
+            return ""
+        case .selectTag8:
+            return ""
+        case .selectTag9:
+            return ""
+        case .selectTag10:
+            return ""
         case .tagCheck1, .tagCheck2, .tagCheck3, .tagCheck4, .tagCheck5, .tagCheck6, .tagCheck7, .tagCheck8, .tagCheck9, .tagCheck10:
             return ""
         case .tagDescr:
@@ -381,6 +439,8 @@ class CreateCustContractView: Div {
             return equipment.type.description
         case .relId:
             return equipment.relId?.uuidString ?? ""
+        case .systemSubcategory:
+            return equipment.systemSubcategory
         case .IDTag1:
             return equipment.IDTag1
         case .IDTag2:
@@ -397,6 +457,34 @@ class CreateCustContractView: Div {
             return equipment.tag5
         case .tag6:
             return equipment.tag6
+        case .tag7:
+            return equipment.tag7
+        case .tag8:
+            return equipment.tag8
+        case .tag9:
+            return equipment.tag9
+        case .tag10:
+            return equipment.tag10
+        case .selectTag1:
+            return serviceTags.selectTag1.responseText(for: equipment.selectTag1)
+        case .selectTag2:
+            return serviceTags.selectTag2.responseText(for: equipment.selectTag2)
+        case .selectTag3:
+            return serviceTags.selectTag3.responseText(for: equipment.selectTag3)
+        case .selectTag4:
+            return serviceTags.selectTag4.responseText(for: equipment.selectTag4)
+        case .selectTag5:
+            return serviceTags.selectTag5.responseText(for: equipment.selectTag5)
+        case .selectTag6:
+            return serviceTags.selectTag6.responseText(for: equipment.selectTag6)
+        case .selectTag7:
+            return serviceTags.selectTag7.responseText(for: equipment.selectTag7)
+        case .selectTag8:
+            return serviceTags.selectTag8.responseText(for: equipment.selectTag8)
+        case .selectTag9:
+            return serviceTags.selectTag9.responseText(for: equipment.selectTag9)
+        case .selectTag10:
+            return serviceTags.selectTag10.responseText(for: equipment.selectTag10)
         case .tagCheck1:
             return equipment.tagCheck1 ? "true" : "false"
         case .tagCheck2:
@@ -444,7 +532,7 @@ class CreateCustContractView: Div {
             return equipment.tagCheck9
         case .tagCheck10:
             return equipment.tagCheck10
-        case .refid, .type, .relId, .IDTag1, .IDTag2, .tag1, .tag2, .tag3, .tag4, .tag5, .tag6, .tagDescr:
+        case .refid, .type, .relId, .systemSubcategory, .IDTag1, .IDTag2, .tag1, .tag2, .tag3, .tag4, .tag5, .tag6, .tag7, .tag8, .tag9, .tag10, .selectTag1, .selectTag2, .selectTag3, .selectTag4, .selectTag5, .selectTag6, .selectTag7, .selectTag8, .selectTag9, .selectTag10, .tagDescr:
             return false
         }
     }

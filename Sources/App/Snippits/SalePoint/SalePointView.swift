@@ -1630,13 +1630,12 @@ class SalePointView: Div {
             return
         }
 
-        let sessionId = custCatchID
         let accountId = custAcct?.id
         loadingView.show()
 
         API.custAPIV1.pocInventoryDetails(id: result.i) { [weak self] response in
             loadingView.hide()
-            guard let self, self.isInDOM, custCatchID == sessionId,
+            guard let self, self.isInDOM,
                   self.custAcct?.id == accountId else { return }
             guard let response else {
                 showError(.comunicationError, .serverConextionError)
@@ -1660,7 +1659,6 @@ class SalePointView: Div {
     }
 
     func confirmProductView(pocid: UUID, inventoryId: UUID? = nil, storeId: UUID? = nil) {
-        let sessionId = custCatchID
         let accountId = custAcct?.id
         
         print("⚠️  confirmProductView")
@@ -1676,7 +1674,7 @@ class SalePointView: Div {
             inventoryId: inventoryId,
             callback: { poc, price, costType, units, items, storeid, isWarenty, internalWarenty, generateRepositionOrder, soldObjectFrom in
                 if let inventoryId {
-                    guard self.isInDOM, custCatchID == sessionId, self.custAcct?.id == accountId else { return }
+                    guard self.isInDOM, self.custAcct?.id == accountId else { return }
                     guard !self.selectedInventoryIDs.contains(inventoryId) else {
                         showError(.invalidField, "Este artículo ya está agregado al carrito")
                         return

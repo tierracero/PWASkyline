@@ -102,7 +102,6 @@ extension ToolsView.SystemSettings {
 
             private func selectRecipient() {
 
-                let sessionId = custCatchID
                 let ignoredUsers = userCathByUUID.values.filter { user in
                     self.usernames.contains {
                         $0.caseInsensitiveCompare(user.username) == .orderedSame
@@ -110,7 +109,7 @@ extension ToolsView.SystemSettings {
                 }.map { $0.id }
 
                 let picker = SelectCustUsernameView(type: .all, ignore: ignoredUsers) { [weak self] user in
-                    guard let self, self.isInDOM, custCatchID == sessionId else { return }
+                    guard let self, self.isInDOM else { return }
                     let username = user.username.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !username.isEmpty else { return }
                     guard !self.usernames.contains(where: {

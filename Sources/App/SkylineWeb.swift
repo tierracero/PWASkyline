@@ -109,6 +109,10 @@ public var configServiceTags: ConfigServiceTags = .init()
 
 public var configStoreProcessing: ConfigStoreProcessing = .init()
 
+func updateCachedOrderPricePickerMode(_ mode: ConfigOrderPricePickerMode) {
+    configStoreProcessing.orderPricePickerMode = mode
+}
+
 public var configGeneral: ConfigGeneral = .init()
 
 public var customerServiceProfile: CustomerServiceProfile? = nil

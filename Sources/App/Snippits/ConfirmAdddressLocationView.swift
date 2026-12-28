@@ -8,7 +8,6 @@ final class ConfirmAdddressLocationView: Div {
     nonisolated override class var name: String { "div" }
 
     let store: CustStore
-    private let sessionId = custCatchID
     private let callback: (CustStore) -> Void
     private var addressSearch: ManualAddressSearch?
     private let mapId = "confirm_address_location_map_" + callKey(32)
@@ -249,7 +248,7 @@ final class ConfirmAdddressLocationView: Div {
     }
 
     private func saveAddress() {
-        guard !isSaving, custCatchID == sessionId else { return }
+        guard !isSaving else { return }
         guard Self.hasFullAddress(
             fields: [street, colony, city, state, country, zip], state: state,
             latitude: Double(latitude.purgeSpaces), longitude: Double(longitude.purgeSpaces)
@@ -272,7 +271,7 @@ final class ConfirmAdddressLocationView: Div {
 
         // saveStore also writes configuration: carry forward the current server values.
         API.custAPIV1.loadStore(storeId: store.id) { [weak self] response in
-            guard let self, self.isInDOM, custCatchID == self.sessionId else { loadingView.hide(); return }
+            guard let self, self.isInDOM else { loadingView.hide(); return }
             guard let response else {
                 self.finishSaving()
                 showError(.comunicationError, .serverConextionError)
@@ -295,7 +294,6 @@ final class ConfirmAdddressLocationView: Div {
     private func saveAddress(_ address: CustStore, preserving data: CustComponents.LoadStoreResponse) {
         let current = data.store
         let config = data.config
-        let sessionId = self.sessionId
         let profileName = data.fiscal.first(where: { $0.id == current.fiscal })
             .map { "\($0.rfc) \($0.razon)" } ?? ""
         API.custAPIV1.saveStore(
@@ -337,7 +335,6 @@ final class ConfirmAdddressLocationView: Div {
             saturday: config.schedule.saturday,
             lockedInventory: config.lockedInventory
         ) { [weak self] response in
-            guard custCatchID == sessionId else { loadingView.hide(); return }
             guard let response else {
                 loadingView.hide()
                 self?.isSaving = false
@@ -351,7 +348,7 @@ final class ConfirmAdddressLocationView: Div {
                 return
             }
             // Refresh server-owned caches even if the dialog was removed while saving.
-            Self.reloadSavedStore(id: current.id, sessionId: sessionId) { [weak self] savedStore in
+            Self.reloadSavedStore(id: current.id) { [weak self] savedStore in
                 guard let self, self.isInDOM else { return }
                 self.isSaving = false
                 guard let savedStore else {
@@ -373,11 +370,10 @@ final class ConfirmAdddressLocationView: Div {
         isSaving = false
     }
 
-    private static func reloadSavedStore(id: UUID, sessionId: UUID, callback: @escaping (CustStore?) -> Void) {
+    private static func reloadSavedStore(id: UUID, callback: @escaping (CustStore?) -> Void) {
         API.custAPIV1.loadStore(storeId: id) { response in
             loadingView.hide()
-            guard custCatchID == sessionId,
-                  let response, response.status == .ok, let data = response.data, data.store.id == id else {
+            guard let response, response.status == .ok, let data = response.data, data.store.id == id else {
                 callback(nil)
                 return
             }

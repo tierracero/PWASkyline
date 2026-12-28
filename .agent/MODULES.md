@@ -76,3 +76,19 @@ Vendor create/edit and vendor-search snippets consume the shared favorite field.
 ## SOC favorites
 
 Service Manager rows save favorite changes through custSOC.isFavorite. Successful toggles, creates and edits refresh socsfaves and socsgeneral without restarting the workspace.
+
+## Service order subcategory picker
+
+Service tag settings can require the primary ID, enabled text fields and enabled selectors. PWASkyline uses the shared `ConfigServiceTags.missingRequiredField` validation before equipment submission. Selector answers retain their option keys. Notes and printouts use the optional response text with the button label as fallback.
+
+Startup stores the category and subcategory records from `sincCustConfig` in `CatchControler` for the signed-in user. System Settings refreshes the cache from confirmed responses. Logout clears it. Opening equipment uses only the cache.
+
+In `StartServiceOrder`, `defaultEquipmentPanel()` uses startup service tags for classic mode and before selection. `dynamicEquipmentPanel(_:)` uses the selected active record. Switching subcategories preserves the primary identifier and description and resets category-specific answers, including PIN and pattern. The primary equipment’s service tags control the order image (none, PIN pattern, or location). The point-of-sale image remains a store setting.
+
+`ServiceOrderSubcategoryFields` filters active choices and handles selection. `ServiceOrderSubcategoryPicker` uses four columns in a 900px fit-content popup for up to 12 choices, four columns in a semi-full popup for 13–20 choices, and five columns in a full popup for 21 or more choices.
+
+## Charge selector
+
+Start Service Order and Order View use `configStoreProcessing.orderPricePickerMode` to open the manual form or the catalog. In the catalog, product selection opens confirmation with the public price before adding a row. Confirmed products and services stay local until Agregar cargos. Removing a product releases its selected inventory IDs.
+
+The charge form opens SelectPriceView for service pricing. It returns a selected or approved price in cents.

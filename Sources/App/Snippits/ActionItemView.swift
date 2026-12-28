@@ -156,11 +156,13 @@ class ActionItemView: Div {
                 Div{
                 
                     Div(obj.title)
-                        .color({ obj.isRequired ? .red : .black }())
+                        .color({ obj.isRequired ? .goldenRod : .white }())
                         .class(.oneHalf)
                     
                     itemGrid
                         .class(.oneHalf)
+
+                    Div().clear(.both)
                     
                     Div(obj.help).color(.gray)
                     

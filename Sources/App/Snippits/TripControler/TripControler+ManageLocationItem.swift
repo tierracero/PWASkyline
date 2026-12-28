@@ -638,13 +638,12 @@ class ManageLocationItem: Div {
             message: "Confirme que desea eliminar esta ubicacion."
         ) { [weak self] isConfirmed, _ in
             guard let self, self.isInDOM, isConfirmed, !self.isDeleting, self.allowsDeletion() else { return }
-            let sessionId = custCatchID
             self.isDeleting = true
             loadingView.show()
 
             API.custCommercialTrips.deleteLocation(locationId: locationId) { [weak self] resp in
                 loadingView.hide()
-                guard let self, custCatchID == sessionId else { return }
+                guard let self else { return }
                 self.isDeleting = false
 
                 guard let resp else {

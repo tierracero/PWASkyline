@@ -14,7 +14,6 @@ extension CustComponents {
     static func saveConfigs(
         configStoreProcessing: ConfigStoreProcessing?,
         configContactTags: ConfigContactTags?,
-        configServiceTags: ConfigServiceTags?,
         configGeneral: ConfigGeneral?,
         callback: @escaping ( (_ resp: APIResponse?) -> () )
     ) {
@@ -25,7 +24,6 @@ extension CustComponents {
             SaveConfigsRequest(
                 configStoreProcessing: configStoreProcessing,
                 configContactTags: configContactTags,
-                configServiceTags: configServiceTags,
                 configGeneral: configGeneral
             )
         ) { payload in

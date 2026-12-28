@@ -1318,13 +1318,6 @@ class WorkViewControler: PageController {
         height(100.percent)
         width(100.percent)
         
-        Window.shared.document.addEventListener(.keyUp) { event in
-            guard let key = event.jsEvent.object?.key else { return }
-            if key.description.lowercased() == "escape" {
-                _ = JSObject.global.closeUIView!()
-            }
-        }
-        
         WebApp.current.wsevent.listen {
             guard self.isInDOM else { return }
             if $0.isEmpty { return }

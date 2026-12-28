@@ -32,7 +32,8 @@ Repository file map for PWASkyline.
 | `Sources/App/VirtualControlers/` | Shared non-visual controllers/caches, including centralized error-report lifecycle, IndexedDB bridge ownership, and browser speech-recognition callback/target routing. |
 | `Sources/App/Pages/` | Swift Web page definitions. |
 | `Sources/App/Snippits/` | Reusable UI snippets, forms, panels, print engines, and feature views. |
-| `Sources/App/Snippits/StartServiceOrder.swift` | New service order form, including the header rewards action and existing card enrollment flow. |
+| `Sources/App/Snippits/StartServiceOrder.swift` | New service order form with header rewards and card enrollment. Read-only action summaries follow the charges added manually or confirmed in the selector. |
+| `Sources/App/Snippits/ServiceOrderSubcategoryPicker.swift` | Subcategory popup opened by `ServiceOrderSubcategoryFields` in `StartServiceOrderEquipmentView.swift`. |
 | `Sources/App/Snippits/CustTaskAuthorizationView.swift` | Task inbox and personal settings popup, including existing PWA reminder controls and seven device-push frequency selectors |
 | `Sources/App/Snippits/CustTaskAuthRequestWaitView.swift`, `OrderView/OrderView.swift` | Approval waiting view and order charge/payment deletion permission checks; approved removals reload the order. |
 | `Sources/App/Snippits/AddChargeFormView.swift`, `AddServiceFormView.swift`, `BudgetSOCView.swift`, `ConfirmProductView.swift`, `ConfirmProductViewNew.swift` | Price override entry points; each uses its caller-provided order, sale, or inventory-merma authorization context. |
@@ -122,3 +123,15 @@ Do not edit unless explicitly scoped:
 ## SOC favorites
 
 - `Sources/App/API/CustSOCEndpoint/CustSOC+IsFavorite.swift` sends favorite changes and refreshes the two SOC lists from customer configuration.
+
+## Charge selector
+
+- `Sources/App/Snippits/AddChargeFormView.swift` expands its 600 × 330 popup to 800 × 550 when service actions load. The charge fields and actions sit side by side and wrap on narrow screens.
+
+- `Sources/App/Snippits/AddChargeSelectView.swift` provides the catalog and selection panel opened from StartServiceOrder and OrderView in selector mode.
+
+- `Sources/App/Snippits/SelectPriceView.swift` presents service price tiers and custom-price authorization for AddChargeFormView.
+
+## Service tag settings
+
+- The five category and subcategory write functions each have their own `Cust+*.swift` file under `Sources/App/API/CustEndpoint/`. `Sources/App/Snippits/Tools/SystemSettings/Tools+SystemSettings+SeviceTags.swift` owns setup, management and the row editor.

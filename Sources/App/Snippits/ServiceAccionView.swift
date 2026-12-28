@@ -354,12 +354,16 @@ class ServiceAccionView: Div {
         left(0.px)
         top(0.px)
         
-        addToDom(Script()
+        // Scripts must bypass addToDom, which creates a modal backdrop.
+        WebApp.shared.document.body.appendChild(
+            Script()
                 .type("text/javascript")
                 .src("https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js")
-                .onLoad {
+                .onLoad { [weak self] in
+                    guard let self, self.isInDOM else { return }
                     _ = JSObject.global.sortable!("sortableElements")
-                })
+                }
+        )
 
         SaleActionDificultltyLevel.allCases.forEach { item in
             productionLevelSelect.appendChild(

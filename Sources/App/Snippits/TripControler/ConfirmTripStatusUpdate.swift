@@ -20,7 +20,6 @@ final class ConfirmTripStatusUpdate: Div {
     public var merchandise: [FiscalMercanciaItem]
     let locations: [FiscalLocationItem]
     private let deliveryItem: FiscalMercanciaItem?
-    private let sessionId = custCatchID
 
     private let callback: (
         FiscalTripFollowupStatus, String, [CustCommercialTripsComponents.ChangeTripStatusMedia]
@@ -276,7 +275,7 @@ final class ConfirmTripStatusUpdate: Div {
         }
 
         WebApp.current.wsevent.listen { [weak self] message in
-            guard let self, self.isInDOM, self.sessionId == custCatchID, !message.isEmpty else { return }
+            guard let self, self.isInDOM, !message.isEmpty else { return }
             self.receiveMediaEvent(message)
         }
     }
@@ -298,7 +297,7 @@ final class ConfirmTripStatusUpdate: Div {
     }
 
     private func confirm() {
-        guard isInDOM, sessionId == custCatchID, !didConfirm else { return }
+        guard isInDOM, !didConfirm else { return }
         if rows.contains(where: { $0.hasPendingUploads }) {
             showError(.generalError, "Espere a que terminen las imágenes; reintente o retire las fallidas antes de confirmar.")
             return
@@ -389,7 +388,7 @@ final class ConfirmTripStatusUpdate: Div {
     }
 
     private func requestCamera(for row: MerchandiseRow) {
-        guard isInDOM, sessionId == custCatchID, row.isInDOM else { return }
+        guard isInDOM, row.isInDOM else { return }
         remoteCameraRow = row
         API.custAPIV1.requestMobileCamara(
             type: .useCamaraForAssetItem,
@@ -399,7 +398,7 @@ final class ConfirmTripStatusUpdate: Div {
             relatedfolio: "",
             multipleTakes: true
         ) { [weak self, weak row] response in
-            guard let self, self.isInDOM, self.sessionId == custCatchID, let row, row.isInDOM,
+            guard let self, self.isInDOM, let row, row.isInDOM,
                   self.remoteCameraRow === row else { return }
             guard let response else {
                 row.remoteCameraRequestFailed()
@@ -440,8 +439,6 @@ private extension ConfirmTripStatusUpdate {
         private var order: [UUID] = []
         private var pending: [UUID: String] = [:]
         private var failures: [UUID: String] = [:]
-        private let uploadSessionID = custCatchID
-        private var isCurrentSession: Bool { uploadSessionID == custCatchID }
         private var sources: [UUID: File] = [:]
         private var processingEvents: Set<UUID> = []
         private var processingChecks: [UUID: UUID] = [:]
@@ -585,7 +582,7 @@ private extension ConfirmTripStatusUpdate {
         }
 
         func beginRemoteCapture(_ eventId: UUID) -> Bool {
-            guard isInDOM, isCurrentSession, !finishedEvents.contains(eventId) else { return false }
+            guard isInDOM, !finishedEvents.contains(eventId) else { return false }
             if contains(eventId) { return remoteCameraEvents.contains(eventId) }
             if let previous = retryingRemoteID, previous != eventId,
                let position = order.firstIndex(of: previous), failures[previous] != nil {
@@ -605,13 +602,13 @@ private extension ConfirmTripStatusUpdate {
         }
 
         func setProgress(_ message: String, eventId: UUID) {
-            guard isInDOM, isCurrentSession, contains(eventId) else { return }
+            guard isInDOM, contains(eventId) else { return }
             pending[eventId] = message
             refresh()
         }
 
         func complete(eventId: UUID, type: FileTypes, file: String, avatar: String, url: String) {
-            guard isInDOM, isCurrentSession, contains(eventId) else { return }
+            guard isInDOM, contains(eventId) else { return }
             guard type == .image, !file.isEmpty, !url.isEmpty else {
                 fail(eventId: eventId, message: "Adjunte únicamente imágenes válidas.")
                 return
@@ -642,13 +639,13 @@ private extension ConfirmTripStatusUpdate {
             let request = requests.removeValue(forKey: eventId)
             request?.abort()
             refresh()
-            if isInDOM, isCurrentSession, let message {
+            if isInDOM, let message {
                 showError(.generalError, message)
             }
         }
 
         private func retryFailed() {
-            guard isInDOM, isCurrentSession else { return }
+            guard isInDOM else { return }
             let failed = order.filter { failures[$0] != nil }
             for id in failed {
                 if processingEvents.contains(id) {
@@ -681,7 +678,7 @@ private extension ConfirmTripStatusUpdate {
         }
 
         private func discardFailed() {
-            guard isInDOM, isCurrentSession else { return }
+            guard isInDOM else { return }
             for id in order.filter({ failures[$0] != nil }) { discardFailure(id) }
         }
 
@@ -705,7 +702,7 @@ private extension ConfirmTripStatusUpdate {
         }
 
         private func upload(_ file: File, at position: Int? = nil) {
-            guard isInDOM, isCurrentSession else { return }
+            guard isInDOM else { return }
             guard file.type.hasPrefix("image/") else {
                 showError(.generalError, "Adjunte únicamente imágenes.")
                 return
@@ -727,7 +724,7 @@ private extension ConfirmTripStatusUpdate {
             xhr.onTimeout { [weak self] in self?.fail(eventId: eventId, message: "La imagen tardó demasiado en subir.") }
             xhr.onAbort { [weak self] in self?.fail(eventId: eventId) }
             xhr.onLoadEnd { [weak self, weak xhr] in
-                guard let self, let xhr, self.isInDOM, self.isCurrentSession, self.contains(eventId) else { return }
+                guard let self, let xhr, self.isInDOM, self.contains(eventId) else { return }
                 guard (200...299).contains(xhr.status), let data = xhr.responseText?.data(using: .utf8),
                       let response = try? decodeAPIResponse(APIResponseGeneric<CustComponents.UploadManagerResponse>.self, from: data) else {
                     self.fail(eventId: eventId, message: "No se pudo leer la respuesta de la carga.")
@@ -788,9 +785,9 @@ private extension ConfirmTripStatusUpdate {
             let checkID = generation ?? UUID()
             processingChecks[eventId] = checkID
             Dispatch.asyncAfter(7) { [weak self] in
-                guard let self, self.isInDOM, self.isCurrentSession, self.contains(eventId), self.processingChecks[eventId] == checkID else { return }
+                guard let self, self.isInDOM, self.contains(eventId), self.processingChecks[eventId] == checkID else { return }
                 API.custAPIV1.asyncCheckUploadStatus(type: .upload, eventid: eventId) { [weak self] response in
-                    guard let self, self.isInDOM, self.isCurrentSession, self.contains(eventId), self.processingChecks[eventId] == checkID else { return }
+                    guard let self, self.isInDOM, self.contains(eventId), self.processingChecks[eventId] == checkID else { return }
                     guard let response, response.status == .ok, let payload = response.data else {
                         self.fail(eventId: eventId, message: "No se pudo verificar la carga de la imagen.")
                         return

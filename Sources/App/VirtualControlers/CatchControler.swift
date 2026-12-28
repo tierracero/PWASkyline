@@ -7,6 +7,7 @@
 
 import Foundation
 import TCFundamentals
+import TCFireSignal
 import Web
 //@State
 
@@ -22,6 +23,24 @@ public final class CatchControler {
             return shared
         }
         return shared
+    }
+
+    struct ServiceOrderSettings {
+        let systemCategories: SystemCategories
+        let subcategoryConfigs: [String: CustComponents.SystemSubcategoryRecord]
+    }
+
+    private(set) var serviceOrderSettings: ServiceOrderSettings?
+
+    func cacheServiceOrderSettings(
+        category: SystemCategories,
+        records: [String: CustComponents.SystemSubcategoryRecord]
+    ) {
+        serviceOrderSettings = .init(systemCategories: category, subcategoryConfigs: records)
+    }
+
+    func clearServiceOrderSettings() {
+        serviceOrderSettings = nil
     }
 
     @State var taskAlerts: [CustTaskAuthorizationManagerQuick] = []
@@ -101,10 +120,6 @@ public final class CatchControler {
     }
 
     func cacheFavoriteVendors(_ vendors: [CustVendorsQuick], for userID: UUID) {
-        guard custCatchID == userID else {
-            return
-        }
-
         var cachedVendors = vendors.filter { $0.favorite }
 
         for vendor in favoriteVendorOverrides.values {
@@ -128,10 +143,6 @@ public final class CatchControler {
     }
 
     func updateFavoriteVendor(_ vendor: CustVendorsQuick, for userID: UUID) {
-        guard custCatchID == userID else {
-            return
-        }
-
         if favoriteVendorCacheUserID != userID {
             favoriteVendors = []
             favoriteVendorCacheUserID = userID

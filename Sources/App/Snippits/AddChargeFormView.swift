@@ -102,18 +102,12 @@ class AddChargeFormView: Div {
     /// Price customer will be billed
     @State var price = "0.00"
     
-    @State var pricea = "0.00"
-    
-    @State var priceb = "0.00"
-    
-    @State var pricec = "0.00"
-    
+    private var priceTiers: SelectPriceView.Tiers?
+
     /// Add my cost view is visible
     @State var addInternalCostIsHidden: Bool = true
     /// My cost amount
     @State var costAmount = "0.00"
-    
-    @State var changePriceViewIsHidden: Bool = true
     
     @State var processAsWarenty: Bool = false
     
@@ -164,10 +158,9 @@ class AddChargeFormView: Div {
     .backgroundColor(.transparentBlack)
     .position(.absolute)
 
-    
     lazy var amountInput = InputText(self.$amount)
         .placeholder("Cantidad")
-        .width(100.percent)
+        .custom("width", "calc(100% - 16px)")
         .class(.textFiledBlackDark)
         .fontSize(16.px)
         .disabled(self.$actionItems.map{ $0.count > 0 })
@@ -175,7 +168,7 @@ class AddChargeFormView: Div {
     
     lazy var nameInput = InputText(self.$name)
         .placeholder("Descripción")
-        .width(100.percent)
+        .custom("width", "calc(100% - 16px)")
         .class(.textFiledBlackDark)
         .fontSize(16.px)
         .disabled(self.$chargeId.map{ $0 != nil })
@@ -183,33 +176,71 @@ class AddChargeFormView: Div {
     
     lazy var salePriceInput = InputText(self.$price)
         .placeholder("0.00")
-        .width(100.percent)
+        .custom("width", "calc(100% - 16px)")
         .class(.textFiledBlackDark)
         .fontSize(16.px)
         .disabled(self.$chargeId.map{ $0 != nil })
         .onFocus { tf in tf.select() }
     
-    lazy var costAmountInput = InputText(self.$costAmount)
+    lazy var costAmountInput = InputText(self.$costAmount) 
         .placeholder("0.00")
-        .width(100.percent)
+        .custom("width", "calc(100% - 16px)")
         .class(.textFiledBlackDark)
         .fontSize(16.px)
         .disabled(self.$chargeId.map{ $0 != nil })
         .onFocus { tf in tf.select() }
     
-    lazy var customeSalePriceInput = InputText()
-        .onFocus { tf in tf.select() }
-        .class(.textFiledBlackDark)
-        .placeholder("0.00")
-        .width(100.percent)
-        .fontSize(16.px)
-    
-    lazy var actionView = Div{
+    private func selectPrice() {
+        guard let chargeId, let priceTiers else { return }
+        addToDom(SelectPriceView(
+            tiers: priceTiers,
+            serviceId: chargeId,
+            authorizationContext: authorizationContext
+        ) { [weak self] cents in
+            guard let self, self.chargeId == chargeId else { return }
+            self.price = cents.formatMoney.replace(from: ",", to: "").replace(from: "$", to: "")
+        })
+    }
+
+    lazy var actionView = Div {
         
     }
     
+    func configureSelection(_ item: SearchChargeResponse, completion: @escaping (ChargeObject) -> Void) {
+        let editor = AddChargeFormView(
+            accountId: accountId,
+            allowManualCharges: false,
+            allowWarrantyCharges: allowWarrantyCharges,
+            socCanLoadAction: socCanLoadAction,
+            costType: costType,
+            authorizationContext: authorizationContext,
+            currentSOCMasters: currentSOCMasters,
+            addPoc: addPoc,
+            addSoc: { charge, _, _, _ in completion(charge) }, addItem: addItem
+        )
+        addToDom(editor)
+        editor.loadSOC(soc: item)
+    }
+
+    func applySelection(_ charges: [(ChargeObject, SOCCodeType)]) {
+        for (charge, type) in charges {
+            addSoc(charge, type, charge.isWarenty, charge.internalWarenty)
+        }
+    }
+
+    func confirmProduct(_ product: SearchChargeResponse) {
+        if product.t == .inventory {
+            addItem(product, nil)
+        } else {
+            addPoc(product.i, false, nil)
+        }
+    }
+
     @DOM override var body: DOM.Content {
-        
+        chargePopup
+    }
+
+    private lazy var chargePopup: VPopUp = {
         VPopUp(.custome(w: 600, h: 330)) {
 
             VHeader("Ingresar cargo", icon: "icon-money.png") {
@@ -219,6 +250,25 @@ class AddChargeFormView: Div {
             }
 
             VBodyGrid {
+
+                // MARK: Action View Container
+                Div {
+                    VBox {
+                        UTitle("Acciones del servicio")
+                        UMinorTitle("Complete la configuración requerida antes de agregar el cargo.")
+                            .marginTop(4.px)
+
+                        self.actionView
+                            .marginTop(12.px)
+                    }
+                    .height(100.percent)
+                    .overflow(.auto)
+                }
+                .custom("flex", "1 1 320px")
+                .custom("min-width", "0")
+                .hidden(self.$actionItems.map{ $0.isEmpty })
+
+                // MARK: Standard View Container
                 Div {
                     
                     VBox(.standard) {
@@ -248,8 +298,6 @@ class AddChargeFormView: Div {
                                 }
                             }
 
-                            VGrid(.oneForth) {} .height(35.px)
-
                             VGrid(.oneForth) {
                                 /// `My Cost`
                                 UField("Costo interno", required: false) {
@@ -260,38 +308,35 @@ class AddChargeFormView: Div {
                             }
 
                             VGrid(.oneForth) {
-                                /// Sale Price
-                                UField("Precio", required: false) {
-                                    Div {
+                                Span{
+                                    ///
+                                    Div{
+                                        Img()
+                                            .src("/skyline/media/random.png")
+                                            .height(12.px)
+                                            .marginRight(7.px)
                                         
-                                        Span{
-                                            ///
-                                            Div{
-                                                Img()
-                                                    .src("/skyline/media/random.png")
-                                                    .height(12.px)
-                                                    .marginRight(7.px)
-                                                
-                                                Span("C.P.")
-                                                    .fontSize(14.px)
-                                            }
-                                            .custom("width", "fit-content")
-                                            .padding(all: 7.px)
-                                            .marginLeft(0.px)
-                                            .class(.uibtn)
-                                            .float(.right)
-                                            .hidden(self.$changePriceViewIsHidden.map{ !$0 })
-                                            .onClick { _ in
-                                                self.changePriceViewIsHidden = false
-                                            }
-                                        }
-                                        .hidden(self.$chargeId.map { $0 == nil })
-                                        .float(.right)
-                                        
-                                        self.salePriceInput
-                                        
+                                        Span("C.P.")
+                                            .fontSize(14.px)
                                     }
-                                    
+                                    .custom("width", "fit-content")
+                                    .padding(all: 7.px)
+                                    .marginLeft(0.px)
+                                    .marginTop(7.px)
+                                    .class(.uibtn)
+                                    .float(.right)
+                                    .onClick { _ in
+                                        self.selectPrice()
+                                    }
+                                }
+                                .hidden(self.$chargeId.map { $0 == nil })
+                            } .height(35.px)
+
+
+                            VGrid(.oneForth) {
+                                /// Sale Price
+                                UField("Precio", required: true) {
+                                    self.salePriceInput
                                 }                                
                             }
 
@@ -301,140 +346,6 @@ class AddChargeFormView: Div {
                         .custom("gap", "12px")
                         .marginBottom(12.px)
 
-                        
-
-                        
-                        /// `Change Price`
-                        Div{
-                            if custCatchHerk > 1 {
-                                Div{
-                                    Label("Precio Public")
-                                    Div{
-                                        Div{
-                                            Span("$")
-                                                .marginRight(7.px)
-                                            Span(self.$pricea)
-                                        }
-                                        .custom("width", "fit-content")
-                                        .paddingRight(7.px)
-                                        .paddingLeft(7.px)
-                                        .margin(all: 0.px)
-                                        .fontSize(23.px)
-                                        .onClick {
-                                            self.changePriceViewIsHidden = true
-                                            self.price = self.pricea
-                                        }
-                                    }
-                                    .class(.uibtn)
-                                }
-                                .class(.section)
-                                
-                                Div{
-                                    Label("Medio Mayoreo")
-                                    
-                                    Div{
-                                        Div{
-                                            Span("$")
-                                                .marginRight(7.px)
-                                            Span(self.$priceb)
-                                        }
-                                        .custom("width", "fit-content")
-                                        .paddingRight(7.px)
-                                        .paddingLeft(7.px)
-                                        .margin(all: 0.px)
-                                        .fontSize(23.px)
-                                        .onClick {
-                                            self.changePriceViewIsHidden = true
-                                            self.price = self.priceb
-                                        }
-                                        
-                                    }
-                                    .class(.uibtn)
-                                    
-                                }
-                                .class(.section)
-                                
-                                Div{
-                                    Label("Precio Mayoreo")
-                                    
-                                    Div{
-                                        Div{
-                                            Span("$")
-                                                .marginRight(7.px)
-                                            Span(self.$pricec)
-                                        }
-                                        .custom("width", "fit-content")
-                                        .paddingRight(7.px)
-                                        .paddingLeft(7.px)
-                                        .margin(all: 0.px)
-                                        .fontSize(23.px)
-                                        .onClick {
-                                            self.changePriceViewIsHidden = true
-                                            self.price = self.pricec
-                                        }
-                                    }
-                                    .class(.uibtn)
-                                    
-                                }
-                                .class(.section)
-                            }
-
-                            /// Custome price
-                            Div{
-                                Label("Precio Personal")
-                                
-                                Div{
-                                    
-                                    self.customeSalePriceInput
-                                    
-                                    Span("Personalizado")
-                                    .class(.uibtn)
-                                    .float(.right)
-                                    .fontSize(18.px)
-                                    .onClick {
-                                        
-                                        guard let _price = Float(self.customeSalePriceInput.text.replace(from: ",", to: "") )?.toCents else {
-                                            showError(.generalError, "Ingrese un precio  valido")
-                                            self.customeSalePriceInput.select()
-                                            return
-                                        }
-                                        
-                                        if custCatchHerk >= self.authorizationContext.minimumHerk(config: configStoreProcessing) {
-                                            
-                                            self.changePriceViewIsHidden = true
-                                            
-                                            self.price = _price.formatMoney.replace(from: ",", to: "").replace(from: "$", to: "")
-                                            
-                                        }
-                                        else {
-                                            
-                                            guard let socid = self.chargeId else {
-                                                showError(.unexpectedResult, "No se localizo id del cargo.")
-                                                return
-                                            }
-                                            
-                                            addToDom(CustTaskAuthRequestWaitView(
-                                                type: .service,
-                                                id: socid,
-                                                requestedPrice: _price,
-                                                reason: "",
-                                                authorizationContext: self.authorizationContext,
-                                                callback: { auth in
-                                                    self.changePriceViewIsHidden = true
-                                                    if auth {
-                                                        self.price = _price.formatMoney.replace(from: ",", to: "").replace(from: "$", to: "")
-                                                    }
-                                                })
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                            .class(.section)
-                            
-                        }
-                        .hidden(self.$changePriceViewIsHidden.map{ $0 })
-                        
                         Div().class(.clear)
                         
                         Div{
@@ -455,7 +366,7 @@ class AddChargeFormView: Div {
                                         
                                         Div().clear(.both)
                                         
-                                        Div{
+                                        Div {
                                             
                                             InputRadio()
                                                 .id(.init("internalWarenty"))
@@ -508,31 +419,16 @@ class AddChargeFormView: Div {
                         self.resultBox.innerHTML = ""
                     }
                 }
-                .custom("flex", "1 1 460px")
+                .custom("flex", "1 1 400px")
                 .custom("min-width", "0")
 
-                Div {
-                    VBox {
-                        UTitle("Acciones del servicio")
-                        UMinorTitle("Complete la configuración requerida antes de agregar el cargo.")
-                            .marginTop(4.px)
-
-                        self.actionView
-                            .marginTop(12.px)
-                    }
-                    .height(100.percent)
-                    .overflow(.auto)
-                }
-                .custom("flex", "1 1 460px")
-                .custom("min-width", "0")
-                .hidden(self.$actionItems.map{ $0.isEmpty })
             }
             .id(.init("VBodyGrid"))
             .custom("align-items", "flex-start")
             .custom("flex-wrap", "wrap")
             .display(.flex)
         }
-    }
+    }()
     
     override func buildUI() {
         super.buildUI()
@@ -556,7 +452,7 @@ class AddChargeFormView: Div {
             }
             else {
                 self.processAsInternalWarenty = true
-                self.price = self.pricea
+                self.price = (self.priceTiers?.pricea ?? 0).formatMoney
             }
             
         }
@@ -756,17 +652,8 @@ class AddChargeFormView: Div {
             
             self.codeType = soc.codeType
             
-            self.pricea = soc.pricea.formatMoney
-            
-            self.priceb = soc.priceb.formatMoney
-            
-            self.pricec = soc.pricec.formatMoney
+            self.priceTiers = .init(pricea: soc.pricea, priceb: soc.priceb, pricec: soc.pricec)
 
-            if case .order = self.authorizationContext,
-               configServiceTags.orderPricePickerMode == .selector {
-                self.changePriceViewIsHidden = false
-            }
-            
             self.costAmount = soc.cost.formatMoney
             
             if self.socCanLoadAction {
@@ -784,6 +671,7 @@ class AddChargeFormView: Div {
                  */
                 
                 self.actionItems = soc.saleAction
+                self.chargePopup.resizeCustomPanel(width: 800, height: 550)
 
                 self.serviceAction = soc.serviceAction
                 
@@ -917,12 +805,8 @@ class AddChargeFormView: Div {
         $name.removeAllListeners()
         $amount.removeAllListeners()
         $price.removeAllListeners()
-        $pricea.removeAllListeners()
-        $priceb.removeAllListeners()
-        $pricec.removeAllListeners()
         $addInternalCostIsHidden.removeAllListeners()
         $costAmount.removeAllListeners()
-        $changePriceViewIsHidden.removeAllListeners()
         $processAsWarenty.removeAllListeners()
         $processAsInternalWarenty.removeAllListeners()
         $actionItems.removeAllListeners()

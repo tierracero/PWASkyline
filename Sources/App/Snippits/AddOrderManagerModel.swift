@@ -16,7 +16,8 @@ class AddOrderManagerModel: Div {
     
     @State var term: String
     
-    let typeId: UUID
+    private var typeId: UUID?
+    private let typeName: String
     
     let brandId: UUID
     
@@ -28,7 +29,8 @@ class AddOrderManagerModel: Div {
     
     init(
         term: String,
-        typeId: UUID,
+        typeId: UUID?,
+        typeName: String = "",
         brandId: UUID,
         brandName: String,
         callback: @escaping ((
@@ -37,6 +39,7 @@ class AddOrderManagerModel: Div {
     ) {
         self.term = term
         self.typeId = typeId
+        self.typeName = typeName
         self.brandId = brandId
         self.brandName = brandName
         self.callback = callback
@@ -148,7 +151,29 @@ class AddOrderManagerModel: Div {
         
         loadingView.show()
         
-        API.custOrderV1.addOrderManagerModel(typeId: self.typeId, brandId: self.brandId, term: term) { resp in
+        if let typeId {
+            saveModel(typeId: typeId)
+            return
+        }
+        guard !typeName.isEmpty else {
+            loadingView.hide()
+            showError(.generalError, "Seleccione una subcategoría.")
+            return
+        }
+        API.custOrderV1.addOrderManagerType(brandId: brandId, term: typeName) { response in
+            guard let response, response.status == .ok, let type = response.data else {
+                loadingView.hide()
+                showError(.generalError, response?.msg ?? "No se pudo registrar el tipo.")
+                return
+            }
+            orderManagerType.append(type)
+            self.typeId = type.id
+            self.saveModel(typeId: type.id)
+        }
+    }
+
+    private func saveModel(typeId: UUID) {
+        API.custOrderV1.addOrderManagerModel(typeId: typeId, brandId: self.brandId, term: term) { resp in
             
             loadingView.hide()
             

@@ -106,3 +106,7 @@ Order-file lists use the shared TCFundamentals `CustOrderLoadFolioFiles` payload
 ## Order Media Item Association
 
 OrderView links uploaded order files to a folio object only when exactly one equipment or asset item is present. It sends that `CustFolioObjects.id` as `itemId` to the existing upload manager. Order-message camera requests carry the same optional ID through `RequestMobileCamaraRequst`; callers outside an order keep the nil default. TCFireSignal and TCFundamentals own the shared request and APNS payload fields, so their revisions must be available to PWASkyline before refreshing its remote-main dependencies.
+
+### Service tag settings
+
+The Settings panel uses the same GetConfigsResponse from getConfigs and saveSystemCategorie. The systemConfigured flag distinguishes an unset tenant from a saved Classic selection. Only a true canChangeSystemCategory response enables the demo category switch. A successful save replaces the panel state with the confirmed response. Subcategory keys follow enum order. Each saved record provides configId, active and tags. After a row change the panel reads getConfigs again. Generic saveConfigs accepts only store processing, contact tags and general settings. Existing order consumers still read legacy service tags.

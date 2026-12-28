@@ -20,7 +20,7 @@ public final class VPopUp: Div {
     public nonisolated override class var name: String { "div" }
 
     /// compact, semiFull, full, fitContent, custome
-    public let size: VPopUpSize
+    public private(set) var size: VPopUpSize
     
     private let panel = Div()
 
@@ -49,6 +49,14 @@ public final class VPopUp: Div {
         TCTripBetaTheme.apply(to: self)
     }
 
+    func resizeCustomPanel(width: Int, height: Int) {
+        guard case .custome = size else { return }
+        size = .custome(w: width, h: height)
+        panel
+            .custom("width", "min(\(width)px, calc(100vw - 28px))")
+            .custom("height", "min(\(height)px, calc(100vh - 28px))")
+    }
+
     private func configure() {
         
         self.class(Class(TCTripBetaClass.popUp))
@@ -72,9 +80,7 @@ public final class VPopUp: Div {
                 .class(Class(TCTripBetaClass.popUpPanelFitContent))
                 .custom("width", "min(\(width)px, calc(100vw - 28px))")
         case .custome(let width, let height):
-            panel
-                .custom("width", "min(\(width)px, calc(100vw - 28px))")
-                .custom("height", "min(\(height)px, calc(100vh - 28px))")
+            resizeCustomPanel(width: width, height: height)
         }
     }
 }

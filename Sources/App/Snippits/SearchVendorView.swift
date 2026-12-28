@@ -792,7 +792,7 @@ class SearchVendorView: Div {
 
             self.seachVendorField.removeClass(.isLoading)
 
-            guard self.isInDOM, custCatchID == userID else {
+            guard self.isInDOM else {
                 return
             }
 

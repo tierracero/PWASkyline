@@ -10,7 +10,6 @@ final class MapView: Div {
     let longitude: Double
 
     private let mapId = "map_view_" + callKey(32)
-    private let sessionId = custCatchID
     private var locationMap: JSObject?
     private var mapRequest = UUID()
 
@@ -77,7 +76,7 @@ final class MapView: Div {
     }
 
     private func loadMap() {
-        guard isInDOM, custCatchID == sessionId else { return }
+        guard isInDOM else { return }
         mapRequest = UUID()
         let request = mapRequest
         clearMap()
@@ -89,7 +88,7 @@ final class MapView: Div {
 
         showStatus("Cargando mapa…")
         API.v1.jwt { [weak self] token in
-            guard let self, self.isInDOM, custCatchID == self.sessionId,
+            guard let self, self.isInDOM,
                   self.mapRequest == request else { return }
             guard let token,
                   let createMap = JSObject.global["createSubCustomerLocationMap"].function else {

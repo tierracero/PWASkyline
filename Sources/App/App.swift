@@ -176,11 +176,6 @@ class App: WebApp {
         Window.shared.document.addEventListener(.keyUp) { event in
             guard let key = event.jsEvent.object?.key else { return }
             self.keyUp = key.description.lowercased()
-            
-            if self.keyUp == "escape" {
-                _ = JSObject.global.closeUIView!()
-            }
-            
         }
         
 	}

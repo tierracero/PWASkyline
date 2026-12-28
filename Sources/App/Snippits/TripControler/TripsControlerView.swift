@@ -374,7 +374,6 @@ class TripsControlerView: Div {
     ) {
         guard !tripsRequestIsInFlight else { return }
 
-        let sessionId = custCatchID
         tripsRequestIsInFlight = true
         tripStatusChangesDuringRequest.removeAll()
         selectedTripsType = type
@@ -398,7 +397,7 @@ class TripsControlerView: Div {
                 loadingView.hide()
             }
 
-            guard self.isMounted, custCatchID == sessionId else { return }
+            guard self.isMounted else { return }
 
             guard let resp = resp else {
                 if showLoadingView {

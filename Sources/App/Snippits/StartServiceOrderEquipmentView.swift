@@ -44,6 +44,20 @@ class StartServiceOrderEquipmentView: Div {
             self._tag4 = equipment.tag4
             self._tag5 = equipment.tag5
             self._tag6 = equipment.tag6
+            self._tag7 = equipment.tag7
+            self._tag8 = equipment.tag8
+            self._tag9 = equipment.tag9
+            self._tag10 = equipment.tag10
+            self._selectTag1 = equipment.selectTag1
+            self._selectTag2 = equipment.selectTag2
+            self._selectTag3 = equipment.selectTag3
+            self._selectTag4 = equipment.selectTag4
+            self._selectTag5 = equipment.selectTag5
+            self._selectTag6 = equipment.selectTag6
+            self._selectTag7 = equipment.selectTag7
+            self._selectTag8 = equipment.selectTag8
+            self._selectTag9 = equipment.selectTag9
+            self._selectTag10 = equipment.selectTag10
             self._descr = equipment.tagDescr
             self._checkTag1 = equipment.tagCheck1
             self._checkTag2 = equipment.tagCheck2
@@ -66,12 +80,36 @@ class StartServiceOrderEquipmentView: Div {
     
     @State var _idTag1: String = ""
     @State var _idTag2: String = ""
+    private lazy var subcategoryFields: ServiceOrderSubcategoryFields = {
+        let fields = ServiceOrderSubcategoryFields(initialEquipment: self.equipment)
+        fields.onSelectionChange = { [weak self, weak fields] in
+            guard let self, let fields else { return }
+            if fields.selectedKey.isEmpty, fields.selected?.rawValue == self.equipment?.systemSubcategory { return }
+            self.resetAdditionalEquipmentOptions()
+        }
+        return fields
+    }()
+
     @State var _tag1: String = ""
     @State var _tag2: String = ""
     @State var _tag3: String = ""
     @State var _tag4: String = ""
     @State var _tag5: String = ""
     @State var _tag6: String = ""
+    @State var _tag7: String = ""
+    @State var _tag8: String = ""
+    @State var _tag9: String = ""
+    @State var _tag10: String = ""
+    @State var _selectTag1: String = ""
+    @State var _selectTag2: String = ""
+    @State var _selectTag3: String = ""
+    @State var _selectTag4: String = ""
+    @State var _selectTag5: String = ""
+    @State var _selectTag6: String = ""
+    @State var _selectTag7: String = ""
+    @State var _selectTag8: String = ""
+    @State var _selectTag9: String = ""
+    @State var _selectTag10: String = ""
     @State var _descr: String = ""
     @State var _checkTag1: Bool = false
     @State var _checkTag2: Bool = false
@@ -132,9 +170,9 @@ class StartServiceOrderEquipmentView: Div {
     @State var tag2PreSelctedItemID: UUID? = nil
     @State var tag2SelctedItemID: UUID? = nil
     
-    lazy var tag1Label = Label(configServiceTags.tag1Name)
+    lazy var tag1Label = Label(serviceFieldLabel(configServiceTags.tag1Name, configServiceTags.tag1Required))
         .float(.right)
-        .color(self.$selectEquipmentField.map{ $0 == "tag1" ? .black : .gray })
+        .color(self.$selectEquipmentField.map{ configServiceTags.tag1Required ? .goldenRod : $0 == "tag1" ? .black : .gray })
         .fontSize(self.$selectEquipmentField.map{ $0 == "tag1" ? 18.px : 14.px })
     
     lazy var tag1 = InputText(self.$_tag1)
@@ -212,9 +250,9 @@ class StartServiceOrderEquipmentView: Div {
     .hidden(true)
     .zIndex(1)
     
-    lazy var tag2Label = Label(configServiceTags.tag2Name)
+    lazy var tag2Label = Label(serviceFieldLabel(configServiceTags.tag2Name, configServiceTags.tag2Required))
         .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
-        .color(self.$selectEquipmentField.map{ $0 == "tag2" ? .black : .gray })
+        .color(self.$selectEquipmentField.map{ configServiceTags.tag2Required ? .goldenRod : $0 == "tag2" ? .black : .gray })
         .float(.right)
 
     lazy var tag2 = InputText(self.$_tag2)
@@ -294,9 +332,9 @@ class StartServiceOrderEquipmentView: Div {
     .hidden(true)
     .zIndex(1)
     
-    lazy var tag3Label = Label(configServiceTags.tag3Name)
+    lazy var tag3Label = Label(serviceFieldLabel(configServiceTags.tag3Name, configServiceTags.tag3Required))
         .fontSize(self.$selectEquipmentField.map{ $0 == "tag3" ? 18.px : 14.px })
-        .color(self.$selectEquipmentField.map{ $0 == "tag3" ? .black : .gray })
+        .color(self.$selectEquipmentField.map{ configServiceTags.tag3Required ? .goldenRod : $0 == "tag3" ? .black : .gray })
         .float(.right)
     
     lazy var tag3 = InputText(self.$_tag3)
@@ -457,507 +495,553 @@ class StartServiceOrderEquipmentView: Div {
             H2("Datos del orden")
                 .color(.lightBlueText)
             
+            self.subcategoryFields.width(100.percent)
+            ForEach(self.subcategoryFields.$selectedKey.map { [$0] }) { key in
+                self.equipmentFields(serviceTagsForEquipment(key))
+            }
+
+            Div{
+                Div(self.$equipment.map{ ($0 == nil) ? "Agregar" : "Guardar Cambios"})
+                    .onClick {
+                        self.addEquipment()
+                    }
+                    .class(.uibtnLargeOrange)
+            }
+            .align(.right)
+            
+        }
+        .custom("left", "calc(50% - 250px)")
+        .custom("top", "calc(50% - 350px)")
+        .borderRadius(all: 24.px)
+        .backgroundColor(.white)
+        .position(.absolute)
+        .padding(all: 12.px)
+        .overflow(.auto)
+        .height(650.px)
+        .width(500.px)
+        
+    }
+    
+    private func equipmentFields(_ configServiceTags: ConfigServiceTags) -> Div {
+        Div {
             /// `idTag1`
-            Label(configServiceTags.idTagName)
+            Label(serviceFieldLabel(configServiceTags.idTagName, configServiceTags.idTagRequired))
                 .float(.right)
-                .color(self.$selectEquipmentField.map{ $0 == "idTag1" ? .black : .gray })
+                .color(self.$selectEquipmentField.map{ configServiceTags.idTagRequired ? .goldenRod : $0 == "idTag1" ? .black : .gray })
                 .fontSize(self.$selectEquipmentField.map{ $0 == "idTag1" ? 18.px : 14.px })
-            
+
             Div().class(.clear)
-            
-            self.idTag1
-            
+
+            self.idTag1.placeholder(configServiceTags.idTagPlaceholder)
+
             Div().class(.clear)
-            
+
             /// `idTag2`
             Div{
                 Label(configServiceTags.secondIDTagName)
                     .float(.right)
                     .color(self.$selectEquipmentField.map{ $0 == "idTag2" ? .black : .gray })
                     .fontSize(self.$selectEquipmentField.map{ $0 == "idTag2" ? 18.px : 14.px })
-                    
+
                 Div().class(.clear)
-                
-                self.idTag2
-                
+
+                self.idTag2.placeholder(configServiceTags.secondIDTagPlaceholder)
+
             }.hidden(!configServiceTags.secondIDTagRequiered)
             Div().class(.clear)
-            
-            if configServiceTags.selectBrandModelMode == .selector {
-                
-                ///`tag1`
-                Div{
-                    
+
+            Div {
+                if configServiceTags.selectBrandModelMode == .selector {
+
+                    ///`tag1`
                     Div{
-                        
-                        Label("*").color(.red)
-                            .float(.right)
-                            .fontWeight(.bolder)
-                            .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
-                        
-                        self.tag1Label
-                    }
-                    
-                    Div().class(.clear)
-                    
-                    self.tag1
-                        .onBlur({
-                            Dispatch.asyncAfter(0.3) {
-                                if let id = self.tag1SelctedItemID {
-                                    orderManagerBrand.forEach { brand in
-                                        if brand.id == id {
-                                            self._tag1 = brand.name
-                                        }
-                                    }
-                                }
-                            }
-                            
-                        })
-                        .onKeyUp({ tf, event in
-                            print(event.key)
-                            
-                            let key = event.key
-                            
-                            if (key == "ArrowUp") {
-                                
-                                if let id = self.tag1PreSelctedItemID {
-                                    
-                                    var cc = 0
-                                    var curentSelected = 0
-                                    
-                                    self.tag1CurrentSeleccionList.forEach { _id in
-                                        if id == _id {
-                                            curentSelected += cc
-                                        }
-                                        cc += 1
-                                    }
-                                    
-                                    print("current selected [up] \(curentSelected)")
-                                    
-                                    if curentSelected == 0 { return }
-                                    
-                                    self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected - 1)]
-                                    
-                                }
-                                
-                                return
-                            }
-                            
-                            if (key == "ArrowDown") {
-                                
-                                if let id = self.tag1PreSelctedItemID {
-                                    
-                                    var cc = 0
-                                    var curentSelected = 0
-                                    
-                                    self.tag1CurrentSeleccionList.forEach { _id in
-                                        if id == _id {
-                                            curentSelected += cc
-                                        }
-                                        cc += 1
-                                    }
-                                    
-                                    print("current selected [down] \(curentSelected)")
-                                    
-                                    if (curentSelected + 1) == self.tag1CurrentSeleccionList.count { return }
-                                    
-                                    self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected + 1)]
-                                    
-                                }
-                                
-                                return
-                            }
-                            
-                            if ignoredKeys.contains(key) { return }
-                            
-                            if (key == "Enter" || key == "NumpadEnter") {
-                                
-                                if let id = self.tag1PreSelctedItemID {
-                                    
-                                    orderManagerBrand.forEach { brand in
-                                        if brand.id == id {
-                                            if self.tag1SelctedItemID != brand.id {
-                                                /// change name to selected TYPE
+
+                        Div{
+
+                            Label("*").color(.red)
+                                .float(.right)
+                                .fontWeight(.bolder)
+                                .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
+
+                            self.tag1Label
+                        }
+
+                        Div().class(.clear)
+
+                        self.tag1
+                            .onBlur({
+                                Dispatch.asyncAfter(0.3) {
+                                    if let id = self.tag1SelctedItemID {
+                                        orderManagerBrand.forEach { brand in
+                                            if brand.id == id {
                                                 self._tag1 = brand.name
-                                                self.tag1SelctedItemID = nil
-                                                self.tag1SelctedItemID = brand.id
-                                                self._tag3 = ""
                                             }
-                                            
-                                            // Preforme Focus Acctions
-                                            self.tag3.select()
-                                            self.tag3Focus()
                                         }
                                     }
-                                    
                                 }
-                                
-                                return
-                            }
-                            
-                            /// if any other key
-                            self.tag1SelctedItemID = nil
-                            
-                            self.tag1Focus()
-                            
-                        })
-                        .onClick({ _, event in
-                            self.tag1Focus()
-                            event.stopPropagation()
-                        })
-                    
-                    self.tag1ResultsView
-                    
-                }
-                
-                Div().class(.clear)
-                
-                ///`tag3`
-                Div{
 
-                    Div{
-                        
-                        Label("*").color(.red)
-                            .float(.right)
-                            .fontWeight(.bolder)
-                            .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
-                        
-                        self.tag3Label
+                            })
+                            .onKeyUp({ tf, event in
+                                print(event.key)
+
+                                let key = event.key
+
+                                if (key == "ArrowUp") {
+
+                                    if let id = self.tag1PreSelctedItemID {
+
+                                        var cc = 0
+                                        var curentSelected = 0
+
+                                        self.tag1CurrentSeleccionList.forEach { _id in
+                                            if id == _id {
+                                                curentSelected += cc
+                                            }
+                                            cc += 1
+                                        }
+
+                                        print("current selected [up] \(curentSelected)")
+
+                                        if curentSelected == 0 { return }
+
+                                        self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected - 1)]
+
+                                    }
+
+                                    return
+                                }
+
+                                if (key == "ArrowDown") {
+
+                                    if let id = self.tag1PreSelctedItemID {
+
+                                        var cc = 0
+                                        var curentSelected = 0
+
+                                        self.tag1CurrentSeleccionList.forEach { _id in
+                                            if id == _id {
+                                                curentSelected += cc
+                                            }
+                                            cc += 1
+                                        }
+
+                                        print("current selected [down] \(curentSelected)")
+
+                                        if (curentSelected + 1) == self.tag1CurrentSeleccionList.count { return }
+
+                                        self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected + 1)]
+
+                                    }
+
+                                    return
+                                }
+
+                                if ignoredKeys.contains(key) { return }
+
+                                if (key == "Enter" || key == "NumpadEnter") {
+
+                                    if let id = self.tag1PreSelctedItemID {
+
+                                        orderManagerBrand.forEach { brand in
+                                            if brand.id == id {
+                                                if self.tag1SelctedItemID != brand.id {
+                                                    /// change name to selected TYPE
+                                                    self._tag1 = brand.name
+                                                    self.tag1SelctedItemID = nil
+                                                    self.tag1SelctedItemID = brand.id
+                                                    self._tag3 = ""
+                                                }
+
+                                                // Preforme Focus Acctions
+                                                self.tag3.select()
+                                                self.tag3Focus()
+                                            }
+                                        }
+
+                                    }
+
+                                    return
+                                }
+
+                                /// if any other key
+                                self.tag1SelctedItemID = nil
+
+                                self.tag1Focus()
+
+                            })
+                            .onClick({ _, event in
+                                self.tag1Focus()
+                                event.stopPropagation()
+                            })
+
+                        self.tag1ResultsView
+
                     }
 
                     Div().class(.clear)
-                
-                    self.tag3
-                        .opacity(0.3)
-                        .disabled(true)
-                        .onBlur({
-                            
-                            Dispatch.asyncAfter(0.3) {
-                                if let id = self.tag3SelctedItemID {
-                                    orderManagerType.forEach { type in
-                                        if type.id == id {
-                                            self._tag3 = type.name
-                                        }
-                                    }
-                                }
-                            }
-                            
-                        })
-                        .onKeyUp({ tf, event in
-                            print(event.key)
-                            
-                            let key = event.key
-                            
-                            if (key == "ArrowUp") {
-                                
-                                if let id = self.tag3PreSelctedItemID {
-                                    
-                                    var cc = 0
-                                    var curentSelected = 0
-                                    
-                                    self.tag3CurrentSeleccionList.forEach { _id in
-                                        if id == _id {
-                                            curentSelected += cc
-                                        }
-                                        cc += 1
-                                    }
-                                    
-                                    print("current selected [up] \(curentSelected)")
-                                    
-                                    if curentSelected == 0 { return }
-                                    
-                                    self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected - 1)]
-                                    
-                                }
-                                
-                                return
-                            }
-                            
-                            if (key == "ArrowDown") {
-                                
-                                if let id = self.tag3PreSelctedItemID {
-                                    
-                                    var cc = 0
-                                    var curentSelected = 0
-                                    
-                                    self.tag3CurrentSeleccionList.forEach { _id in
-                                        if id == _id {
-                                            curentSelected += cc
-                                        }
-                                        cc += 1
-                                    }
-                                    
-                                    print("current selected [down] \(curentSelected)")
-                                    
-                                    if (curentSelected + 1) == self.tag3CurrentSeleccionList.count { return }
-                                    
-                                    self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected + 1)]
-                                    
-                                }
-                                
-                                return
-                            }
-                            
-                            if ignoredKeys.contains(key) { return }
-                            
-                            if (key == "Enter" || key == "NumpadEnter") {
-                                
-                                if let id = self.tag3PreSelctedItemID {
-                                    
-                                    orderManagerType.forEach { type in
-                                        if type.id == id {
-                                            
-                                            if self.tag3SelctedItemID != type.id {
-                                                /// change name to selected TYPE
+
+                    ///`tag3`
+                    Div{
+
+                        Div{
+
+                            Label("*").color(.red)
+                                .float(.right)
+                                .fontWeight(.bolder)
+                                .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
+
+                            self.tag3Label
+                        }
+
+                        Div().class(.clear)
+
+                        self.tag3
+                            .opacity(0.3)
+                            .disabled(true)
+                            .onBlur({
+
+                                Dispatch.asyncAfter(0.3) {
+                                    if let id = self.tag3SelctedItemID {
+                                        orderManagerType.forEach { type in
+                                            if type.id == id {
                                                 self._tag3 = type.name
-                                                self.tag3SelctedItemID = nil
-                                                self.tag3SelctedItemID = type.id
-                                                self._tag2 = ""
                                             }
-                                            
-                                            // Preforme Focus Acctions
-                                            self.tag2.select()
-                                            self.tag2Focus()
                                         }
                                     }
-                                    
                                 }
-                                
-                                return
-                            }
-                            
-                            /// if any other key
-                            self.tag3SelctedItemID = nil
-                            
-                            self.tag3Focus()
-                            
-                        })
-                        .onClick({ _, event in
-                            self.tag3Focus()
-                            event.stopPropagation()
-                        })
-                    
-                    self.tag3ResultsView
-                    
-                }
-                
-                Div().class(.clear)
-                
-                ///`tag2`
-                Div{
-                    Div{
-                        Label("*").color(.red)
-                            .float(.right)
-                            .fontWeight(.bolder)
-                            .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
-                        
-                        self.tag2Label
+
+                            })
+                            .onKeyUp({ tf, event in
+                                print(event.key)
+
+                                let key = event.key
+
+                                if (key == "ArrowUp") {
+
+                                    if let id = self.tag3PreSelctedItemID {
+
+                                        var cc = 0
+                                        var curentSelected = 0
+
+                                        self.tag3CurrentSeleccionList.forEach { _id in
+                                            if id == _id {
+                                                curentSelected += cc
+                                            }
+                                            cc += 1
+                                        }
+
+                                        print("current selected [up] \(curentSelected)")
+
+                                        if curentSelected == 0 { return }
+
+                                        self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected - 1)]
+
+                                    }
+
+                                    return
+                                }
+
+                                if (key == "ArrowDown") {
+
+                                    if let id = self.tag3PreSelctedItemID {
+
+                                        var cc = 0
+                                        var curentSelected = 0
+
+                                        self.tag3CurrentSeleccionList.forEach { _id in
+                                            if id == _id {
+                                                curentSelected += cc
+                                            }
+                                            cc += 1
+                                        }
+
+                                        print("current selected [down] \(curentSelected)")
+
+                                        if (curentSelected + 1) == self.tag3CurrentSeleccionList.count { return }
+
+                                        self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected + 1)]
+
+                                    }
+
+                                    return
+                                }
+
+                                if ignoredKeys.contains(key) { return }
+
+                                if (key == "Enter" || key == "NumpadEnter") {
+
+                                    if let id = self.tag3PreSelctedItemID {
+
+                                        orderManagerType.forEach { type in
+                                            if type.id == id {
+
+                                                if self.tag3SelctedItemID != type.id {
+                                                    /// change name to selected TYPE
+                                                    self._tag3 = type.name
+                                                    self.tag3SelctedItemID = nil
+                                                    self.tag3SelctedItemID = type.id
+                                                    self._tag2 = ""
+                                                }
+
+                                                // Preforme Focus Acctions
+                                                self.tag2.select()
+                                                self.tag2Focus()
+                                            }
+                                        }
+
+                                    }
+
+                                    return
+                                }
+
+                                /// if any other key
+                                self.tag3SelctedItemID = nil
+
+                                self.tag3Focus()
+
+                            })
+                            .onClick({ _, event in
+                                self.tag3Focus()
+                                event.stopPropagation()
+                            })
+
+                        self.tag3ResultsView
+
                     }
-                    
+
                     Div().class(.clear)
-                    
-                    self.tag2
-                        .opacity(0.3)
-                        .disabled(true)
-                        .onBlur({
-                            
-                            Dispatch.asyncAfter(0.3) {
-                                if let id = self.tag2SelctedItemID {
-                                    orderManagerModel.forEach { model in
-                                        if model.id == id {
-                                            self._tag2 = model.name
+
+                    ///`tag2`
+                    Div{
+                        Div{
+                            Label("*").color(.red)
+                                .float(.right)
+                                .fontWeight(.bolder)
+                                .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
+
+                            self.tag2Label
+                        }
+
+                        Div().class(.clear)
+
+                        self.tag2
+                            .opacity(0.3)
+                            .disabled(true)
+                            .onBlur({
+
+                                Dispatch.asyncAfter(0.3) {
+                                    if let id = self.tag2SelctedItemID {
+                                        orderManagerModel.forEach { model in
+                                            if model.id == id {
+                                                self._tag2 = model.name
+                                            }
                                         }
                                     }
                                 }
-                            }
-                            
-                        })
-                        .onKeyUp({ tf, event in
-                            print(event.key)
-                            
-                            let key = event.key
-                            
-                            if (key == "ArrowUp") {
-                                
-                                if let id = self.tag2PreSelctedItemID {
-                                    
-                                    var cc = 0
-                                    var curentSelected = 0
-                                    
-                                    self.tag2CurrentSeleccionList.forEach { _id in
-                                        if id == _id {
-                                            curentSelected += cc
+
+                            })
+                            .onKeyUp({ tf, event in
+                                print(event.key)
+
+                                let key = event.key
+
+                                if (key == "ArrowUp") {
+
+                                    if let id = self.tag2PreSelctedItemID {
+
+                                        var cc = 0
+                                        var curentSelected = 0
+
+                                        self.tag2CurrentSeleccionList.forEach { _id in
+                                            if id == _id {
+                                                curentSelected += cc
+                                            }
+                                            cc += 1
                                         }
-                                        cc += 1
+
+                                        print("current selected [up] \(curentSelected)")
+
+                                        if curentSelected == 0 { return }
+
+                                        self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected - 1)]
+
                                     }
-                                    
-                                    print("current selected [up] \(curentSelected)")
-                                    
-                                    if curentSelected == 0 { return }
-                                    
-                                    self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected - 1)]
-                                    
+
+                                    return
                                 }
-                                
-                                return
-                            }
-                            
-                            if (key == "ArrowDown") {
-                                
-                                if let id = self.tag2PreSelctedItemID {
-                                    
-                                    var cc = 0
-                                    var curentSelected = 0
-                                    
-                                    self.tag2CurrentSeleccionList.forEach { _id in
-                                        if id == _id {
-                                            curentSelected += cc
+
+                                if (key == "ArrowDown") {
+
+                                    if let id = self.tag2PreSelctedItemID {
+
+                                        var cc = 0
+                                        var curentSelected = 0
+
+                                        self.tag2CurrentSeleccionList.forEach { _id in
+                                            if id == _id {
+                                                curentSelected += cc
+                                            }
+                                            cc += 1
                                         }
-                                        cc += 1
+
+                                        print("current selected [down] \(curentSelected)")
+
+                                        if (curentSelected + 1) == self.tag2CurrentSeleccionList.count { return }
+
+                                        self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected + 1)]
+
                                     }
-                                    
-                                    print("current selected [down] \(curentSelected)")
-                                    
-                                    if (curentSelected + 1) == self.tag2CurrentSeleccionList.count { return }
-                                    
-                                    self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected + 1)]
-                                    
+
+                                    return
                                 }
-                                
-                                return
-                            }
-                            
-                            if ignoredKeys.contains(key) { return }
-                            
-                            if (key == "Enter" || key == "NumpadEnter") {
-                                
-                                if let id = self.tag2PreSelctedItemID {
-                                    
-                                    orderManagerModel.forEach { brand in
-                                        if brand.id == id {
-                                            /// change name to selected TYPE
-                                            self._tag2 = brand.name
-                                            //self.tag3SelctedItem = type.name
-                                            self.tag2SelctedItemID = nil
-                                            self.tag2SelctedItemID = brand.id
+
+                                if ignoredKeys.contains(key) { return }
+
+                                if (key == "Enter" || key == "NumpadEnter") {
+
+                                    if let id = self.tag2PreSelctedItemID {
+
+                                        orderManagerModel.forEach { brand in
+                                            if brand.id == id {
+                                                /// change name to selected TYPE
+                                                self._tag2 = brand.name
+                                                //self.tag3SelctedItem = type.name
+                                                self.tag2SelctedItemID = nil
+                                                self.tag2SelctedItemID = brand.id
+                                            }
                                         }
+
+                                        self.tag1ResultsView.hidden(true)
+                                        self.tag3ResultsView.hidden(true)
+                                        self.tag2ResultsView.hidden(true)
+
                                     }
-                                    
-                                    self.tag1ResultsView.hidden(true)
-                                    self.tag3ResultsView.hidden(true)
-                                    self.tag2ResultsView.hidden(true)
-                                    
+
+                                    return
                                 }
-                                
-                                return
-                            }
-                            
-                            /// if any other key
-                            self.tag2SelctedItemID = nil
-                            
-                            self.tag2Focus()
-                            
-                        })
-                        .onClick({ _, event in
-                            
-                            self.selectEquipmentField = "tag2"
-                            self.tag1ResultsView.hidden(true)
-                            self.tag3ResultsView.hidden(true)
-                            self.tag2ResultsView.hidden(false)
-                            
-                            event.stopPropagation()
-                        })
-                    
-                    self.tag2ResultsView
+
+                                /// if any other key
+                                self.tag2SelctedItemID = nil
+
+                                self.tag2Focus()
+
+                            })
+                            .onClick({ _, event in
+
+                                self.selectEquipmentField = "tag2"
+                                self.tag1ResultsView.hidden(true)
+                                self.tag3ResultsView.hidden(true)
+                                self.tag2ResultsView.hidden(false)
+
+                                event.stopPropagation()
+                            })
+
+                        self.tag2ResultsView
+                    }
+
+                    Div().class(.clear)
+
                 }
-                
-                Div().class(.clear)
-                
-            }
-            else {
-                
-                ///`tag1`
-                Div{
-                    
-                    self.tag1Label
-                    
+                else {
+
+                    ///`tag1`
+                    Div{
+
+                        self.tag1Label
+
+                        Div().class(.clear)
+
+                        self.tag1
+
+                    }.hidden(!configServiceTags.tag1)
+
                     Div().class(.clear)
-                    
-                    self.tag1
-                    
-                }.hidden(!configServiceTags.tag1)
-                
-                Div().class(.clear)
-                
-                ///`tag3`
-                Div{
-                    self.tag3Label
-                    
+
+                    ///`tag3`
+                    Div{
+                        self.tag3Label
+
+                        Div().class(.clear)
+
+                        self.tag3
+
+                    }.hidden(!configServiceTags.tag3)
+
                     Div().class(.clear)
-                    
-                    self.tag3
-                    
-                }.hidden(!configServiceTags.tag3)
-                
-                Div().class(.clear)
-                
-                ///`tag2`
-                Div{
-                    self.tag2Label
-                    
+
+                    ///`tag2`
+                    Div{
+                        self.tag2Label
+
+                        Div().class(.clear)
+
+                        self.tag2
+                    }
+                    .hidden(!configServiceTags.tag2)
+
                     Div().class(.clear)
-                    
-                    self.tag2
+
                 }
-                .hidden(!configServiceTags.tag2)
-                
-                Div().class(.clear)
-                
             }
-            
+            .hidden(self.subcategoryFields.$isClassic.map { !$0 })
+
             ///`tag4`
             Div{
-                Label(configServiceTags.tag4Name)
+                Label(serviceFieldLabel(configServiceTags.tag4Name, configServiceTags.tag4Required))
                     .float(.right)
-                    .color(self.$selectEquipmentField.map{ $0 == "tag4" ? .black : .gray })
+                    .color(self.$selectEquipmentField.map{ configServiceTags.tag4Required ? .goldenRod : $0 == "tag4" ? .black : .gray })
                     .fontSize(self.$selectEquipmentField.map{ $0 == "tag4" ? 18.px : 14.px })
 
                 Div().class(.clear)
-                self.tag4
+                self.tag4.placeholder(configServiceTags.tag4Placeholder)
             }.hidden(!configServiceTags.tag4)
             Div().class(.clear)
-            
+
             ///`tag5`
             Div{
-                Label(configServiceTags.tag5Name)
+                Label(serviceFieldLabel(configServiceTags.tag5Name, configServiceTags.tag5Required))
                     .float(.right)
-                    .color(self.$selectEquipmentField.map{ $0 == "tag5" ? .black : .gray })
+                    .color(self.$selectEquipmentField.map{ configServiceTags.tag5Required ? .goldenRod : $0 == "tag5" ? .black : .gray })
                     .fontSize(self.$selectEquipmentField.map{ $0 == "tag5" ? 18.px : 14.px })
 
                 Div().class(.clear)
-                self.tag5
+                self.tag5.placeholder(configServiceTags.tag5Placeholder)
             }.hidden(!configServiceTags.tag5)
             Div().class(.clear)
-            
+
             ///`tag6`
             Div{
-                Label(configServiceTags.tag6Name)
+                Label(serviceFieldLabel(configServiceTags.tag6Name, configServiceTags.tag6Required))
                     .float(.right)
-                    .color(self.$selectEquipmentField.map{ $0 == "tag6" ? .black : .gray })
+                    .color(self.$selectEquipmentField.map{ configServiceTags.tag6Required ? .goldenRod : $0 == "tag6" ? .black : .gray })
                     .fontSize(self.$selectEquipmentField.map{ $0 == "tag6" ? 18.px : 14.px })
 
                 Div().class(.clear)
-                self.tag6
+                self.tag6.placeholder(configServiceTags.tag6Placeholder)
             }.hidden(!configServiceTags.tag6)
+            extraServiceText(configServiceTags.tag7Name, configServiceTags.tag7Placeholder, self.$_tag7, required: configServiceTags.tag7Required).hidden(!configServiceTags.tag7)
+            extraServiceText(configServiceTags.tag8Name, configServiceTags.tag8Placeholder, self.$_tag8, required: configServiceTags.tag8Required).hidden(!configServiceTags.tag8)
+            extraServiceText(configServiceTags.tag9Name, configServiceTags.tag9Placeholder, self.$_tag9, required: configServiceTags.tag9Required).hidden(!configServiceTags.tag9)
+            extraServiceText(configServiceTags.tag10Name, configServiceTags.tag10Placeholder, self.$_tag10, required: configServiceTags.tag10Required).hidden(!configServiceTags.tag10)
+            serviceChoiceField(configServiceTags.selectTag1, self.$_selectTag1)
+            serviceChoiceField(configServiceTags.selectTag2, self.$_selectTag2)
+            serviceChoiceField(configServiceTags.selectTag3, self.$_selectTag3)
+            serviceChoiceField(configServiceTags.selectTag4, self.$_selectTag4)
+            serviceChoiceField(configServiceTags.selectTag5, self.$_selectTag5)
+            serviceChoiceField(configServiceTags.selectTag6, self.$_selectTag6)
+            serviceChoiceField(configServiceTags.selectTag7, self.$_selectTag7)
+            serviceChoiceField(configServiceTags.selectTag8, self.$_selectTag8)
+            serviceChoiceField(configServiceTags.selectTag9, self.$_selectTag9)
+            serviceChoiceField(configServiceTags.selectTag10, self.$_selectTag10)
             Div().class(.clear)
 
             H2("Descripcion de la orden")
                 .color(.lightBlueText)
-            
-            self.descr
-            
+
+            self.descr.placeholder(configServiceTags.tagDescrPlaceholder)
+
             Div().class(.clear)
-            
+
             /// Quick Checks
             Div{
                 /// checkTag1
@@ -967,7 +1051,7 @@ class StartServiceOrderEquipmentView: Div {
                     }
                     .width(70.px)
                     .float(.left)
-                    
+
                     Div(configServiceTags.checkTag1Name)
                     .class( .oneLineText)
                     .custom("width", "calc(100% - 70px)")
@@ -975,7 +1059,7 @@ class StartServiceOrderEquipmentView: Div {
                 }
                 .hidden(!configServiceTags.checkTag1)
                 .class(.oneHalf)
-                
+
                 /// checkTag2
                 Div{
                     Div{
@@ -983,7 +1067,7 @@ class StartServiceOrderEquipmentView: Div {
                     }
                     .width(70.px)
                     .float(.left)
-                    
+
                     Div(configServiceTags.checkTag2Name)
                     .class(.oneLineText)
                     .custom("width", "calc(100% - 70px)")
@@ -992,7 +1076,7 @@ class StartServiceOrderEquipmentView: Div {
                 }
                 .hidden(!configServiceTags.checkTag2)
                 .class(.oneHalf)
-                
+
                 /// checkTag3
                 Div{
                     Div{
@@ -1008,7 +1092,7 @@ class StartServiceOrderEquipmentView: Div {
                 }
                 .hidden(!configServiceTags.checkTag3)
                 .class(.oneHalf)
-                
+
                 /// checkTag4
                 Div{
                     Div{
@@ -1016,7 +1100,7 @@ class StartServiceOrderEquipmentView: Div {
                     }
                     .width(70.px)
                     .float(.left)
-                    
+
                     Div(configServiceTags.checkTag4Name)
                     .class(.oneLineText)
                     .custom("width", "calc(100% - 70px)")
@@ -1025,7 +1109,7 @@ class StartServiceOrderEquipmentView: Div {
                 }
                 .hidden(!configServiceTags.checkTag4)
                 .class(.oneHalf)
-                
+
                 /// checkTag5
                 Div{
                     Div{
@@ -1041,7 +1125,7 @@ class StartServiceOrderEquipmentView: Div {
                 }
                 .hidden(!configServiceTags.checkTag5)
                 .class(.oneHalf)
-                
+
                 /// checkTag6
                 Div{
                     Div{
@@ -1117,33 +1201,13 @@ class StartServiceOrderEquipmentView: Div {
                 }
                 .hidden(!configServiceTags.checkTag10)
                 .class(.oneHalf)
-                
+
             }
-            
+
             Div().class(.clear)
-            
-            Div{
-                Div(self.$equipment.map{ ($0 == nil) ? "Agregar" : "Guardar Cambios"})
-                    .onClick {
-                        self.addEquipment()
-                    }
-                    .class(.uibtnLargeOrange)
-            }
-            .align(.right)
-            
         }
-        .custom("left", "calc(50% - 250px)")
-        .custom("top", "calc(50% - 350px)")
-        .borderRadius(all: 24.px)
-        .backgroundColor(.white)
-        .position(.absolute)
-        .padding(all: 12.px)
-        .overflow(.auto)
-        .height(650.px)
-        .width(500.px)
-        
     }
-    
+
     override func buildUI() {
         height(100.percent)
         position(.absolute)
@@ -1686,25 +1750,74 @@ class StartServiceOrderEquipmentView: Div {
         }
     }
     
+    private func resetAdditionalEquipmentOptions() {
+        _idTag2 = ""
+        _tag4 = ""
+        _tag5 = ""
+        _tag6 = ""
+        _tag7 = ""
+        _tag8 = ""
+        _tag9 = ""
+        _tag10 = ""
+        _selectTag1 = ""
+        _selectTag2 = ""
+        _selectTag3 = ""
+        _selectTag4 = ""
+        _selectTag5 = ""
+        _selectTag6 = ""
+        _selectTag7 = ""
+        _selectTag8 = ""
+        _selectTag9 = ""
+        _selectTag10 = ""
+        _checkTag1 = false
+        _checkTag2 = false
+        _checkTag3 = false
+        _checkTag4 = false
+        _checkTag5 = false
+        _checkTag6 = false
+        _checkTag7 = false
+        _checkTag8 = false
+        _checkTag9 = false
+        _checkTag10 = false
+    }
+
     func addEquipment(){
+
+        guard subcategoryFields.validateSelection() else { return }
+
         
         if _descr.isEmpty {
             showError(.requiredField, .requierdValid("Description"))
             return
         }
         
-        callback(.init(
+        let item = EquipmentObject(
             type: .equipment,
             relId: nil,
+            systemSubcategory: subcategoryFields.selected?.rawValue ?? "other",
             refid: refid,
             IDTag1: _idTag1,
             IDTag2: _idTag2,
-            tag1: _tag1,
-            tag2: _tag2,
-            tag3: _tag3,
+            tag1: subcategoryFields.selected == nil ? _tag1 : subcategoryFields.submittedBrand,
+            tag2: subcategoryFields.selected == nil ? _tag2 : subcategoryFields.model,
+            tag3: subcategoryFields.selected?.description ?? _tag3,
             tag4: _tag4,
             tag5: _tag5,
             tag6: _tag6,
+            tag7: _tag7,
+            tag8: _tag8,
+            tag9: _tag9,
+            tag10: _tag10,
+            selectTag1: _selectTag1,
+            selectTag2: _selectTag2,
+            selectTag3: _selectTag3,
+            selectTag4: _selectTag4,
+            selectTag5: _selectTag5,
+            selectTag6: _selectTag6,
+            selectTag7: _selectTag7,
+            selectTag8: _selectTag8,
+            selectTag9: _selectTag9,
+            selectTag10: _selectTag10,
             tagCheck1: _checkTag1,
             tagCheck2: _checkTag2,
             tagCheck3: _checkTag3,
@@ -1716,7 +1829,9 @@ class StartServiceOrderEquipmentView: Div {
             tagCheck9: _checkTag9,
             tagCheck10: _checkTag10,
             tagDescr: _descr
-        ))
+        )
+        guard validateServiceEquipment(item) else { return }
+        callback(item)
         
         self.remove()
     }
@@ -1734,6 +1849,20 @@ class StartServiceOrderEquipmentView: Div {
         $_tag4.removeAllListeners()
         $_tag5.removeAllListeners()
         $_tag6.removeAllListeners()
+        $_tag7.removeAllListeners()
+        $_tag8.removeAllListeners()
+        $_tag9.removeAllListeners()
+        $_tag10.removeAllListeners()
+        $_selectTag1.removeAllListeners()
+        $_selectTag2.removeAllListeners()
+        $_selectTag3.removeAllListeners()
+        $_selectTag4.removeAllListeners()
+        $_selectTag5.removeAllListeners()
+        $_selectTag6.removeAllListeners()
+        $_selectTag7.removeAllListeners()
+        $_selectTag8.removeAllListeners()
+        $_selectTag9.removeAllListeners()
+        $_selectTag10.removeAllListeners()
         $_descr.removeAllListeners()
         $_checkTag1.removeAllListeners()
         $_checkTag2.removeAllListeners()
@@ -1756,5 +1885,353 @@ class StartServiceOrderEquipmentView: Div {
         $tag2isDisabeld.removeAllListeners()
         $tag2PreSelctedItemID.removeAllListeners()
         $tag2SelctedItemID.removeAllListeners()
+    }
+}
+
+/// The subcategory supplies Tipo and can also supply a fixed Marca.
+final class ServiceOrderSubcategoryFields: Div {
+
+    nonisolated override class var name: String { "div" }
+
+    private let initialSubcategory: String
+    private var subcategories: [any SystemSubcategory] = []
+
+    @State var isClassic = false
+    @State private var showsManagedFields = false
+    @State private var brandIsFixed = false
+    @State private var brand = ""
+    @State var model = ""
+
+    private(set) var selected: (any SystemSubcategory)?
+    var submittedBrand: String { selected?.tag1 ?? brand }
+
+    private let statusLabel = Div("No se pudieron cargar las subcategorías. Recarga la página.").hidden(true)
+    @State private var hasChoices = false
+    private var records: [String: CustComponents.SystemSubcategoryRecord] = [:]
+    @State var selectedKey = ""
+    private let pickerOnly: Bool
+    var onSelectionChange: (() -> Void)?
+    func tags(for key: String) -> ConfigServiceTags? {
+        guard !isClassic, !key.isEmpty, let record = records[key], record.active else { return nil }
+        return record.tags
+    }
+    @State private var selectedLabel = "Selecciona una subcategoría"
+    @State private var brandRequired = false
+    @State private var brandLabel = "Marca"
+    @State private var modelRequired = false
+    @State private var modelLabel = "Modelo"
+    @State private var brandPlaceholder = ""
+    @State private var modelPlaceholder = ""
+
+    init(initialEquipment: EquipmentObject?, pickerOnly: Bool = false) {
+        self.pickerOnly = pickerOnly
+        initialSubcategory = initialEquipment?.systemSubcategory ?? ""
+        super.init()
+        brand = initialEquipment?.tag1 ?? ""
+        model = initialEquipment?.tag2 ?? ""
+        if pickerOnly {
+            $brand.listen { [weak self] _ in self?.model = "" }
+        }
+    }
+
+    required convenience init() {
+        self.init(initialEquipment: nil)
+    }
+
+    @DOM override var body: DOM.Content {
+        statusLabel
+
+        Div {
+            Div {
+                Label("Subcategoría")
+            }
+
+            Button {
+                Span {
+                    Img()
+                        .src(self.$selectedKey.map { [weak self] _ in
+                            guard let item = self?.selected else { return "/skyline/media/dropDown.png" }
+                            return "/skyline/SystemSubcategoryIcons/\(item.icon)"
+                        })
+                        .attribute("alt", "")
+                        .width(36.px)
+                        .height(36.px)
+                        .custom("object-fit", "contain")
+                        .custom("filter", "brightness(0) invert(1)")
+                        .hidden(self.$selectedKey.map { $0.isEmpty })
+                    Span(self.$selectedLabel)
+                        .custom("white-space", "normal")
+                        .custom("overflow-wrap", "anywhere")
+                }
+                .display(.flex)
+                .alignItems(.center)
+                .justifyContent(.center)
+                .custom("gap", "12px")
+            }
+                .attribute("type", "button")
+                .class(.uibtnLarge)
+                .width(100.percent)
+                .custom("box-sizing", "border-box")
+                .hidden(self.$hasChoices.map { !$0 })
+                .onClick { [weak self] in self?.openSubcategoryPicker() }
+
+            Div("No hay subcategorías activas.")
+                .hidden(self.$hasChoices)
+
+            if !self.pickerOnly {
+                Div {
+                    Label(self.$brandLabel)
+                        .color(self.$brandRequired.map { $0 ? .goldenRod : .black })
+                    InputText(self.$brand)
+                        .placeholder(self.$brandPlaceholder)
+                        .class(.textFiledBlackDark)
+                        .width(100.percent)
+                        .readonly(self.$brandIsFixed)
+
+                    Label(self.$modelLabel)
+                        .color(self.$modelRequired.map { $0 ? .goldenRod : .black })
+                    InputText(self.$model)
+                        .placeholder(self.$modelPlaceholder)
+                        .class(.textFiledBlackDark)
+                        .width(100.percent)
+                }
+                .hidden(self.$selectedKey.map { $0.isEmpty })
+            }
+        }
+        .hidden(self.$showsManagedFields.map { !$0 })
+    }
+
+    override func didAddToDOM() {
+        super.didAddToDOM()
+
+        let key = selectedKey.isEmpty ? initialSubcategory : selectedKey
+        
+        guard let settings = CatchControler.shared.serviceOrderSettings else {
+            statusLabel.hidden(false)
+            isClassic = false
+            showsManagedFields = false
+            selected = nil
+            return
+        }
+
+        statusLabel.hidden(true)
+
+        isClassic = settings.systemCategories == .classic
+        
+        showsManagedFields = !isClassic
+        
+        records = settings.subcategoryConfigs
+        
+        subcategories = settings.systemCategories.subcategories.filter {
+            settings.subcategoryConfigs[$0.rawValue]?.active == true
+        }
+
+        hasChoices = !subcategories.isEmpty
+        
+        if isClassic || !subcategories.contains(where: { $0.rawValue == key }) {
+            if brandIsFixed { brand = "" }
+            brandIsFixed = false
+            selected = nil
+            if !selectedKey.isEmpty {
+                onSelectionChange?()
+                selectedKey = ""
+            }
+            selectedLabel = "Selecciona una subcategoría"
+            if showsManagedFields { openSubcategoryPicker() }
+        } else {
+            select(key)
+        }
+    }
+
+    private func openSubcategoryPicker() {
+
+        guard !subcategories.isEmpty else { return }
+
+        let picker = ServiceOrderSubcategoryPicker(
+            subcategories: subcategories
+        ) { [weak self] key in
+            self?.select(key)
+        }
+        addToDom(picker, presentation: .glass)
+    }
+
+    private func select(_ key: String) {
+        let previous = selected
+        guard let record = records[key], let item = subcategories.first(where: { $0.rawValue == key }) else { return }
+        selected = item
+        selectedLabel = item.description
+        brandRequired = record.tags.tag1Required
+        brandLabel = serviceFieldLabel(record.tags.tag1Name, record.tags.tag1Required)
+        modelRequired = record.tags.tag2Required
+        modelLabel = serviceFieldLabel(record.tags.tag2Name, record.tags.tag2Required)
+        brandPlaceholder = record.tags.tag1Placeholder
+        modelPlaceholder = record.tags.tag2Placeholder
+        if pickerOnly && previous?.rawValue != key {
+            brand = ""
+            model = ""
+        }
+        brandIsFixed = selected?.tag1 != nil
+        if let fixedBrand = selected?.tag1 {
+            brand = fixedBrand
+        } else if previous?.tag1 != nil {
+            brand = ""
+        }
+        if !pickerOnly, let previous, previous.rawValue != key {
+            model = ""
+        }
+        if selectedKey != key {
+            onSelectionChange?()
+            selectedKey = key
+        }
+    }
+
+    private weak var brandInput: InputText?
+    private weak var modelInput: InputText?
+
+    func focusBrandOrModel() {
+        let input = brandIsFixed ? modelInput : brandInput
+        input?.focus(preventScroll: false)
+    }
+
+    private func catalogList(_ names: [String], in list: DataList) {
+        list.innerHTML = ""
+        var seen = Set<String>()
+        for name in names where seen.insert(name).inserted {
+            list.appendChild(Option(name).value(name))
+        }
+    }
+
+    private func matchingModels() -> [String] {
+        guard let type = selected?.description, !type.isEmpty else { return [] }
+        let key = submittedBrand.purgeSpaces.pseudo
+        guard !key.isEmpty else { return [] }
+        let brands = Set(orderManagerBrand.filter { $0.name.purgeSpaces.pseudo == key }.map { $0.id })
+        let typeKey = type.purgeSpaces.pseudo
+        let types = Set(orderManagerType.filter {
+            brands.contains($0.custOrderManagerBrand) && $0.name.purgeSpaces.pseudo == typeKey
+        }.map { $0.id })
+        return orderManagerModel.filter {
+            brands.contains($0.custOrderBrandManager) && types.contains($0.custOrderTypeManager)
+        }.map { $0.name }
+    }
+
+    private func addCatalogBrand() {
+        let view = AddOrderManagerBrand(term: submittedBrand) { [weak self] item in
+            orderManagerBrand.append(item)
+            guard let self else { return }
+            if !self.brandIsFixed { self.brand = item.name }
+            Web.Dispatch.async { [weak self] in self?.modelInput?.focus() }
+        }
+        if brandIsFixed { view.termInput.readonly(true) }
+        addToDom(view)
+        view.termInput.select()
+    }
+
+    private func addCatalogModel() {
+        guard let typeName = selected?.description, !typeName.isEmpty else { return }
+        let key = submittedBrand.purgeSpaces.pseudo
+        guard let item = orderManagerBrand.first(where: { $0.name.purgeSpaces.pseudo == key }) else {
+            showError(.generalError, "Primero agregue la marca al catálogo.")
+            if brandIsFixed {
+                addCatalogBrand()
+            } else {
+                brandInput?.focus()
+            }
+            return
+        }
+        let type = orderManagerType.first {
+            $0.custOrderManagerBrand == item.id && $0.name.purgeSpaces.pseudo == typeName.purgeSpaces.pseudo
+        }
+        let view = AddOrderManagerModel(
+            term: model, typeId: type?.id, typeName: typeName,
+            brandId: item.id, brandName: item.name
+        ) { [weak self] item in
+            orderManagerModel.append(item)
+            self?.model = item.name
+        }
+        addToDom(view)
+        view.termInput.select()
+    }
+
+    func brandField(_ tags: ConfigServiceTags) -> Div {
+        let listID = UUID().uuidString
+        let list = DataList().id(Id(stringLiteral: listID))
+        let input = InputText(self.$brand)
+            .placeholder(tags.tag1Placeholder)
+            .class(.textFiledBlackDark)
+            .width(95.percent)
+            .readonly(self.$brandIsFixed)
+        brandInput = input
+        input.attribute("data-equipment-brand", "true")
+        if brandIsFixed {
+            input.attribute("tabindex", "-1")
+        } else if tags.selectBrandModelMode == .selector {
+            input.attribute("data-equipment-list", listID).autocomplete(.off)
+                .onFocus { [weak self] in
+                    self?.catalogList(orderManagerBrand.map { $0.name }, in: list)
+                }
+        }
+        return Div {
+            Label(serviceFieldLabel(tags.tag1Name, tags.tag1Required)).color(tags.tag1Required ? .goldenRod : .gray)
+            input
+            list
+            Button("+ Agregar")
+                .attribute("type", "button")
+                .id(Id(stringLiteral: listID + "-add"))
+                .hidden(true)
+                .onClick { [weak self] in self?.addCatalogBrand() }
+        }.hidden(!tags.tag1 && !brandIsFixed)
+    }
+
+    func modelField(_ tags: ConfigServiceTags) -> Div {
+        let listID = UUID().uuidString
+        let list = DataList().id(Id(stringLiteral: listID))
+        let hasType = !(selected?.description.isEmpty ?? true)
+        let input = InputText(self.$model)
+            .placeholder(tags.tag2Placeholder)
+            .class(.textFiledBlackDark)
+            .width(95.percent)
+        modelInput = input
+        input.attribute("data-equipment-model", "true")
+        if tags.tag1 || brandIsFixed {
+            input.disabled($brand.map { !hasType || $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+        }
+        if tags.selectBrandModelMode == .selector {
+            input.attribute("data-equipment-list", listID).autocomplete(.off)
+                .onFocus { [weak self] in
+                    guard let self else { return }
+                    self.catalogList(self.matchingModels(), in: list)
+                }
+        }
+        return Div {
+            Label(serviceFieldLabel(tags.tag2Name, tags.tag2Required)).color(tags.tag2Required ? .goldenRod : .white)
+            input
+            list
+            Button("+ Agregar")
+                .attribute("type", "button")
+                .id(Id(stringLiteral: listID + "-add"))
+                .hidden(true)
+                .onClick { [weak self] in self?.addCatalogModel() }
+        }.marginTop(4.px)
+    }
+
+    func validateSelection() -> Bool {
+        guard CatchControler.shared.serviceOrderSettings != nil else {
+            showError(.generalError, "No se ha cargado la configuración de subcategorías.")
+            return false
+        }
+        guard isClassic || selected != nil else {
+            showError(.requiredField, .requierdValid("Subcategoría"))
+            return false
+        }
+        return true
+    }
+
+    static func recordedSubcategory(key: String, type: String) -> (any SystemSubcategory)? {
+        // A backfilled Other key can belong to historical equipment with a custom type.
+        guard !key.isEmpty, key != "other" || type == "Otro" else { return nil }
+        let matches = SystemCategories.allCases.flatMap { $0.subcategories }.filter { $0.rawValue == key }
+        if matches.count == 1 { return matches.first }
+        return matches.first { $0.description == type }
     }
 }

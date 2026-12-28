@@ -85,10 +85,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
         // letter, halfLetter, miniprinter, pdf
         @State var orderDocumentListener: String
 
-        // CustStorePrintDocumentImage
-        //  none, pinpattern, location
-        @State var orderImageListener:  String
-        
         // Int
         @State var orderLineBreak:  String
         
@@ -243,10 +239,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
             // letter, halfLetter, miniprinter, pdf
             self.orderDocumentListener = ""
 
-            // CustStorePrintDocumentImage
-            //  none, pinpattern, location
-            self.orderImageListener = ""
-            
             // Int
             self.orderLineBreak = config.print.lineBreak.toString
             
@@ -489,16 +481,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
 
         // CustStorePrintButtonOptions
         lazy var orderDocumentSelect = Select(self.$orderDocumentListener)
-        .body{
-            Option("Seleccione Opcion")
-                .value("")
-        }
-        .custom("width","calc(100% - 24px)")
-        .class(.textFiledBlackDark)
-        .height(31.px)
-
-        // CustStorePrintDocumentImage
-        lazy var orderImageSelect = Select(self.$orderImageListener)
         .body{
             Option("Seleccione Opcion")
                 .value("")
@@ -1260,22 +1242,8 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
                                                 self.orderLineBreakField
 
                                             }
-                                            .width(50.percent)
+                                            .width(100.percent)
                                             .align(.left)
-                                            .float(.left)
-
-                                            Div{
-
-                                                Div("Opcion de Impresion")
-                                                .class(.oneLineText)
-                                                
-                                                Div().clear(.both).height(3.px)
-
-                                                self.orderImageSelect
-                                                
-                                            }
-                                            .width(50.percent)
-                                            .float(.left)
 
                                             Div().clear(.both)
 
@@ -1928,13 +1896,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
                 )
             }
   
-            CustStorePrintDocumentImage.allCases.forEach { item in
-                orderImageSelect.appendChild(
-                    Option(item.description)
-                    .value(item.rawValue)
-                )
-            }
-
             CustStorePrintButtonOptions.allCases.forEach { item in
                 orderDocumentSelect.appendChild(
                     Option(item.description)
@@ -1998,8 +1959,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
             self.statusListener = store?.status.rawValue ?? GeneralStatus.active.rawValue
             self.orderButtonListener = config.print.button.rawValue
             self.orderDocumentListener = config.print.document.rawValue
-            self.orderImageListener = config.print.image.rawValue
-            self.orderImageListener = config.print.image.rawValue
             self.posButtonListener = config.printPdv.button.rawValue
             self.posDocumentListener = config.printPdv.document.rawValue
             self.posImageListener = config.printPdv.image.rawValue
@@ -2206,7 +2165,7 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
             var document: CustStorePrintButtonOptions = .letter
 
             /// none, pinpattern, location
-            var image: CustStorePrintDocumentImage = .none
+            let image = config.print.image // Preserve the existing store payload for older clients.
             
             var lineBreak: Int = 0 
 
@@ -2238,12 +2197,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
                     return
                 }
                 document = orderDocument
-
-                guard let orderImage = CustStorePrintDocumentImage(rawValue: orderImageListener) else {
-                    showError(.requiredField, "Image de impresion (orden)")
-                    return
-                }
-                image = orderImage
 
                 guard let orderLineBreakValue = Int(orderLineBreak) else {
                     showError(.requiredField, "Salto de impresion (orden)")
@@ -2669,7 +2622,6 @@ extension ToolsView.SystemSettings.UserStoreConfiguration {
             $statusListener.removeAllListeners()
             $orderButtonListener.removeAllListeners()
             $orderDocumentListener.removeAllListeners()
-            $orderImageListener.removeAllListeners()
             $orderLineBreak.removeAllListeners()
             $posButtonListener.removeAllListeners()
             $posDocumentListener.removeAllListeners()

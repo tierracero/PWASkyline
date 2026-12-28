@@ -17,6 +17,7 @@ class ConfirmProductView: Div {
     let accountId: UUID?
     
     let costType: CustAcctCostTypes
+    private let usePublicPrice: Bool
 
     let authorizationContext: CustComponents.ChangePriceAuthorizationContext
     
@@ -52,6 +53,7 @@ class ConfirmProductView: Div {
     init(
         accountId: UUID?,
         costType: CustAcctCostTypes,
+        usePublicPrice: Bool = false,
         authorizationContext: CustComponents.ChangePriceAuthorizationContext,
         pocid: UUID,
         selectedInventoryIDs: [UUID],
@@ -75,7 +77,8 @@ class ConfirmProductView: Div {
         ) -> ())
     ) {
         self.accountId = accountId
-        self.costType = costType
+        self.usePublicPrice = usePublicPrice
+        self.costType = usePublicPrice ? .cost_a : costType
         self.authorizationContext = authorizationContext
         self.pocid = pocid
         self.selectedInventoryIDs = selectedInventoryIDs
@@ -324,7 +327,7 @@ class ConfirmProductView: Div {
                 
                 // Cost
                 Div{
-                    Label("Costo")
+                    Label("Precio")
                     Div{ 
                         
                         InputText(self.$price)
@@ -641,8 +644,10 @@ class ConfirmProductView: Div {
         
         $storeIdSelectListener.listen {
             
-            if $0 == "concession" {
+            if self.isWarenty {
                 self.cost = 0
+            } else if $0 == "concession" {
+                self.cost = self.usePublicPrice ? (self.poc?.pricea ?? 0) : 0
             }
             else {
                 switch self.costType {

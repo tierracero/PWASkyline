@@ -36,11 +36,10 @@ extension CustSOCComponents {
     private static var latestSOCRefresh: UUID?
 
     static func refreshSOCLists() {
-        let session = custCatchID
         let refresh = UUID()
         latestSOCRefresh = refresh
         API.custAPIV1.sincCustConfig { response in
-            guard session == custCatchID, refresh == latestSOCRefresh else { return }
+            guard refresh == latestSOCRefresh else { return }
             guard let response, response.status == .ok, let config = response.data else {
                 showError(.generalError, "No se pudo actualizar la lista de servicios.")
                 return

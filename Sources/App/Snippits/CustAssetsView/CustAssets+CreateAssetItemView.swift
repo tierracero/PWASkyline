@@ -43,7 +43,6 @@ extension CustAssetsView {
         let onSubSectionCreated: (CustCommercialAssetsSubSection) -> Void
 
         var uploadFileControler: [UUID:ImageGeneralView]  = [:]
-        private let mediaSessionID = custCatchID
         private var mediaSources: [UUID: File] = [:]
         private var mediaRequests: [UUID: XMLHttpRequest] = [:]
         private var failedMedia: Set<UUID> = []
@@ -91,7 +90,6 @@ extension CustAssetsView {
         @State private var comment = ""
 
         private var serialScannerEventId: UUID?
-        private var serialScannerSessionId: UUID?
         private var isRequestingSerialScanner = false
         
         @State private var serviceCard = ""
@@ -405,8 +403,7 @@ extension CustAssetsView {
                 switch event {
                 case .requestMobileScannerComplete:
                     guard let payload = self.ws.requestMobileScannerComplete($0),
-                          self.serialScannerEventId == payload.eventid,
-                          self.serialScannerSessionId == custCatchID else {
+                          self.serialScannerEventId == payload.eventid else {
                         return
                     }
 
@@ -667,9 +664,7 @@ extension CustAssetsView {
             guard isInDOM, !isRequestingSerialScanner else { return }
 
             let eventId = UUID()
-            let sessionId = custCatchID
             serialScannerEventId = eventId
-            serialScannerSessionId = sessionId
             isRequestingSerialScanner = true
 
             API.custAPIV1.requestMobileCamara(
@@ -683,11 +678,6 @@ extension CustAssetsView {
                 guard let self, self.isInDOM, self.serialScannerEventId == eventId else { return }
 
                 self.isRequestingSerialScanner = false
-                guard custCatchID == sessionId else {
-                    self.resetSerialScanner()
-                    return
-                }
-
                 guard let response else {
                     self.resetSerialScanner()
                     showError(.comunicationError, .serverConextionError)
@@ -706,7 +696,6 @@ extension CustAssetsView {
 
         private func resetSerialScanner() {
             serialScannerEventId = nil
-            serialScannerSessionId = nil
             isRequestingSerialScanner = false
         }
 
@@ -823,7 +812,7 @@ extension CustAssetsView {
         }
 
         private func uploadMedia(_ file: File, at position: Int? = nil) {
-            guard isInDOM, mediaSessionID == custCatchID else { return }
+            guard isInDOM else { return }
             let fileSize = file.size / 1000 / 1000
 
             if (file.type.contains("video") || file.type.contains("image")), fileSize > 30 {
@@ -864,7 +853,7 @@ extension CustAssetsView {
             mediaGrid.appendChild(view)
             // Shared image views may also finish from WebSocket before the HTTP reply.
             view.$image.listen { [weak self, weak view] _ in
-                guard let self, let view, self.mediaSessionID == custCatchID, view.isLoaded, view.file != nil else { return }
+                guard let self, let view, view.isLoaded, view.file != nil else { return }
                 self.clearMediaRetry(id)
             }
             let xhr = XMLHttpRequest()
@@ -873,7 +862,7 @@ extension CustAssetsView {
             xhr.onTimeout { [weak self] in self?.failMedia(id, message: "El archivo tardó demasiado en subir.") }
             xhr.onAbort { [weak self] in self?.failMedia(id, message: "Carga cancelada.") }
             xhr.onLoadEnd { [weak self, weak xhr, weak view] in
-                guard let self, let xhr, let view, self.isInDOM, self.mediaSessionID == custCatchID,
+                guard let self, let xhr, let view, self.isInDOM,
                       self.uploadFileControler[id] === view, self.mediaRequests[id] === xhr else { return }
                 self.mediaRequests[id] = nil
                 if view.isLoaded, view.file != nil { self.clearMediaRetry(id); return }
@@ -916,7 +905,7 @@ extension CustAssetsView {
                 )
             ) { [weak self, weak xhr, weak view] event in
                 let progressEvent = ProgressEvent(event.jsEvent)
-                guard let self, let xhr, let view, self.isInDOM, self.mediaSessionID == custCatchID, self.mediaRequests[id] === xhr,
+                guard let self, let xhr, let view, self.isInDOM, self.mediaRequests[id] === xhr,
                       progressEvent.total > 0 else { return }
 
                 view.loadPercent = "\(((Double(progressEvent.loaded) / Double(progressEvent.total)) * 100).toInt)%"
@@ -977,7 +966,7 @@ extension CustAssetsView {
         }
 
         private func failMedia(_ id: UUID, message: String) {
-            guard isInDOM, mediaSessionID == custCatchID, let view = uploadFileControler[id] else { return }
+            guard isInDOM, let view = uploadFileControler[id] else { return }
             if view.isLoaded, view.file != nil { clearMediaRetry(id); return }
             failedMedia.insert(id)
             mediaChecks[id] = nil
@@ -989,7 +978,7 @@ extension CustAssetsView {
         }
 
         private func retryMedia() {
-            guard isInDOM, mediaSessionID == custCatchID else { return }
+            guard isInDOM else { return }
             let failed = imageOrder.filter { failedMedia.contains($0) }
             for id in failed {
                 guard let view = uploadFileControler[id] else { continue }
@@ -1010,10 +999,10 @@ extension CustAssetsView {
             let checkID = generation ?? UUID()
             mediaChecks[id] = checkID
             Dispatch.asyncAfter(7) { [weak self] in
-                guard let self, self.isInDOM, self.mediaSessionID == custCatchID, self.mediaChecks[id] == checkID,
+                guard let self, self.isInDOM, self.mediaChecks[id] == checkID,
                       let view = self.uploadFileControler[id], !view.isLoaded else { return }
                 API.custAPIV1.asyncCheckUploadStatus(type: .upload, eventid: id) { [weak self, weak view] response in
-                    guard let self, let view, self.isInDOM, self.mediaSessionID == custCatchID, self.uploadFileControler[id] === view,
+                    guard let self, let view, self.isInDOM, self.uploadFileControler[id] === view,
                           self.mediaChecks[id] == checkID, !view.isLoaded else { return }
                     guard let response, response.status == .ok, let state = response.data else {
                         self.failMedia(id, message: "No se pudo verificar el procesamiento. Puede reintentar la consulta.")

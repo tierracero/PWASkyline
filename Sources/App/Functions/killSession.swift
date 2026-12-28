@@ -10,6 +10,7 @@ import Web
 
 public func killSession(){
 
+    CatchControler.shared.clearServiceOrderSettings()
     CatchControler.shared.clearTaskAlerts()
     CatchControler.shared.clearFavoriteVendors()
     

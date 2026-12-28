@@ -107,12 +107,14 @@ class StartServiceOrder: Div {
     
     @State var pinOfDevice: String = ""
 
+    // MARK: pinOfDeviceField
     lazy var pinOfDeviceField = InputText(self.$pinOfDevice)
         .autocomplete(.off)
         .placeholder("PIN de telefono")
         .class(.textFiledBlackDark)
         .custom("width", "calc(100% - 20px)")
 
+    // MARK: pinPatternSelect
     lazy var pinPatternSelect = Select{
 
         Option("Codigo 3 x 3")
@@ -130,6 +132,7 @@ class StartServiceOrder: Div {
         _ = JSObject.global.loadImageCanvas!("/skyline/media/\(select.text)")
     }
 
+    // MARK: firstName
     lazy var firstName = InputText(self.$_firstName)
         .autocomplete(.off)
         .placeholder("Primer Nombre")
@@ -137,24 +140,28 @@ class StartServiceOrder: Div {
         .width(100.percent)
         
     
+    // MARK: secondName
     lazy var secondName = InputText(self.$_secondLastName)
         .autocomplete(.off)
         .placeholder("Segundo Nombre")
         .class(.textFiledBlackDark)
         .width(100.percent)
         
+    // MARK: lastName
     lazy var lastName = InputText(self.$_lastName)
         .autocomplete(.off)
         .placeholder("Primer Apellido")
         .class(.textFiledBlackDark)
         .width(100.percent)
     
+    // MARK: secondLastName
     lazy var secondLastName = InputText(self.$_secondLastName)
         .autocomplete(.off)
         .placeholder("Segundo Apellido")
         .class(.textFiledBlackDark)
         .width(100.percent)
     
+    // MARK: mobile
     lazy var mobile = InputText(self.$_mobile)
         .disabled(self.$acctType.map{ $0 == .personal })
         .width(100.percent)
@@ -162,30 +169,35 @@ class StartServiceOrder: Div {
         .placeholder("Celular")
         .autocomplete(.off)
     
+    // MARK: email
     lazy var email = InputText(self.$_email)
         .autocomplete(.off)
         .placeholder("Correo Electronico")
         .class(.textFiledBlackDark)
         .width(100.percent)
     
+    // MARK: street
     lazy var street = InputText(self.$_street)
         .autocomplete(.off)
         .placeholder(.streetNumber)
         .class(.textFiledBlackDark)
         .width(100.percent)
     
+    // MARK: streetResultField
     lazy var streetResultField = InputText(self.$_street)
         .class(.textFiledBlackDark)
         .placeholder(.streetNumber)
         .width(100.percent)
         .autocomplete(.off)
     
+    // MARK: colony
     lazy var colony = InputText(self.$_colony)
         .autocomplete(.off)
         .placeholder(.colony)
         .class(.textFiledBlackDark)
         .width(100.percent)
     
+    // MARK: colonyResultSelect
     lazy var colonyResultSelect = Select(self.$_colony)
         .class(.textFiledBlackDark)
         .width(100.percent)
@@ -195,12 +207,14 @@ class StartServiceOrder: Div {
                 .value("")
         }
     
+    // MARK: city
     lazy var city = InputText(self.$_city)
         .class(.textFiledBlackDark)
         .width(100.percent)
         .autocomplete(.off)
         .placeholder(.city)
     
+    // MARK: cityResultField
     lazy var cityResultField = InputText(self.$_city)
         .class(.textFiledBlackDark)
         .width(100.percent)
@@ -210,12 +224,14 @@ class StartServiceOrder: Div {
         .cursor(.default)
         .disabled(true)
     
+    // MARK: state
     lazy var state = InputText(self.$_state)
         .class(.textFiledBlackDark)
         .width(100.percent)
         .placeholder(.state)
         .autocomplete(.off)
     
+    // MARK: stateResultField
     lazy var stateResultField = InputText(self.$_state)
         .class(.textFiledBlackDark)
         .placeholder(.state)
@@ -225,12 +241,14 @@ class StartServiceOrder: Div {
         .cursor(.default)
         .disabled(true)
     
+    // MARK: country
     lazy var country = InputText(self.$_country)
         .class(.textFiledBlackDark)
         .placeholder(.country)
         .autocomplete(.off)
         .width(100.percent)
     
+    // MARK: countryResultField
     lazy var countryResultField = InputText(self.$_country)
         .class(.textFiledBlackDark)
         .placeholder(.country)
@@ -240,6 +258,7 @@ class StartServiceOrder: Div {
         .cursor(.default)
         .disabled(true)
     
+    // MARK: zip
     lazy var zip = InputText(self.$_zip)
         .placeholder("Codigo Postal")
         .class(.textFiledBlackDark)
@@ -260,6 +279,7 @@ class StartServiceOrder: Div {
             self.searchPostalCode()
         }
     
+    // MARK: zipSearchField
     lazy var zipSearchField = InputText(self.$searchZipCodeString)
         .placeholder("Codigo Postal")
         .class(.textFiledBlackDark)
@@ -280,6 +300,7 @@ class StartServiceOrder: Div {
             self.searchPostalCode()
         }
     
+    // MARK: zipResultField
     lazy var zipResultField = InputText(self.$_zip)
         .custom("width", "calc(100% - 18px)")
         .placeholder("Codigo Postal")
@@ -289,18 +310,21 @@ class StartServiceOrder: Div {
         .cursor(.default)
         .disabled(true)
     
+    // MARK: contacto1
     lazy var contacto1 = InputText(self.$_contacto1)
         .autocomplete(.off)
         .placeholder("Nombre Contacto")
         .class(.textFiledBlackDark)
         .custom("width", "calc(100% - 10px)")
     
+    // MARK: contacto2
     lazy var contacto2 = InputText(self.$_contacto2)
         .autocomplete(.off)
                 .placeholder("Apellido Contacto")
         .class(.textFiledBlackDark)
         .custom("width", "calc(100% - 10px)")
     
+    // MARK: rewardsButton
     private lazy var rewardsButton = USmallButton(self.$cardId.map {
         $0.isEmpty ? "Activar Recompensas" : "0 Puntos"
     })
@@ -328,6 +352,7 @@ class StartServiceOrder: Div {
         self?.activateRewards()
     }
 
+    // MARK: dateDay
     lazy var dateDay = Strong(self.$sugestedPromiseDay)
         .class(.textFiledBlackDark)
         .width(100.percent)
@@ -336,6 +361,7 @@ class StartServiceOrder: Div {
             self.selectDate()
         }
     
+    // MARK: dateHour
     lazy var dateHour = Strong(self.$sugestedPromiseHour)
         .class(.textFiledBlackDark)
         .width(100.percent)
@@ -349,6 +375,7 @@ class StartServiceOrder: Div {
     @State private var userSearchResults: [String] = []
     @State private var highlightedUserIndex = 0
 
+    // MARK: userSearchField
     private lazy var userSearchField: InputText = InputText(self.$userSearch)
         .placeholder("Buscar usuario...")
         .attribute("aria-label", "Buscar usuario")
@@ -381,6 +408,7 @@ class StartServiceOrder: Div {
             }
         }
 
+    // MARK: userSelectorButton
     private lazy var userSelectorButton: Button = Button(self.$selectedUserID.map { id in
         userCathByUUID.values.first(where: { $0.id.uuidString == id })?.username ?? "Seleccione Usuario"
     })
@@ -404,6 +432,7 @@ class StartServiceOrder: Div {
         }
     }
 
+    // MARK: selectUser
     lazy var selectUser = Div {
 
         Div {
@@ -420,8 +449,8 @@ class StartServiceOrder: Div {
                 .display(self.$selectedUserID.map { $0.isEmpty ? .none : .block })
                 .onClick { [weak self] in self?.chooseUser("") }
         }
-        .display(.flex)
         .custom("gap", "8px")
+        .display(.flex)
 
         Div {
             
@@ -429,7 +458,7 @@ class StartServiceOrder: Div {
             
             Div {
                 ForEach(self.$userSearchResults) { id in
-                    Button(userCathByUUID.values.first(where: { $0.id.uuidString == id })?.username ?? "")
+                    self.userResultButton(id)
                         .attribute("type", "button")
                         .class(Class(TCTripBetaClass.uiControl))
                         .width(100.percent)
@@ -446,13 +475,51 @@ class StartServiceOrder: Div {
             .custom("max-height", "180px")
             .overflow(.auto)
         }
-        .custom("padding", "7px")
-        .custom("background", "rgb(5, 23, 39)")
         .custom("border", "1px solid rgb(36, 90, 124)")
+        .custom("background", "rgb(5, 23, 39)")
         .custom("border-radius", "7px")
+        .custom("padding", "7px")
         .hidden(self.$userSelectorOpen.map { !$0 })
     }
-    .width(99.percent)
+    .width(100.percent)
+
+    // MARK: userResultButton
+    private func userResultButton(_ id: String) -> Button {
+        guard let uuid = UUID(uuidString: id), let user = userCathByUUID[uuid] else {
+            return Button("").hidden(true)
+        }
+        let avatar = Img()
+            .src("/skyline/media/default_panda.jpeg")
+            .attribute("alt", "")
+            .width(32.px)
+            .height(32.px)
+            .borderRadius(50.percent)
+            .objectFit(.cover)
+            .custom("flex-shrink", "0")
+        if !user.avatar.isEmpty {
+            avatar.load("https://\(custCatchUrl)\(skylineUrlPatch)/contenido/\(user.avatar)")
+        }
+        return Button {
+            avatar
+            Span {
+                Span(user.username)
+                    .display(.block)
+                Span(user.nick)
+                    .display(.block)
+                    .custom("color", "#a0a8b2")
+                    .fontSize(12.px)
+                    .hidden(user.nick.isEmpty)
+            }
+            .custom("min-width", "0")
+            .custom("overflow-wrap", "anywhere")
+            .custom("line-height", "1.35")
+        }
+        .display(.flex)
+        .alignItems(.center)
+        .custom("gap", "9px")
+        .custom("height", "auto")
+        .custom("padding", "6px 8px")
+    }
 
     private func filterUsers() {
         let query = userSearch.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -471,6 +538,7 @@ class StartServiceOrder: Div {
 
     let mapId = "map_" + callKey(32)
 
+    // MARK: mapContainer
     lazy var mapContainer = Div {
             Img()
                 .src("/skyline/media/orderMapRequest.jpeg")
@@ -523,6 +591,7 @@ class StartServiceOrder: Div {
 
     @State var ttotal = "$0.00"
     
+    // MARK: chargesTable
     lazy var chargesTable = Table {
         Tr{
             Td().width(20.px)
@@ -540,12 +609,51 @@ class StartServiceOrder: Div {
     
     @State var _idTag1: String = ""
     @State var _idTag2: String = ""
+    private var dynamicSerial: InputText?
+
+    private func focusDynamicSerial() {
+        Web.Dispatch.async { [weak self] in
+            guard let input = self?.dynamicSerial, input.isInDOM else { return }
+            input.focus(preventScroll: false)
+            input.select()
+        }
+    }
+
+    // MARK: subcategoryFields
+    private lazy var subcategoryFields: ServiceOrderSubcategoryFields = {
+        let fields = ServiceOrderSubcategoryFields(initialEquipment: nil, pickerOnly: true)
+        fields.onSelectionChange = { [weak self] in self?.resetEquipmentOptions() }
+        fields.$selectedKey.listen { [weak self] key in
+            guard !key.isEmpty else { return }
+            if configStoreProcessing.orderPricePickerMode == .selector {
+                self?.addCharge(focusSerialOnClose: true)
+            } else {
+                self?.focusDynamicSerial()
+            }
+        }
+        return fields
+    }()
+
     @State var _tag1: String = ""
     @State var _tag2: String = ""
     @State var _tag3: String = ""
     @State var _tag4: String = ""
     @State var _tag5: String = ""
     @State var _tag6: String = ""
+    @State var _tag7: String = ""
+    @State var _tag8: String = ""
+    @State var _tag9: String = ""
+    @State var _tag10: String = ""
+    @State var _selectTag1: String = ""
+    @State var _selectTag2: String = ""
+    @State var _selectTag3: String = ""
+    @State var _selectTag4: String = ""
+    @State var _selectTag5: String = ""
+    @State var _selectTag6: String = ""
+    @State var _selectTag7: String = ""
+    @State var _selectTag8: String = ""
+    @State var _selectTag9: String = ""
+    @State var _selectTag10: String = ""
     @State var _descr: String = ""
     @State var _checkTag1: Bool = false
     @State var _checkTag2: Bool = false
@@ -558,6 +666,7 @@ class StartServiceOrder: Div {
     @State var _checkTag9: Bool = false
     @State var _checkTag10: Bool = false
     
+    // MARK: idTag1
     lazy var idTag1 = InputText(self.$_idTag1)
         .autocomplete(.off)
         .placeholder(configServiceTags.idTagPlaceholder)
@@ -570,6 +679,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: idTag2
     lazy var idTag2 = InputText(self.$_idTag2)
         .autocomplete(.off)
         .placeholder(configServiceTags.secondIDTagPlaceholder)
@@ -608,11 +718,13 @@ class StartServiceOrder: Div {
     @State var tag2PreSelctedItemID: UUID? = nil
     @State var tag2SelctedItemID: UUID? = nil
     
-    lazy var tag1Label = Label(configServiceTags.tag1Name)
+    // MARK: tag1Label
+    lazy var tag1Label = Label(serviceFieldLabel(configServiceTags.tag1Name, configServiceTags.tag1Required))
         .fontSize(self.$selectEquipmentField.map{ $0 == "tag1" ? 18.px : 14.px })
-        .color(self.$selectEquipmentField.map{ $0 == "tag1" ? .lightBlueText : .lightGray })
+        .color(self.$selectEquipmentField.map{ configServiceTags.tag1Required ? .goldenRod : $0 == "tag1" ? .lightBlueText : .lightGray })
         .float(.left)
     
+    // MARK: tag1
     lazy var tag1 = InputText(self.$_tag1)
         .placeholder(configServiceTags.tag1Placeholder)
         .class(.textFiledBlackDark)
@@ -626,6 +738,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: tag1Results
     lazy var tag1Results = Div{
         Table {
             Tr{
@@ -664,6 +777,7 @@ class StartServiceOrder: Div {
     .maxHeight(300.px)
     .overflow(.auto)
     
+    // MARK: tag1ResultsView
     lazy var tag1ResultsView = Div{
         self.tag1Results
         Div(" + Agregar ")
@@ -686,11 +800,13 @@ class StartServiceOrder: Div {
     .hidden(true)
     .zIndex(1)
     
-    lazy var tag2Label = Label(configServiceTags.tag2Name)
+    // MARK: tag2Label
+    lazy var tag2Label = Label(serviceFieldLabel(configServiceTags.tag2Name, configServiceTags.tag2Required))
         .fontSize(self.$selectEquipmentField.map{ $0 == "tag2" ? 18.px : 14.px })
-        .color(self.$selectEquipmentField.map{ $0 == "tag2" ? .lightBlueText : .lightGray })
+        .color(self.$selectEquipmentField.map{ configServiceTags.tag2Required ? .goldenRod : $0 == "tag2" ? .lightBlueText : .lightGray })
         .float(.left)
 
+    // MARK: tag2
     lazy var tag2 = InputText(self.$_tag2)
         .placeholder(configServiceTags.tag2Placeholder)
         .class(.textFiledBlackDark)
@@ -704,6 +820,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: tag2Results
     lazy var tag2Results = Div{
         Table {
             Tr{
@@ -742,6 +859,7 @@ class StartServiceOrder: Div {
         .maxHeight(300.px)
         .overflow(.auto)
     
+    // MARK: tag2ResultsView
     lazy var tag2ResultsView = Div{
         self.tag2Results
         
@@ -766,11 +884,13 @@ class StartServiceOrder: Div {
     .hidden(true)
     .zIndex(1)
     
-    lazy var tag3Label = Label(configServiceTags.tag3Name)
+    // MARK: tag3Label
+    lazy var tag3Label = Label(serviceFieldLabel(configServiceTags.tag3Name, configServiceTags.tag3Required))
         .fontSize(self.$selectEquipmentField.map{ $0 == "tag3" ? 18.px : 14.px })
-        .color(self.$selectEquipmentField.map{ $0 == "tag3" ? .lightBlueText : .lightGray })
+        .color(self.$selectEquipmentField.map{ configServiceTags.tag3Required ? .goldenRod : $0 == "tag3" ? .lightBlueText : .lightGray })
         .float(.left)
     
+    // MARK: tag3
     lazy var tag3 = InputText(self.$_tag3)
         .placeholder(configServiceTags.tag3Placeholder)
         .class(.textFiledBlackDark)
@@ -784,6 +904,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: tag3Results
     lazy var tag3Results = Div{
         Table {
             Tr{
@@ -822,6 +943,7 @@ class StartServiceOrder: Div {
     .maxHeight(300.px)
     .overflow(.auto)
     
+    // MARK: tag3ResultsView
     lazy var tag3ResultsView = Div{
         
         self.tag3Results
@@ -845,6 +967,7 @@ class StartServiceOrder: Div {
     .hidden(true)
     .zIndex(1)
     
+    // MARK: tag4
     lazy var tag4 = InputText(self.$_tag4)
         .placeholder(configServiceTags.tag4Placeholder)
         .class(.textFiledBlackDark)
@@ -857,6 +980,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: tag5
     lazy var tag5 = InputText(self.$_tag5)
         .placeholder(configServiceTags.tag5Placeholder)
         .class(.textFiledBlackDark)
@@ -869,6 +993,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: tag6
     lazy var tag6 = InputText(self.$_tag6)
         .placeholder(configServiceTags.tag6Placeholder)
         .class(.textFiledBlackDark)
@@ -881,6 +1006,7 @@ class StartServiceOrder: Div {
             self.selectEquipmentField = ""
         }
     
+    // MARK: descr
     lazy var descr = TextArea(self.$_descr)
         .placeholder(configServiceTags.tagDescrPlaceholder)
         .custom("width", "calc(100% - 10px)")
@@ -888,20 +1014,30 @@ class StartServiceOrder: Div {
         .width(100.percent)
         .height(90.px)
     
+    // MARK: checkTag1
     lazy var checkTag1 = InputCheckbox().toggle(self.$_checkTag1)
     
+    // MARK: checkTag2
     lazy var checkTag2 = InputCheckbox().toggle(self.$_checkTag2)
 
+    // MARK: checkTag3
     lazy var checkTag3 = InputCheckbox().toggle(self.$_checkTag3)
     
+    // MARK: checkTag4
     lazy var checkTag4 = InputCheckbox().toggle(self.$_checkTag4)
     
+    // MARK: checkTag5
     lazy var checkTag5 = InputCheckbox().toggle(self.$_checkTag5)
     
+    // MARK: checkTag6
     lazy var checkTag6 = InputCheckbox().toggle(self.$_checkTag6)
+    // MARK: checkTag7
     lazy var checkTag7 = InputCheckbox().toggle(self.$_checkTag7)
+    // MARK: checkTag8
     lazy var checkTag8 = InputCheckbox().toggle(self.$_checkTag8)
+    // MARK: checkTag9
     lazy var checkTag9 = InputCheckbox().toggle(self.$_checkTag9)
+    // MARK: checkTag10
     lazy var checkTag10 = InputCheckbox().toggle(self.$_checkTag10)
     
     /**  `` /General Input Items `` */
@@ -922,6 +1058,7 @@ class StartServiceOrder: Div {
 
     @State var customeScriptListiner = ""
         
+    // MARK: customeScriptSelect
     lazy var customeScriptSelect = Select(self.$customeScriptListiner)
         .custom("width", "calc(100% - 18px)")
         .class(.textFiledBlackDark)
@@ -931,10 +1068,12 @@ class StartServiceOrder: Div {
                 .value("")
         }
 
+    // MARK: fileLoader
     lazy var fileLoader: InputFile = InputFile()
         .accept(["application/vnd.ms-excel", "text/csv", "text/plain"]) // , ".heic"
         .hidden(true)
 
+    // MARK: body
     @DOM override var body: DOM.Content {
 
         VPopUp(.full) {
@@ -986,18 +1125,51 @@ class StartServiceOrder: Div {
                 VGrid(.oneThird) {
                     self.customerPanel()
                 }
+                .custom("width", "calc(33.33% - 8px)")
+                .height(100.percent)
+                .float(.left)
 
-                VGrid(.oneThird) { self.equipmentPanel() }
+                Div()
+                .height(100.percent)
+                .float(.left)
+                .width(12.px)
+
                 VGrid(.oneThird) {
+
                     self.chargesPanel()
-                    ULargeButton("Crear Orden")
-                    .class(Class(TCCrystalSurfaceClass.goodButton))
+                    
+                }
+                .custom("width", "calc(33.33% - 8px)")
+                .height(100.percent)
+                .float(.left)
+                .display(.block)
+
+                Div()
+                .height(100.percent)
+                .float(.left)
+                .width(12.px)
+
+                VGrid(.oneThird) {
+
+                    self.equipmentPanel()
+                    .custom("height", "calc(100% - 0px)")
+
+                    Div{
+                        ULargeButton("Crear Orden")
+                        .class(Class(TCCrystalSurfaceClass.goodButton))
                         .attribute("type", "button")
                         .onClick { self.createOrder() }
+                    }
+                    .align(.right)
                 }
+                .custom("width", "calc(33.33% - 8px)")
+                .height(100.percent)
+                .float(.left)
+
             }
             .custom("height", "calc(100% - 50px)")
             .padding(all: 7.px)
+            .display(.block)
             .onClick {
                 Dispatch.asyncAfter(0.1) {
                     self.tag1ResultsView.hidden(true)
@@ -1012,6 +1184,7 @@ class StartServiceOrder: Div {
         
     }
 
+    // MARK: func customerPanel
     private func customerPanel() -> Div {
         Div {
             /// Account number && Account Data
@@ -1322,7 +1495,7 @@ class StartServiceOrder: Div {
                     H3("Seleccione Usuario")
                         .color(.gray)
                 }
-                .width(33.percent)
+                .width(34.percent)
                 .float(.left)
 
                 Div{
@@ -1713,29 +1886,42 @@ class StartServiceOrder: Div {
         .overflow(.auto)
     }
 
+    // MARK: func chargesPanel 
     private func chargesPanel() -> Div {
         Div {
-            USubTitle("Cargos y Pagos")
+
+            Div {
+
+                USubTitle("Cargos y Pagos")
+                .float(.left)
+
+                USmallButton("Pago")
+                    .icon(Img().src("/skyline/media/coin.png").height(16.px))
+                    .attribute("type", "button")
+                    .marginRight(7.px)
+                    .float(.right)
+                    .onClick { self.addPayment() }
+
+                USmallButton("Cargo")
+                    .icon(Img().src("/skyline/media/price.png").height(16.px))
+                    .attribute("type", "button")
+                    .marginRight(7.px)
+                    .float(.right)
+                    .onClick { self.addCharge() }
+
+                Div().clear(.both)
+
+            }
 
             Div {
                 self.chargesTable
             }
             .class(.roundGrayBlackDark)
-            .height(200.px)
-            .marginTop(7.px)
             .overflow(.auto)
+            .marginTop(3.px)
+            .height(200.px)
 
             Div {
-                USmallButton("Cargo")
-                    .attribute("type", "button")
-                    .icon(Img().src("/skyline/media/price.png").height(16.px))
-                    .onClick { self.addCharge() }
-
-                USmallButton("Pago")
-                    .attribute("type", "button")
-                    .icon(Img().src("/skyline/media/coin.png").height(16.px))
-                    .onClick { self.addPayment() }
-
                 Span(self.$ttotal)
                     .fontWeight(.bolder)
                     .fontSize(24.px)
@@ -1747,13 +1933,58 @@ class StartServiceOrder: Div {
             .custom("flex-wrap", "wrap")
             .marginTop(8.px)
             .class(Class(TCCrystalSurfaceClass.startServiceOrderChargeActions))
+
+            // MARK: Action Grid Container
+            ForEach(self.$charges.map { $0.filter { !$0.saleAction.isEmpty } }) { charge in
+                self.actionSummary(for: charge)
+            }
         }
         .height(100.percent)
         .overflow(.auto)
     }
 
+    // MARK: func actionSummary
+    private func actionSummary(for charge: ChargeObject) -> Div {
+        let card = Div()
+            .marginTop(12.px)
+            .padding(all: 12.px)
+            .custom("background", "rgba(20, 28, 38, 0.72)")
+            .custom("border", "1px solid var(--tc-crystal-border)")
+            .custom("border-radius", "10px")
+            .custom("overflow-wrap", "anywhere")
+
+        card.appendChild(Div().innerText(charge.description)
+            .color(.lightBlueText)
+            .fontWeight(.bolder))
+
+        for action in charge.saleAction {
+            card.appendChild(Div().innerText(action.name)
+                .marginTop(8.px)
+                .color(.white)
+                .fontWeight(.bolder))
+
+            for field in action.objects where !field.value.isEmpty {
+                card.appendChild(Div {
+                    Div().innerText(field.title)
+                        .custom("color", "var(--tc-crystal-muted)")
+                    Div().innerText(field.value)
+                        .custom("white-space", "pre-wrap")
+                        .custom("color", "var(--tc-crystal-ink)")
+                }
+                .display(.grid)
+                .custom("grid-template-columns", "minmax(0, 2fr) minmax(0, 3fr)")
+                .custom("gap", "12px")
+                .marginTop(4.px)
+                .fontSize(14.px))
+            }
+        }
+        return card
+    }
+
+    // MARK: func equipmentPanel 
     private func equipmentPanel() -> Div {
         Div {
+            /*
             Div{
 
                 H3("Datos del orden")
@@ -1762,12 +1993,188 @@ class StartServiceOrder: Div {
                 Div().clear(.both)
 
             }
+            */
 
+            self.subcategoryFields
+            ForEach(self.subcategoryFields.$selectedKey.map { [$0] }) { key in
+                if let tags = self.subcategoryFields.tags(for: key) {
+                    self.dynamicEquipmentPanel(tags)
+                } else {
+                    self.defaultEquipmentPanel()
+                }
+            }
+
+            ForEach(self.$equipments) { equipment in
+                Div{
+
+                    Img()
+                        .src("/skyline/media/cross.png")
+                        .marginRight(3.px)
+                        .cursor(.pointer)
+                        .float(.right)
+                        .onClick {
+                            var _equipments: [EquipmentObject] = []
+
+                            self.equipments.forEach { _equipment in
+
+                                if equipment.refid == _equipment.refid {
+                                    return
+                                }
+
+                                _equipments.append(_equipment)
+
+                            }
+
+                            self.equipments = _equipments
+
+                        }
+
+                    Div("\(equipment.tag1) \(equipment.tag2) \(equipment.tag3) \(equipment.tag4)".purgeSpaces)
+                        .custom("width", "calc(100% - 35px)")
+                        .class(.oneLineText, .uibtnLarge)
+
+                }
+                .width(97.percent)
+            }
+
+            Div().class(.clear)
+
+            ForEach(self.subcategoryFields.$selectedKey.map { [$0] }) { key in
+                self.equipmentImagePanel(self.subcategoryFields.tags(for: key)?.image ?? configServiceTags.image)
+            }
+
+            Div{
+
+                Img()
+                    .src("skyline/media/add.png")
+                    .paddingRight(7.px)
+                    .height(24.px)
+
+                Span("Agregar \(configServiceTags.typeOfServiceObject.description) Adicional")
+            }
+            .fontSize(20.px)
+            .align(.center)
+            .display(.none)
+            .class(.uibtn)
+            .onClick{
+                addToDom(StartServiceOrderEquipmentView(
+                    equipment: nil,
+                    callback: { equipment in
+                        self.equipments.append(equipment)
+                    }))
+            }
+        }
+        .height(100.percent)
+        .overflow(.auto)
+    }
+
+    // MARK: func equipmentImagePanel
+    private func equipmentImagePanel(_ image: CustStorePrintDocumentImage) -> Div {
+        Div {
+            // MARK: PIN pattern
+
+            if image == .pinpattern {
+
+                Div{
+                    H2("PATRON / PIN de  Accesso")
+                    .color(.white)
+                }
+
+                Div().clear(.both).height(7.px)
+
+                Div{
+
+                    Div()
+                    .custom("width", "calc(50% - 7px)")
+                    .class(.roundGrayBlackDark)
+                    .id(.init("pinpatterCanvas"))
+                    .onDidAddToDOM { _ = JSObject.global.initiateCanvas!() }
+                    .position(.static)
+                    .height(100.percent)
+                    .marginRight(14.px)
+                    .float(.left)
+
+                    Div {
+
+                        Div {
+
+                            Label("Tipo de patron")
+                            .color(.white)
+
+                            Div().height(7.px).clear(.both)
+
+                            self.pinPatternSelect
+
+                            Div().height(7.px).clear(.both)
+
+                            Div("Resetear")
+                            .custom("width", "calc(100% - 20px)")
+                            .class(.uibtn)
+                            .onClick{
+
+                                _ = JSObject.global.resetCanvas!()
+
+                                let select = self.pinPatternSelect
+
+                                _ = JSObject.global.loadImageCanvas!("/skyline/media/\(select.text.isEmpty ? "pinpatern_canvas_3x3.png" : select.text)")
+
+                            }
+
+                            Div().height(12.px).clear(.both)
+
+                            Label("PIN / Contraseña")
+                            .color(.white)
+
+                            Div().height(7.px).clear(.both)
+
+                            self.pinOfDeviceField
+
+                        }
+                        .margin(all:3.px)
+
+                    }
+                    .custom("width", "calc(50% - 7px)")
+                    .height(100.percent)
+                    .float(.left)
+
+                }
+                .width(100.percent)
+                .height(200.px)
+
+                Div().height(12.px).clear(.both)
+
+            }
+            else if image == .location {
+
+                Div{
+                    H2("Solicitar Ubicación")
+                    .color(.white)
+                }
+
+                Div().clear(.both).height(7.px)
+
+                Div{
+                    Img()
+                        .src("/skyline/media/locationToBeRequested.png")
+                        .custom("width", "calc(100% - 24px)")
+                }
+                .align(.center)
+            }
+        }
+    }
+
+    private var equipmentImage: CustStorePrintDocumentImage {
+        subcategoryFields.tags(for: subcategoryFields.selectedKey)?.image ?? configServiceTags.image
+    }
+
+    // MARK: func defaultEquipmentPanel
+    private func defaultEquipmentPanel() -> Div {
+        Div {
             Div {
                 Div {
-                    Div(configServiceTags.idTagName)
+                    Div(serviceFieldLabel(configServiceTags.idTagName, configServiceTags.idTagRequired))
                         .fontSize(self.$selectEquipmentField.map{ $0 == "idTag1" ? 18.px : 16.px })
-                        .color(self.$selectEquipmentField.map{ $0 == "idTag1" ? .lightBlueText : .lightGray })
+                        .color(self.$selectEquipmentField.map{ configServiceTags.idTagRequired ? .goldenRod : $0 == "idTag1" ? .lightBlueText : .lightGray })
 
                     self.idTag1
                         .marginTop(4.px)
@@ -1786,463 +2193,463 @@ class StartServiceOrder: Div {
 
                 }.hidden(!configServiceTags.secondIDTagRequiered)
 
-                // brandmode 023
+                Div {
+                    if configServiceTags.selectBrandModelMode == .selector {
 
-                if configServiceTags.selectBrandModelMode == .selector {
+                        ///`tag1`
+                        Div{
 
-                    ///`tag1`
-                    Div{
+                            Div{
 
+                                self.tag1Label
+                                    .fontSize(self.$selectEquipmentField.map { $0 == "tag1" ? 18.px : 16.px })
+
+                                Label("*")
+                                    .fontWeight(.bolder)
+                                    .marginLeft(7.px)
+                                    .fontSize(16.px)
+                                    .color(.red)
+
+                            }
+
+                            Div().class(.clear)
+
+                            self.tag1
+                                .marginTop(4.px)
+                                .onBlur({
+
+                                    Dispatch.asyncAfter(0.3) {
+                                        if let id = self.tag1SelctedItemID {
+                                            orderManagerBrand.forEach { brand in
+                                                if brand.id == id {
+                                                    self._tag1 = brand.name
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                })
+                                .onKeyUp({ tf, event in
+                                    print(event.key)
+
+                                    let key = event.key
+
+                                    if (key == "ArrowUp") {
+
+                                        if let id = self.tag1PreSelctedItemID {
+
+                                            var cc = 0
+                                            var curentSelected = 0
+
+                                            self.tag1CurrentSeleccionList.forEach { _id in
+                                                if id == _id {
+                                                    curentSelected += cc
+                                                }
+                                                cc += 1
+                                            }
+
+                                            print("current selected [up] \(curentSelected)")
+
+                                            if curentSelected == 0 { return }
+
+                                            self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected - 1)]
+
+                                        }
+
+                                        return
+                                    }
+
+                                    if (key == "ArrowDown") {
+
+                                        if let id = self.tag1PreSelctedItemID {
+
+                                            var cc = 0
+                                            var curentSelected = 0
+
+                                            self.tag1CurrentSeleccionList.forEach { _id in
+                                                if id == _id {
+                                                    curentSelected += cc
+                                                }
+                                                cc += 1
+                                            }
+
+                                            print("current selected [down] \(curentSelected)")
+
+                                            if (curentSelected + 1) == self.tag1CurrentSeleccionList.count { return }
+
+                                            self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected + 1)]
+
+                                        }
+
+                                        return
+                                    }
+
+                                    if ignoredKeys.contains(key) { return }
+
+                                    if (key == "Enter" || key == "NumpadEnter") {
+
+                                        if let id = self.tag1PreSelctedItemID {
+
+                                            orderManagerBrand.forEach { brand in
+                                                if brand.id == id {
+                                                    if self.tag1SelctedItemID != brand.id {
+                                                        /// change name to selected TYPE
+                                                        self._tag1 = brand.name
+                                                        self.tag1SelctedItemID = nil
+                                                        self.tag1SelctedItemID = brand.id
+                                                        self._tag3 = ""
+                                                    }
+
+                                                    // Preforme Focus Acctions
+                                                    self.tag3.select()
+                                                    self.tag3Focus()
+                                                }
+                                            }
+
+                                        }
+
+                                        return
+                                    }
+
+                                    /// if any other key
+                                    self.tag1SelctedItemID = nil
+
+                                    self.tag1Focus()
+
+                                })
+                                .onClick({ _, event in
+                                    self.tag1Focus()
+                                    event.stopPropagation()
+                                })
+
+                            self.tag1ResultsView
+                                .custom("max-width", "100%")
+                                .custom("box-sizing", "border-box")
+                                .left(0.px)
+
+                        }
+                        .position(.relative)
+
+                        ///`tag3`
+                        Div {
+
+                            Div{
+
+                                self.tag3Label
+                                    .fontSize(self.$selectEquipmentField.map { $0 == "tag3" ? 18.px : 16.px })
+
+                                Label("*").color(.red)
+                                    .fontWeight(.bolder)
+                                    .marginLeft(7.px)
+                                    .fontSize(16.px)
+                                    .float(.left)
+
+                            }
+
+                            Div().class(.clear)
+
+                            self.tag3
+                                .marginTop(4.px)
+                                .opacity(0.3)
+                                .disabled(true)
+                                .onBlur({
+
+                                    Dispatch.asyncAfter(0.3) {
+                                        if let id = self.tag3SelctedItemID {
+                                            orderManagerType.forEach { type in
+                                                if type.id == id {
+                                                    self._tag3 = type.name
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                })
+                                .onKeyUp({ tf, event in
+                                    print(event.key)
+
+                                    let key = event.key
+
+                                    if (key == "ArrowUp") {
+
+                                        if let id = self.tag3PreSelctedItemID {
+
+                                            var cc = 0
+                                            var curentSelected = 0
+
+                                            self.tag3CurrentSeleccionList.forEach { _id in
+                                                if id == _id {
+                                                    curentSelected += cc
+                                                }
+                                                cc += 1
+                                            }
+
+                                            print("current selected [up] \(curentSelected)")
+
+                                            if curentSelected == 0 { return }
+
+                                            self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected - 1)]
+
+                                        }
+
+                                        return
+                                    }
+
+                                    if (key == "ArrowDown") {
+
+                                        if let id = self.tag3PreSelctedItemID {
+
+                                            var cc = 0
+                                            var curentSelected = 0
+
+                                            self.tag3CurrentSeleccionList.forEach { _id in
+                                                if id == _id {
+                                                    curentSelected += cc
+                                                }
+                                                cc += 1
+                                            }
+
+                                            print("current selected [down] \(curentSelected)")
+
+                                            if (curentSelected + 1) == self.tag3CurrentSeleccionList.count { return }
+
+                                            self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected + 1)]
+
+                                        }
+
+                                        return
+                                    }
+
+                                    if ignoredKeys.contains(key) { return }
+
+                                    if (key == "Enter" || key == "NumpadEnter") {
+
+                                        if let id = self.tag3PreSelctedItemID {
+
+                                            orderManagerType.forEach { type in
+                                                if type.id == id {
+
+                                                    if self.tag3SelctedItemID != type.id {
+                                                        /// change name to selected TYPE
+                                                        self._tag3 = type.name
+                                                        self.tag3SelctedItemID = nil
+                                                        self.tag3SelctedItemID = type.id
+                                                        self._tag2 = ""
+                                                    }
+
+                                                    // Preforme Focus Acctions
+                                                    self.tag2.select()
+                                                    self.tag2Focus()
+                                                }
+                                            }
+
+                                        }
+
+                                        return
+                                    }
+
+                                    /// if any other key
+                                    self.tag3SelctedItemID = nil
+
+                                    self.tag3Focus()
+
+                                })
+                                .onClick({ _, event in
+                                    self.tag3Focus()
+                                    event.stopPropagation()
+                                })
+
+                            self.tag3ResultsView
+                                .custom("max-width", "100%")
+                                .custom("box-sizing", "border-box")
+                                .left(0.px)
+
+                        }
+                        .position(.relative)
+
+                        ///`tag2`
+                        Div {
+                            Div{
+                                self.tag2Label
+                                    .fontSize(self.$selectEquipmentField.map { $0 == "tag2" ? 18.px : 16.px })
+
+                                Label("*").color(.red)
+                                    .fontWeight(.bolder)
+                                    .marginLeft(7.px)
+                                    .fontSize(16.px)
+                                    .float(.left)
+
+                            }
+
+                            Div().class(.clear)
+
+                            self.tag2
+                                .marginTop(4.px)
+                                .disabled(true)
+                                .opacity(0.3)
+                                .onBlur({
+
+                                    Dispatch.asyncAfter(0.3) {
+                                        if let id = self.tag2SelctedItemID {
+                                            orderManagerModel.forEach { model in
+                                                if model.id == id {
+                                                    self._tag2 = model.name
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                })
+                                .onKeyUp({ tf, event in
+                                    print(event.key)
+
+                                    let key = event.key
+
+                                    if (key == "ArrowUp") {
+
+                                        if let id = self.tag2PreSelctedItemID {
+
+                                            var cc = 0
+                                            var curentSelected = 0
+
+                                            self.tag2CurrentSeleccionList.forEach { _id in
+                                                if id == _id {
+                                                    curentSelected += cc
+                                                }
+                                                cc += 1
+                                            }
+
+                                            print("current selected [up] \(curentSelected)")
+
+                                            if curentSelected == 0 { return }
+
+                                            self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected - 1)]
+
+                                        }
+
+                                        return
+                                    }
+
+                                    if (key == "ArrowDown") {
+
+                                        if let id = self.tag2PreSelctedItemID {
+
+                                            var cc = 0
+                                            var curentSelected = 0
+
+                                            self.tag2CurrentSeleccionList.forEach { _id in
+                                                if id == _id {
+                                                    curentSelected += cc
+                                                }
+                                                cc += 1
+                                            }
+
+                                            print("current selected [down] \(curentSelected)")
+
+                                            if (curentSelected + 1) == self.tag2CurrentSeleccionList.count { return }
+
+                                            self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected + 1)]
+
+                                        }
+
+                                        return
+                                    }
+
+                                    if ignoredKeys.contains(key) { return }
+
+                                    if (key == "Enter" || key == "NumpadEnter") {
+
+                                        if let id = self.tag2PreSelctedItemID {
+
+                                            orderManagerModel.forEach { brand in
+                                                if brand.id == id {
+                                                    /// change name to selected TYPE
+                                                    self._tag2 = brand.name
+                                                    //self.tag3SelctedItem = type.name
+                                                    self.tag2SelctedItemID = nil
+                                                    self.tag2SelctedItemID = brand.id
+                                                }
+                                            }
+
+                                            self.tag1ResultsView.hidden(true)
+                                            self.tag3ResultsView.hidden(true)
+                                            self.tag2ResultsView.hidden(true)
+
+                                        }
+
+                                        return
+                                    }
+
+                                    /// if any other key
+                                    self.tag2SelctedItemID = nil
+
+                                    self.tag2Focus()
+
+                                })
+                                .onClick({ _, event in
+
+                                    self.selectEquipmentField = "tag2"
+                                    self.tag1ResultsView.hidden(true)
+                                    self.tag3ResultsView.hidden(true)
+                                    self.tag2ResultsView.hidden(false)
+
+                                    event.stopPropagation()
+                                })
+
+                            self.tag2ResultsView
+                                .custom("max-width", "100%")
+                                .custom("box-sizing", "border-box")
+                                .left(0.px)
+                        }
+                        .position(.relative)
+
+                    }
+                    else {
+
+                        ///`tag1`
                         Div{
 
                             self.tag1Label
                                 .fontSize(self.$selectEquipmentField.map { $0 == "tag1" ? 18.px : 16.px })
 
-                            Label("*")
-                                .fontWeight(.bolder)
-                                .marginLeft(7.px)
-                                .fontSize(16.px)
-                                .color(.red)
+                            Div().class(.clear)
 
-                        }
+                            self.tag1
+                                .marginTop(4.px)
 
-                        Div().class(.clear)
+                        }.hidden(!configServiceTags.tag1)
 
-                        self.tag1
-                            .marginTop(4.px)
-                            .onBlur({
-
-                                Dispatch.asyncAfter(0.3) {
-                                    if let id = self.tag1SelctedItemID {
-                                        orderManagerBrand.forEach { brand in
-                                            if brand.id == id {
-                                                self._tag1 = brand.name
-                                            }
-                                        }
-                                    }
-                                }
-
-                            })
-                            .onKeyUp({ tf, event in
-                                print(event.key)
-
-                                let key = event.key
-
-                                if (key == "ArrowUp") {
-
-                                    if let id = self.tag1PreSelctedItemID {
-
-                                        var cc = 0
-                                        var curentSelected = 0
-
-                                        self.tag1CurrentSeleccionList.forEach { _id in
-                                            if id == _id {
-                                                curentSelected += cc
-                                            }
-                                            cc += 1
-                                        }
-
-                                        print("current selected [up] \(curentSelected)")
-
-                                        if curentSelected == 0 { return }
-
-                                        self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected - 1)]
-
-                                    }
-
-                                    return
-                                }
-
-                                if (key == "ArrowDown") {
-
-                                    if let id = self.tag1PreSelctedItemID {
-
-                                        var cc = 0
-                                        var curentSelected = 0
-
-                                        self.tag1CurrentSeleccionList.forEach { _id in
-                                            if id == _id {
-                                                curentSelected += cc
-                                            }
-                                            cc += 1
-                                        }
-
-                                        print("current selected [down] \(curentSelected)")
-
-                                        if (curentSelected + 1) == self.tag1CurrentSeleccionList.count { return }
-
-                                        self.tag1PreSelctedItemID = self.tag1CurrentSeleccionList[(curentSelected + 1)]
-
-                                    }
-
-                                    return
-                                }
-
-                                if ignoredKeys.contains(key) { return }
-
-                                if (key == "Enter" || key == "NumpadEnter") {
-
-                                    if let id = self.tag1PreSelctedItemID {
-
-                                        orderManagerBrand.forEach { brand in
-                                            if brand.id == id {
-                                                if self.tag1SelctedItemID != brand.id {
-                                                    /// change name to selected TYPE
-                                                    self._tag1 = brand.name
-                                                    self.tag1SelctedItemID = nil
-                                                    self.tag1SelctedItemID = brand.id
-                                                    self._tag3 = ""
-                                                }
-
-                                                // Preforme Focus Acctions
-                                                self.tag3.select()
-                                                self.tag3Focus()
-                                            }
-                                        }
-
-                                    }
-
-                                    return
-                                }
-
-                                /// if any other key
-                                self.tag1SelctedItemID = nil
-
-                                self.tag1Focus()
-
-                            })
-                            .onClick({ _, event in
-                                self.tag1Focus()
-                                event.stopPropagation()
-                            })
-
-                        self.tag1ResultsView
-                            .custom("max-width", "100%")
-                            .custom("box-sizing", "border-box")
-                            .left(0.px)
-
-                    }
-                    .position(.relative)
-
-                    ///`tag3`
-                    Div {
-
+                        ///`tag3`
                         Div{
-
                             self.tag3Label
                                 .fontSize(self.$selectEquipmentField.map { $0 == "tag3" ? 18.px : 16.px })
 
-                            Label("*").color(.red)
-                                .fontWeight(.bolder)
-                                .marginLeft(7.px)
-                                .fontSize(16.px)
-                                .float(.left)
+                            Div().class(.clear)
 
-                        }
+                            self.tag3
+                                .marginTop(4.px)
 
-                        Div().class(.clear)
+                        }.hidden(!configServiceTags.tag3)
 
-                        self.tag3
-                            .marginTop(4.px)
-                            .opacity(0.3)
-                            .disabled(true)
-                            .onBlur({
-
-                                Dispatch.asyncAfter(0.3) {
-                                    if let id = self.tag3SelctedItemID {
-                                        orderManagerType.forEach { type in
-                                            if type.id == id {
-                                                self._tag3 = type.name
-                                            }
-                                        }
-                                    }
-                                }
-
-                            })
-                            .onKeyUp({ tf, event in
-                                print(event.key)
-
-                                let key = event.key
-
-                                if (key == "ArrowUp") {
-
-                                    if let id = self.tag3PreSelctedItemID {
-
-                                        var cc = 0
-                                        var curentSelected = 0
-
-                                        self.tag3CurrentSeleccionList.forEach { _id in
-                                            if id == _id {
-                                                curentSelected += cc
-                                            }
-                                            cc += 1
-                                        }
-
-                                        print("current selected [up] \(curentSelected)")
-
-                                        if curentSelected == 0 { return }
-
-                                        self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected - 1)]
-
-                                    }
-
-                                    return
-                                }
-
-                                if (key == "ArrowDown") {
-
-                                    if let id = self.tag3PreSelctedItemID {
-
-                                        var cc = 0
-                                        var curentSelected = 0
-
-                                        self.tag3CurrentSeleccionList.forEach { _id in
-                                            if id == _id {
-                                                curentSelected += cc
-                                            }
-                                            cc += 1
-                                        }
-
-                                        print("current selected [down] \(curentSelected)")
-
-                                        if (curentSelected + 1) == self.tag3CurrentSeleccionList.count { return }
-
-                                        self.tag3PreSelctedItemID = self.tag3CurrentSeleccionList[(curentSelected + 1)]
-
-                                    }
-
-                                    return
-                                }
-
-                                if ignoredKeys.contains(key) { return }
-
-                                if (key == "Enter" || key == "NumpadEnter") {
-
-                                    if let id = self.tag3PreSelctedItemID {
-
-                                        orderManagerType.forEach { type in
-                                            if type.id == id {
-
-                                                if self.tag3SelctedItemID != type.id {
-                                                    /// change name to selected TYPE
-                                                    self._tag3 = type.name
-                                                    self.tag3SelctedItemID = nil
-                                                    self.tag3SelctedItemID = type.id
-                                                    self._tag2 = ""
-                                                }
-
-                                                // Preforme Focus Acctions
-                                                self.tag2.select()
-                                                self.tag2Focus()
-                                            }
-                                        }
-
-                                    }
-
-                                    return
-                                }
-
-                                /// if any other key
-                                self.tag3SelctedItemID = nil
-
-                                self.tag3Focus()
-
-                            })
-                            .onClick({ _, event in
-                                self.tag3Focus()
-                                event.stopPropagation()
-                            })
-
-                        self.tag3ResultsView
-                            .custom("max-width", "100%")
-                            .custom("box-sizing", "border-box")
-                            .left(0.px)
-
-                    }
-                    .position(.relative)
-
-                    ///`tag2`
-                    Div {
+                        ///`tag2`
                         Div{
                             self.tag2Label
                                 .fontSize(self.$selectEquipmentField.map { $0 == "tag2" ? 18.px : 16.px })
 
-                            Label("*").color(.red)
-                                .fontWeight(.bolder)
-                                .marginLeft(7.px)
-                                .fontSize(16.px)
-                                .float(.left)
+                            Div().class(.clear)
 
+                            self.tag2
+                                .marginTop(4.px)
                         }
+                        .hidden(!configServiceTags.tag2)
 
-                        Div().class(.clear)
-
-                        self.tag2
-                            .marginTop(4.px)
-                            .disabled(true)
-                            .opacity(0.3)
-                            .onBlur({
-
-                                Dispatch.asyncAfter(0.3) {
-                                    if let id = self.tag2SelctedItemID {
-                                        orderManagerModel.forEach { model in
-                                            if model.id == id {
-                                                self._tag2 = model.name
-                                            }
-                                        }
-                                    }
-                                }
-
-                            })
-                            .onKeyUp({ tf, event in
-                                print(event.key)
-
-                                let key = event.key
-
-                                if (key == "ArrowUp") {
-
-                                    if let id = self.tag2PreSelctedItemID {
-
-                                        var cc = 0
-                                        var curentSelected = 0
-
-                                        self.tag2CurrentSeleccionList.forEach { _id in
-                                            if id == _id {
-                                                curentSelected += cc
-                                            }
-                                            cc += 1
-                                        }
-
-                                        print("current selected [up] \(curentSelected)")
-
-                                        if curentSelected == 0 { return }
-
-                                        self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected - 1)]
-
-                                    }
-
-                                    return
-                                }
-
-                                if (key == "ArrowDown") {
-
-                                    if let id = self.tag2PreSelctedItemID {
-
-                                        var cc = 0
-                                        var curentSelected = 0
-
-                                        self.tag2CurrentSeleccionList.forEach { _id in
-                                            if id == _id {
-                                                curentSelected += cc
-                                            }
-                                            cc += 1
-                                        }
-
-                                        print("current selected [down] \(curentSelected)")
-
-                                        if (curentSelected + 1) == self.tag2CurrentSeleccionList.count { return }
-
-                                        self.tag2PreSelctedItemID = self.tag2CurrentSeleccionList[(curentSelected + 1)]
-
-                                    }
-
-                                    return
-                                }
-
-                                if ignoredKeys.contains(key) { return }
-
-                                if (key == "Enter" || key == "NumpadEnter") {
-
-                                    if let id = self.tag2PreSelctedItemID {
-
-                                        orderManagerModel.forEach { brand in
-                                            if brand.id == id {
-                                                /// change name to selected TYPE
-                                                self._tag2 = brand.name
-                                                //self.tag3SelctedItem = type.name
-                                                self.tag2SelctedItemID = nil
-                                                self.tag2SelctedItemID = brand.id
-                                            }
-                                        }
-
-                                        self.tag1ResultsView.hidden(true)
-                                        self.tag3ResultsView.hidden(true)
-                                        self.tag2ResultsView.hidden(true)
-
-                                    }
-
-                                    return
-                                }
-
-                                /// if any other key
-                                self.tag2SelctedItemID = nil
-
-                                self.tag2Focus()
-
-                            })
-                            .onClick({ _, event in
-
-                                self.selectEquipmentField = "tag2"
-                                self.tag1ResultsView.hidden(true)
-                                self.tag3ResultsView.hidden(true)
-                                self.tag2ResultsView.hidden(false)
-
-                                event.stopPropagation()
-                            })
-
-                        self.tag2ResultsView
-                            .custom("max-width", "100%")
-                            .custom("box-sizing", "border-box")
-                            .left(0.px)
                     }
-                    .position(.relative)
-
-                }
-                else {
-
-                    ///`tag1`
-                    Div{
-
-                        self.tag1Label
-                            .fontSize(self.$selectEquipmentField.map { $0 == "tag1" ? 18.px : 16.px })
-
-                        Div().class(.clear)
-
-                        self.tag1
-                            .marginTop(4.px)
-
-                    }.hidden(!configServiceTags.tag1)
-
-                    ///`tag3`
-                    Div{
-                        self.tag3Label
-                            .fontSize(self.$selectEquipmentField.map { $0 == "tag3" ? 18.px : 16.px })
-
-                        Div().class(.clear)
-
-                        self.tag3
-                            .marginTop(4.px)
-
-                    }.hidden(!configServiceTags.tag3)
-
-                    ///`tag2`
-                    Div{
-                        self.tag2Label
-                            .fontSize(self.$selectEquipmentField.map { $0 == "tag2" ? 18.px : 16.px })
-
-                        Div().class(.clear)
-
-                        self.tag2
-                            .marginTop(4.px)
-                    }
-                    .hidden(!configServiceTags.tag2)
-
                 }
 
                 ///`tag4`
                 Div{
-                    Label(configServiceTags.tag4Name)
-                        .color(self.$selectEquipmentField.map{ $0 == "tag4" ? .lightBlueText : .lightGray })
+                    Label(serviceFieldLabel(configServiceTags.tag4Name, configServiceTags.tag4Required))
+                        .color(self.$selectEquipmentField.map{ configServiceTags.tag4Required ? .goldenRod : $0 == "tag4" ? .lightBlueText : .lightGray })
                         .fontSize(self.$selectEquipmentField.map{ $0 == "tag4" ? 18.px : 16.px })
 
                     self.tag4
@@ -2251,8 +2658,8 @@ class StartServiceOrder: Div {
 
                 ///`tag5`
                 Div{
-                    Label(configServiceTags.tag5Name)
-                        .color(self.$selectEquipmentField.map{ $0 == "tag5" ? .lightBlueText : .lightGray })
+                    Label(serviceFieldLabel(configServiceTags.tag5Name, configServiceTags.tag5Required))
+                        .color(self.$selectEquipmentField.map{ configServiceTags.tag5Required ? .goldenRod : $0 == "tag5" ? .lightBlueText : .lightGray })
                         .fontSize(self.$selectEquipmentField.map{ $0 == "tag5" ? 18.px : 16.px })
 
                     self.tag5
@@ -2261,13 +2668,22 @@ class StartServiceOrder: Div {
 
                 ///`tag6`
                 Div{
-                    Label(configServiceTags.tag6Name)
-                        .color(self.$selectEquipmentField.map{ $0 == "tag6" ? .lightBlueText : .lightGray })
+                    Label(serviceFieldLabel(configServiceTags.tag6Name, configServiceTags.tag6Required))
+                        .color(self.$selectEquipmentField.map{ configServiceTags.tag6Required ? .goldenRod : $0 == "tag6" ? .lightBlueText : .lightGray })
                         .fontSize(self.$selectEquipmentField.map{ $0 == "tag6" ? 18.px : 16.px })
 
                     self.tag6
                         .marginTop(4.px)
                 }.hidden(!configServiceTags.tag6)
+
+                extraServiceText(configServiceTags.tag7Name, configServiceTags.tag7Placeholder, self.$_tag7, required: configServiceTags.tag7Required).hidden(!configServiceTags.tag7)
+                
+                extraServiceText(configServiceTags.tag8Name, configServiceTags.tag8Placeholder, self.$_tag8, required: configServiceTags.tag8Required).hidden(!configServiceTags.tag8)
+                
+                extraServiceText(configServiceTags.tag9Name, configServiceTags.tag9Placeholder, self.$_tag9, required: configServiceTags.tag9Required).hidden(!configServiceTags.tag9)
+                
+                extraServiceText(configServiceTags.tag10Name, configServiceTags.tag10Placeholder, self.$_tag10, required: configServiceTags.tag10Required).hidden(!configServiceTags.tag10)
+                
             }
             .custom("display", "grid")
             .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
@@ -2277,11 +2693,38 @@ class StartServiceOrder: Div {
             .marginTop(8.px)
             .marginBottom(12.px)
 
-            H3("Descripcion de la orden")
-                .color(.lightBlueText)
+            Div().class(.clear)
 
-            self.descr
-
+            Div {
+                
+                serviceChoiceField(configServiceTags.selectTag1, self.$_selectTag1)
+                
+                serviceChoiceField(configServiceTags.selectTag2, self.$_selectTag2)
+                
+                serviceChoiceField(configServiceTags.selectTag3, self.$_selectTag3)
+                
+                serviceChoiceField(configServiceTags.selectTag4, self.$_selectTag4)
+                
+                serviceChoiceField(configServiceTags.selectTag5, self.$_selectTag5)
+                
+                serviceChoiceField(configServiceTags.selectTag6, self.$_selectTag6)
+                
+                serviceChoiceField(configServiceTags.selectTag7, self.$_selectTag7)
+                
+                serviceChoiceField(configServiceTags.selectTag8, self.$_selectTag8)
+                
+                serviceChoiceField(configServiceTags.selectTag9, self.$_selectTag9)
+                
+                serviceChoiceField(configServiceTags.selectTag10, self.$_selectTag10)
+                
+            }
+            .custom("display", "grid")
+            .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
+            .custom("gap", "12px")
+            .custom("align-items", "end")
+            .custom("overflow-wrap", "anywhere")
+            .marginTop(8.px)
+            .marginBottom(12.px)
             Div().class(.clear)
 
             /// Quick Checks
@@ -2441,6 +2884,7 @@ class StartServiceOrder: Div {
                 }
                 .hidden(!configServiceTags.checkTag9)
                 .class(.oneHalf)
+
                 /// checkTag10
                 Div{
                     Div{
@@ -2461,155 +2905,195 @@ class StartServiceOrder: Div {
 
             }
 
-            Div().class(.clear)
+            H3("Descripcion de la orden")
+                .color(.lightBlueText)
 
-            ForEach(self.$equipments) { equipment in
-                Div{
-
-                    Img()
-                        .src("/skyline/media/cross.png")
-                        .marginRight(3.px)
-                        .cursor(.pointer)
-                        .float(.right)
-                        .onClick {
-                            var _equipments: [EquipmentObject] = []
-
-                            self.equipments.forEach { _equipment in
-
-                                if equipment.refid == _equipment.refid {
-                                    return
-                                }
-
-                                _equipments.append(_equipment)
-
-                            }
-
-                            self.equipments = _equipments
-
-                        }
-
-                    Div("\(equipment.tag1) \(equipment.tag2) \(equipment.tag3) \(equipment.tag4)".purgeSpaces)
-                        .custom("width", "calc(100% - 35px)")
-                        .class(.oneLineText, .uibtnLarge)
-
-                }
-                .width(97.percent)
-            }
+            self.descr
 
             Div().class(.clear)
-
-            /// PIN pattern
-
-            if configStore.print.image == .pinpattern {
-
-                Div{
-                    H2("PATRON / PIN de  Accesso")
-                    .color(.white)
-                }
-
-                Div().clear(.both).height(7.px)
-
-                Div{
-
-                    Div()
-                    .custom("width", "calc(50% - 7px)")
-                    .class(.roundGrayBlackDark)
-                    .id(.init("pinpatterCanvas"))
-                    .position(.static)
-                    .height(100.percent)
-                    .marginRight(7.px)
-                    .float(.left)
-
-                    Div{
-                        Div{
-                            Label("Tipo de patron")
-                            .color(.white)
-
-                            Div().height(3.px).clear(.both)
-
-                            self.pinPatternSelect
-
-                            Div().height(7.px).clear(.both)
-
-                            Div("Resetear")
-                            .custom("width", "calc(100% - 20px)")
-                            .class(.uibtn)
-                            .onClick{
-
-                                _ = JSObject.global.resetCanvas!()
-
-                                let select = self.pinPatternSelect
-
-                                _ = JSObject.global.loadImageCanvas!("/skyline/media/\(select.text.isEmpty ? "pinpatern_canvas_3x3.png" : select.text)")
-
-                            }
-
-                            Div().height(7.px).clear(.both)
-
-                            Label("PIN / Contraseña")
-                            .color(.white)
-
-                            Div().height(3.px).clear(.both)
-
-                            self.pinOfDeviceField
-
-                        }
-                        .margin(all:3.px)
-
-                    }
-                    .custom("width", "calc(50% - 7px)")
-                    .height(100.percent)
-                    .float(.left)
-
-                }
-                .width(100.percent)
-                .height(200.px)
-
-                Div().height(12.px).clear(.both)
-
-            }
-            else if configStore.print.image == .location {
-
-                Div{
-                    H2("Solicitar Ubicación")
-                    .color(.white)
-                }
-
-                Div().clear(.both).height(7.px)
-
-                Div{
-                    Img()
-                        .src("/skyline/media/locationToBeRequested.png")
-                        .custom("width", "calc(100% - 24px)")
-                }
-                .align(.center)
-            }
-
-            Div{
-
-                Img()
-                    .src("skyline/media/add.png")
-                    .paddingRight(7.px)
-                    .height(24.px)
-
-                Span("Agregar \(configServiceTags.typeOfServiceObject.description) Adicional")
-            }
-            .fontSize(20.px)
-            .align(.center)
-            .display(.none)
-            .class(.uibtn)
-            .onClick{
-                addToDom(StartServiceOrderEquipmentView(
-                    equipment: nil,
-                    callback: { equipment in
-                        self.equipments.append(equipment)
-                    }))
-            }
         }
-        .height(100.percent)
-        .overflow(.auto)
     }
 
+    // MARK: func dynamicEquipmentPanel
+    private func dynamicEquipmentPanel(_ tags: ConfigServiceTags) -> Div {
+        let serial = InputText(self.$_idTag1)
+            .placeholder(tags.idTagPlaceholder)
+            .class(.textFiledBlackDark)
+            .width(95.percent)
+        serial.onKeyDown { [weak self] (_: InputText, event: KeyboardEvent) in
+            guard event.key == "Enter", !event.isComposing, !event.repeat else { return }
+            event.preventDefault()
+            self?.subcategoryFields.focusBrandOrModel()
+        }
+        dynamicSerial = serial
+        return Div {
+            Div {
+                Div {
+                    Label(serviceFieldLabel(tags.idTagName, tags.idTagRequired))
+                        .color(tags.idTagRequired ? .goldenRod : .white)
+                    serial
+                }.marginTop(4.px)
+                if tags.secondIDTagRequiered {
+                    extraServiceText(tags.secondIDTagName, tags.secondIDTagPlaceholder, self.$_idTag2)
+                }
+                self.subcategoryFields.brandField(tags)
+                if tags.tag2 {
+                    self.subcategoryFields.modelField(tags)
+                }
+                if tags.tag4 {
+                    extraServiceText(tags.tag4Name, tags.tag4Placeholder, self.$_tag4, required: tags.tag4Required)
+                }
+                if tags.tag5 {
+                    extraServiceText(tags.tag5Name, tags.tag5Placeholder, self.$_tag5, required: tags.tag5Required)
+                }
+                if tags.tag6 {
+                    extraServiceText(tags.tag6Name, tags.tag6Placeholder, self.$_tag6, required: tags.tag6Required)
+                }
+                if tags.tag7 {
+                    extraServiceText(tags.tag7Name, tags.tag7Placeholder, self.$_tag7, required: tags.tag7Required)
+                }
+                if tags.tag8 {
+                    extraServiceText(tags.tag8Name, tags.tag8Placeholder, self.$_tag8, required: tags.tag8Required)
+                }
+                if tags.tag9 {
+                    extraServiceText(tags.tag9Name, tags.tag9Placeholder, self.$_tag9, required: tags.tag9Required)
+                }
+                if tags.tag10 {
+                    extraServiceText(tags.tag10Name, tags.tag10Placeholder, self.$_tag10, required: tags.tag10Required)
+                }
+            }
+            .display(.grid)
+            .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
+            .custom("gap", "12px")
+            .custom("align-items", "end")
+            .custom("overflow-wrap", "anywhere")
+            .marginTop(8.px)
+            .marginBottom(12.px)
+
+            Div {
+                serviceChoiceField(tags.selectTag1, self.$_selectTag1)
+                serviceChoiceField(tags.selectTag2, self.$_selectTag2)
+                serviceChoiceField(tags.selectTag3, self.$_selectTag3)
+                serviceChoiceField(tags.selectTag4, self.$_selectTag4)
+                serviceChoiceField(tags.selectTag5, self.$_selectTag5)
+                serviceChoiceField(tags.selectTag6, self.$_selectTag6)
+                serviceChoiceField(tags.selectTag7, self.$_selectTag7)
+                serviceChoiceField(tags.selectTag8, self.$_selectTag8)
+                serviceChoiceField(tags.selectTag9, self.$_selectTag9)
+                serviceChoiceField(tags.selectTag10, self.$_selectTag10)
+            }
+            .display(.grid)
+            .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
+            .custom("gap", "12px")
+            .custom("align-items", "end")
+            .custom("overflow-wrap", "anywhere")
+            .marginTop(8.px)
+            .marginBottom(12.px)
+
+
+
+            Div {
+                
+                self.equipmentCheck(tags.checkTag1Name, self.$_checkTag1)
+                .hidden(!tags.checkTag1)
+                .display(!tags.checkTag1 ? .none : .block)
+                
+                self.equipmentCheck(tags.checkTag2Name, self.$_checkTag2)
+                .hidden(!tags.checkTag2)
+                .display(!tags.checkTag2 ? .none : .block)
+                
+                self.equipmentCheck(tags.checkTag3Name, self.$_checkTag3)
+                .hidden(!tags.checkTag3)
+                .display(!tags.checkTag3 ? .none : .block)
+                
+                self.equipmentCheck(tags.checkTag4Name, self.$_checkTag4)
+                .hidden(!tags.checkTag4)
+                .display(!tags.checkTag4 ? .none : .block)
+                
+                self.equipmentCheck(tags.checkTag5Name, self.$_checkTag5)
+                .hidden(!tags.checkTag5)
+                .display(!tags.checkTag5 ? .none : .block)
+
+                self.equipmentCheck(tags.checkTag6Name, self.$_checkTag6)
+                .hidden(!tags.checkTag6)
+                .display(!tags.checkTag6 ? .none : .block)
+                
+                self.equipmentCheck(tags.checkTag7Name, self.$_checkTag7)
+                .hidden(!tags.checkTag7)
+                .display(!tags.checkTag7 ? .none : .block)
+
+                self.equipmentCheck(tags.checkTag8Name, self.$_checkTag8)
+                .hidden(!tags.checkTag8)
+                .display(!tags.checkTag8 ? .none : .block)
+
+                self.equipmentCheck(tags.checkTag9Name, self.$_checkTag9)
+                .hidden(!tags.checkTag9)
+                .display(!tags.checkTag9 ? .none : .block)
+                
+                self.equipmentCheck(tags.checkTag10Name, self.$_checkTag10)
+                .hidden(!tags.checkTag10)
+                .display(!tags.checkTag10 ? .none : .block)
+            }
+            .display(.grid)
+            .custom("grid-template-columns", "repeat(2, minmax(0, 1fr))")
+            .custom("gap", "10px")
+
+            H3(tags.tagDescrName).color(.lightBlueText)
+            TextArea(self.$_descr)
+                .placeholder(tags.tagDescrPlaceholder)
+                .class(.textFiledBlackDark)
+                .width(100.percent)
+                .height(90.px)
+
+        }
+    }
+
+    // MARK: func equipmentCheck
+    private func equipmentCheck(_ name: String, _ value: State<Bool>) -> Div {
+        Div {
+            InputCheckbox().toggle(value)
+            Span(name).color(.white)
+        }
+        .display(.flex)
+        .alignItems(.center)
+        .custom("gap", "8px")
+        .custom("overflow-wrap", "anywhere")
+    }
+
+    private func resetEquipmentOptions() {
+        _ = JSObject.global.deinitiateCanvas!()
+        pinOfDevice = ""
+        _idTag2 = ""
+        _tag4 = ""
+        _tag5 = ""
+        _tag6 = ""
+        _tag7 = ""
+        _tag8 = ""
+        _tag9 = ""
+        _tag10 = ""
+        _selectTag1 = ""
+        _selectTag2 = ""
+        _selectTag3 = ""
+        _selectTag4 = ""
+        _selectTag5 = ""
+        _selectTag6 = ""
+        _selectTag7 = ""
+        _selectTag8 = ""
+        _selectTag9 = ""
+        _selectTag10 = ""
+        _checkTag1 = false
+        _checkTag2 = false
+        _checkTag3 = false
+        _checkTag4 = false
+        _checkTag5 = false
+        _checkTag6 = false
+        _checkTag7 = false
+        _checkTag8 = false
+        _checkTag9 = false
+        _checkTag10 = false
+    }
+
+    // MARK: func buildUI
     override func buildUI() {
         TCCrystalSurfaceTheme.apply(to: self, variant: .startServiceOrder)
         //TCCustTaskAuthorizationTheme.apply(to: self)
@@ -2776,16 +3260,9 @@ class StartServiceOrder: Div {
     
     }
     
+    // MARK: didAddToDOM
     override func didAddToDOM(){
         super.didAddToDOM()
-
-        print("🟢  configStore.print.image")
-        print(configStore.print.image)
-
-        if configStore.print.image == .pinpattern {
-            _ = JSObject.global.initiateCanvas!()
-        }
-
 
         custAcct.highPriorityNotes?.forEach({ note in
             
@@ -2805,6 +3282,7 @@ class StartServiceOrder: Div {
 
     }
 
+    // MARK: func searchAddressManualy
     func searchAddressManualy() {
 
         guard let country = Countries(rawValue: self._country), country == .mexico else {
@@ -2915,6 +3393,20 @@ class StartServiceOrder: Div {
         $_tag4.removeAllListeners()
         $_tag5.removeAllListeners()
         $_tag6.removeAllListeners()
+        $_tag7.removeAllListeners()
+        $_tag8.removeAllListeners()
+        $_tag9.removeAllListeners()
+        $_tag10.removeAllListeners()
+        $_selectTag1.removeAllListeners()
+        $_selectTag2.removeAllListeners()
+        $_selectTag3.removeAllListeners()
+        $_selectTag4.removeAllListeners()
+        $_selectTag5.removeAllListeners()
+        $_selectTag6.removeAllListeners()
+        $_selectTag7.removeAllListeners()
+        $_selectTag8.removeAllListeners()
+        $_selectTag9.removeAllListeners()
+        $_selectTag10.removeAllListeners()
         $_descr.removeAllListeners()
         $_checkTag1.removeAllListeners()
         $_checkTag2.removeAllListeners()
@@ -2947,6 +3439,7 @@ class StartServiceOrder: Div {
         _ = JSObject.global.deinitiateCanvas!()
     }
 
+    // MARK: func activateRewards
     func activateRewards(){
         
         guard custAcct.type == .personal else {
@@ -3031,7 +3524,6 @@ class StartServiceOrder: Div {
                 total += ((obj.price * obj.units) / 100)
             }
 
-            
         }
         
         payments.forEach { obj in
@@ -3042,7 +3534,23 @@ class StartServiceOrder: Div {
         
     }
     
+    private func resolvedOrderDescription() -> String {
+        if !_descr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return _descr
+        }
+
+        return charges.compactMap { charge -> String? in
+            guard charge.type == .service, charge.id != nil else { return nil }
+            let code = charge.code.trimmingCharacters(in: .whitespacesAndNewlines)
+            // Both charge pickers can supply a catalog name without a code.
+            let text = code.isEmpty ? charge.description.trimmingCharacters(in: .whitespacesAndNewlines) : code
+            return text.isEmpty ? nil : text
+        }.joined(separator: ", ")
+    }
+
     func createOrder(_ force: Bool = false){
+        guard subcategoryFields.validateSelection() else { return }
+
         
         if _firstName.isEmpty {
             showError(.requiredField, .requierdValid(.firstName))
@@ -3076,7 +3584,7 @@ class StartServiceOrder: Div {
             }
         }
         
-        if configServiceTags.selectBrandModelMode == .selector {
+        if subcategoryFields.isClassic && configServiceTags.selectBrandModelMode == .selector {
             
             if tag1SelctedItemID == nil {
                 showError(.requiredField, .requierdValid(configServiceTags.tag1Name))
@@ -3097,7 +3605,8 @@ class StartServiceOrder: Div {
             }
         }
         
-        if _descr.isEmpty {
+        let orderDescription = resolvedOrderDescription()
+        if orderDescription.isEmpty {
             showError(.requiredField, .requierdValid("Description"))
             return
         }
@@ -3107,14 +3616,29 @@ class StartServiceOrder: Div {
         _equipments.append(.init(
             type: .equipment,
             relId: nil,
+            systemSubcategory: subcategoryFields.selected?.rawValue ?? "",
             IDTag1: self._idTag1,
             IDTag2: self._idTag2,
-            tag1: self._tag1,
-            tag2: self._tag2,
-            tag3: self._tag3,
+            tag1: subcategoryFields.selected == nil ? self._tag1 : subcategoryFields.submittedBrand,
+            tag2: subcategoryFields.selected == nil ? self._tag2 : subcategoryFields.model,
+            tag3: subcategoryFields.selected?.description ?? self._tag3,
             tag4: self._tag4,
             tag5: self._tag5,
             tag6: self._tag6,
+            tag7: self._tag7,
+            tag8: self._tag8,
+            tag9: self._tag9,
+            tag10: self._tag10,
+            selectTag1: self._selectTag1,
+            selectTag2: self._selectTag2,
+            selectTag3: self._selectTag3,
+            selectTag4: self._selectTag4,
+            selectTag5: self._selectTag5,
+            selectTag6: self._selectTag6,
+            selectTag7: self._selectTag7,
+            selectTag8: self._selectTag8,
+            selectTag9: self._selectTag9,
+            selectTag10: self._selectTag10,
             tagCheck1: self._checkTag1,
             tagCheck2: self._checkTag2,
             tagCheck3: self._checkTag3,
@@ -3125,10 +3649,11 @@ class StartServiceOrder: Div {
             tagCheck8: self._checkTag8,
             tagCheck9: self._checkTag9,
             tagCheck10: self._checkTag10,
-            tagDescr: self._descr + (pinOfDevice.isEmpty ? "" : "\nPIN / CONTRASEñA: \(pinOfDevice)")
+            tagDescr: orderDescription + (equipmentImage != .pinpattern || pinOfDevice.isEmpty ? "" : "\nPIN / CONTRASEñA: \(pinOfDevice)")
         ))
         
         _equipments.append(contentsOf: self.equipments)
+        guard _equipments.allSatisfy({ validateServiceEquipment($0) }) else { return }
         
         if let orderOpenInscriptionMode = configStoreProcessing.rewardsPrograme?.orderOpenInscriptionMode {
             if custAcct.type == .personal {
@@ -3200,7 +3725,7 @@ class StartServiceOrder: Div {
                 dueDate: self.dueAt,
                 rentStartAt: nil,
                 rentEndAt: nil,
-                description: self._descr,
+                description: orderDescription,
                 ///  insted of server  do small descr here ??
                 smallDescription: "",
                 lat: self.currentLocation?.latitude.toString,
@@ -3270,7 +3795,7 @@ class StartServiceOrder: Div {
 
         let xhr = XMLHttpRequest()
         
-        guard (JSObject.global.canvasHasPattern.boolean ?? false) else {
+        guard equipmentImage == .pinpattern, (JSObject.global.canvasHasPattern.boolean ?? false) else {
             success(nil)
             return
         }
@@ -3974,7 +4499,103 @@ class StartServiceOrder: Div {
         }
     }
     
-    func addCharge() {
+    private func confirmOrderProduct(
+        _ pocid: UUID, inventoryId: UUID? = nil, cart: AddChargeSelectView.ProductCart,
+        isWarenty: Bool, internalWarenty: Bool?
+    ) {
+        var selectedInventoryIDs = cart.inventoryIDs
+
+        self.charges.forEach { item in
+            selectedInventoryIDs.append(contentsOf: item.ids)
+        }
+
+        let view = ConfirmProductView(
+            accountId: self.custAcct.id,
+            costType: self.custAcct.costType,
+            usePublicPrice: cart.enabled,
+            authorizationContext: .order,
+            pocid: pocid,
+            selectedInventoryIDs: selectedInventoryIDs,
+            isWarenty: isWarenty,
+            internalWarenty: internalWarenty,
+            inventoryId: inventoryId
+        ) { poc, price, costType, units, items, storeid, isWarenty, internalWarenty, generateRepositionOrder, soldObjectFrom in
+
+            let _poc: ChargeObject = .init(
+                refid: .init(),
+                id: poc.id,
+                fiscCode: poc.fiscCode,
+                fiscUnit: poc.fiscUnit,
+                code: poc.upc,
+                units: units,
+                price: price,
+                description: "\(poc.brand) \(poc.model) \(poc.name)",
+                type: .product,
+                billingType: .charge,
+                cost: poc.cost,
+                productionTime: 0,
+                ids: items.map{ $0.id },
+                saleAction: [],
+                serviceAction: [],
+                isWarenty: isWarenty,
+                internalWarenty: internalWarenty,
+                generateRepositionOrder: generateRepositionOrder
+            )
+
+            cart.confirm(name: _poc.description, quantity: Int(units / 100), price: price, ids: _poc.ids) {
+                self.charges.append(_poc)
+
+                let id = _poc.refid
+
+                if units > 0 {
+
+                    let tr: OldChargeTrRow = OldChargeTrRow(
+                        preCharge: true,
+                        isCharge: true,
+                        id: id,
+                        name: "\(poc.brand) \(poc.model) \(poc.name)",
+                        cuant: units,
+                        price: price,
+                        puerchaseOrder: (units / 100) != items.map{ $0.id }.count
+                    ) { viewId in
+
+                        if let tf = self.payChargeRef[viewId] {
+                            tf.remove()
+                        }
+
+                        var _charges: [ChargeObject] = []
+
+                        self.charges.forEach { charge in
+
+                            if charge.refid == id {
+                                return
+                            }
+
+                            _charges.append(charge)
+                        }
+
+                        self.charges = _charges
+
+                        self.calcBalance()
+
+                    }
+                    .color(.gray)
+
+                    self.payChargeRef[tr.viewId] = tr
+
+                    self.chargesTable.appendChild(tr)
+
+                }
+
+                self.calcBalance()
+            }
+
+        }
+
+        addToDom(view)
+    }
+
+    func addCharge(focusSerialOnClose: Bool = false) {
                 
         var socIds: [UUID] = []
         
@@ -3990,7 +4611,8 @@ class StartServiceOrder: Div {
             
             socIds.append(id)
         }
-        
+
+        let cart = AddChargeSelectView.ProductCart()
         let addChargeFormView = AddChargeFormView(
             accountId: custAcct.id,
             allowManualCharges: true,
@@ -4001,91 +4623,7 @@ class StartServiceOrder: Div {
             currentSOCMasters: socIds
         ) { pocid, isWarenty, internalWarenty in
             
-            var selectedInventoryIDs: [UUID] = []
-            
-            self.charges.forEach { item in
-                selectedInventoryIDs.append(contentsOf: item.ids)
-            }
-            
-            let view = ConfirmProductView(
-                accountId: self.custAcct.id,
-                costType: self.custAcct.costType,
-                authorizationContext: .order,
-                pocid: pocid,
-                selectedInventoryIDs: selectedInventoryIDs
-            ) { poc, price, costType, units, items, storeid, isWarenty, internalWarenty, generateRepositionOrder, soldObjectFrom in
-                
-                let _poc: ChargeObject = .init(
-                    refid: .init(),
-                    id: poc.id,
-                    fiscCode: poc.fiscCode,
-                    fiscUnit: poc.fiscUnit,
-                    code: poc.upc,
-                    units: units,
-                    price: price,
-                    description: "\(poc.brand) \(poc.model) \(poc.name)",
-                    type: .product,
-                    billingType: .charge,
-                    cost: poc.cost,
-                    productionTime: 0,
-                    ids: items.map{ $0.id },
-                    saleAction: [],
-                    serviceAction: [],
-                    isWarenty: isWarenty,
-                    internalWarenty: internalWarenty,
-                    generateRepositionOrder: generateRepositionOrder
-                )
-                
-                self.charges.append(_poc)
-                
-                let id = _poc.refid
-                
-                if units > 0 {
-                    
-                    let tr: OldChargeTrRow = OldChargeTrRow(
-                        preCharge: true,
-                        isCharge: true,
-                        id: id,
-                        name: "\(poc.brand) \(poc.model) \(poc.name)",
-                        cuant: units,
-                        price: price,
-                        puerchaseOrder: (units / 100) != items.map{ $0.id }.count
-                    ) { viewId in
-                        
-                        if let tf = self.payChargeRef[viewId] {
-                            tf.remove()
-                        }
-                        
-                        var _charges: [ChargeObject] = []
-                        
-                        self.charges.forEach { charge in
-                            
-                            if charge.refid == id {
-                                return
-                            }
-                            
-                            _charges.append(charge)
-                        }
-                        
-                        self.charges = _charges
-                        
-                        self.calcBalance()
-                        
-                    }
-                    .color(.gray)
-                    
-                    self.payChargeRef[tr.viewId] = tr
-                    
-                    self.chargesTable.appendChild(tr)
-                    
-                }
-                
-                self.calcBalance()
-                
-            }
-            
-            addToDom(view)
-            
+            self.confirmOrderProduct(pocid, cart: cart, isWarenty: isWarenty, internalWarenty: internalWarenty)
         }
         addSoc: { soc, codeType, isWarenty, internalWarenty in
             
@@ -4137,12 +4675,32 @@ class StartServiceOrder: Div {
             
         }
         addItem: { item, warenty in
-            
+            loadingView.show()
+            API.custAPIV1.pocInventoryDetails(id: item.i) { response in
+                loadingView.hide()
+                guard let response, response.status == .ok, let product = response.data?.prod else {
+                    showError(.generalError, response?.msg ?? "No se pudo cargar el artículo.")
+                    return
+                }
+                self.confirmOrderProduct(product.POC, inventoryId: item.i, cart: cart,
+                                         isWarenty: warenty != nil, internalWarenty: warenty.map { $0 == .internal })
+            }
         }
-        
-        addToDom(addChargeFormView)
-        
-        addChargeFormView.searchTermInput.select()
+
+        Console.clear()
+
+
+        switch configStoreProcessing.orderPricePickerMode {
+        case .manual:
+            addToDom(addChargeFormView)
+            addChargeFormView.searchTermInput.select()
+        case .selector:
+            let picker = AddChargeSelectView(form: addChargeFormView, cart: cart)
+            if focusSerialOnClose {
+                picker.onDidRemoveFromDOM { [weak self] in self?.focusDynamicSerial() }
+            }
+            addToDom(picker)
+        }
         
     }
 

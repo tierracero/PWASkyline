@@ -45,7 +45,6 @@ final class TripViewBeta: Div {
 
     @State private var isChangingStatus = false
 
-    private let viewSessionId = custCatchID
     private var mutationGeneration = UUID()
 
     @State var financialView:  FinancialView = .charges
@@ -1153,7 +1152,7 @@ final class TripViewBeta: Div {
     }
 
     private func deliverItem(_ merchandiseItemId: UUID, comment: String, files: [String]) {
-        guard isInDOM, viewSessionId == custCatchID, !isChangingStatus, trip.merchandise.count > 1,
+        guard isInDOM, !isChangingStatus, trip.merchandise.count > 1,
               let item = trip.merchandise.first(where: { $0.id == merchandiseItemId }),
               let assetItemId = item.merchandiseId else { return }
         guard trip.merchandise.filter({
@@ -1170,7 +1169,6 @@ final class TripViewBeta: Div {
         }
 
         let tripId = trip.id
-        let sessionId = viewSessionId
         let generation = UUID()
         mutationGeneration = generation
         let statusChanged = statusChangedCallback
@@ -1185,7 +1183,6 @@ final class TripViewBeta: Div {
         ) { [weak self] response in
             loadingView.hide()
             self?.isChangingStatus = false
-            guard custCatchID == sessionId else { return }
             guard let response else {
                 showError(.comunicationError, .serverConextionError)
                 return
@@ -1215,7 +1212,7 @@ final class TripViewBeta: Div {
                 ? "Activo entregado. Viaje completado."
                 : "Activo entregado. Activos pendientes: \(result.remainingAssetItems).")
             self?.refreshAfterMutation(
-                tripId: tripId, sessionId: sessionId, generation: generation,
+                tripId: tripId, generation: generation,
                 expectedStatus: result.tripStatus, deliveredItemId: merchandiseItemId
             )
         }
@@ -1226,7 +1223,7 @@ final class TripViewBeta: Div {
         comment: String,
         media: [CustCommercialTripsComponents.ChangeTripStatusMedia]
     ) {
-        guard isInDOM, viewSessionId == custCatchID, !isChangingStatus, trip.status != newStatus else { return }
+        guard isInDOM, !isChangingStatus, trip.status != newStatus else { return }
 
         let comment = comment.trimmingCharacters(in: .whitespacesAndNewlines)
         if let error = ConfirmTripStatusUpdate.validationError(
@@ -1238,7 +1235,6 @@ final class TripViewBeta: Div {
         }
 
         let tripId = trip.id
-        let sessionId = custCatchID
         let generation = UUID()
         mutationGeneration = generation
         let statusChanged = statusChangedCallback
@@ -1253,7 +1249,6 @@ final class TripViewBeta: Div {
         ) { [weak self] response in
             loadingView.hide()
             self?.isChangingStatus = false
-            guard custCatchID == sessionId else { return }
 
             guard let response else {
                 showError(.comunicationError, .serverConextionError)
@@ -1272,18 +1267,18 @@ final class TripViewBeta: Div {
             showSuccess(.operacionExitosa, "Estatus actualizado")
             
             self?.refreshAfterMutation(
-                tripId: tripId, sessionId: sessionId, generation: generation, expectedStatus: newStatus
+                tripId: tripId, generation: generation, expectedStatus: newStatus
             )
         }
     }
 
     private func refreshAfterMutation(
-        tripId: UUID, sessionId: UUID, generation: UUID,
+        tripId: UUID, generation: UUID,
         expectedStatus: FiscalTripFollowupStatus, deliveredItemId: UUID? = nil
     ) {
         guard isInDOM, mutationGeneration == generation else { return }
         API.custCommercialTrips.getTrip(tripId: .id(tripId)) { [weak self] refreshed in
-            guard custCatchID == sessionId, let self, self.isInDOM,
+            guard let self, self.isInDOM,
                   self.mutationGeneration == generation, self.trip.status == expectedStatus,
                   let refreshed, refreshed.status == .ok, let payload = refreshed.data,
                   payload.trip.id == tripId, payload.trip.status == expectedStatus else { return }

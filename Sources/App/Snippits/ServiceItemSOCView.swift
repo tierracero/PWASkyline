@@ -106,11 +106,9 @@ class ServiceItemSOCView: Div {
     private func toggleFavorite() {
         guard !saving else { return }
         let next = !favorite
-        let session = custCatchID
         saving = true
         API.custSOCV1.isFavorite(socId: soc.id, isFavorite: next) { response in
             self.saving = false
-            guard session == custCatchID else { return }
             guard let response else {
                 showError(.comunicationError, .serverConextionError)
                 return

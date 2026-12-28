@@ -529,8 +529,8 @@ private func authenticatedURL(
     version: ServerVersion?,
     service: String
 ) -> String {
-    let server = "https://api.tierracero.co"
-    /*
+    var server = "https://api.tierracero.co"
+    
     switch developmentMode {
     case .local:
         server = "https://localhost:8800/api"
@@ -539,7 +539,7 @@ private func authenticatedURL(
     case .produccion:
         break
     }
-    */
+
     return requestURL(server: server, route: route, version: version, service: service)
 }
 

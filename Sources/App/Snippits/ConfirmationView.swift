@@ -72,15 +72,42 @@ public class ConfirmationView: Div {
        .class(.textFiledBlackDark)
        .height(92.px)
     
-    lazy var negativeButton = ULargeButton(self.type.negative)
-    .width(100.percent)
-    .custom("border", "1px solid rgba(255, 104, 96, 0.55)")
-    .custom("color", "#ff8a82")
-    .id("no")
-    .onClick {
-        self.processRresponse(isConfimed: false)
+    private lazy var negativeButton: ULargeButton = responseButton(positive: false)
+        .custom("border", "1px solid rgba(255, 104, 96, 0.55)")
+        .custom("color", "#ff8a82")
+
+    private lazy var positiveButton: ULargeButton = responseButton(positive: true)
+
+    private func responseButton(positive: Bool) -> ULargeButton {
+        ULargeButton(positive ? type.positive : type.negative)
+            .attribute("type", "button")
+            .width(100.percent)
+            .id(positive ? "ok" : "no")
+            .custom("outline-offset", "2px")
+            .onFocus { button in button.custom("outline", "2px solid #ffbf16") }
+            .onBlur { button in button.custom("outline", "none") }
+            .onClick { [weak self] in self?.processRresponse(isConfimed: positive) }
+            .onKeyDown { [weak self] _, event in
+                guard let self, !event.isComposing, !event.altKey, !event.ctrlKey, !event.metaKey else { return }
+                switch event.key {
+                case "ArrowLeft", "ArrowRight":
+                    event.preventDefault()
+                    event.stopPropagation()
+                    if event.key == "ArrowLeft" && self.type != .ok {
+                        self.negativeButton.focus()
+                    } else {
+                        self.positiveButton.focus()
+                    }
+                case "Enter":
+                    event.preventDefault()
+                    event.stopPropagation()
+                    if !event.repeat { self.processRresponse(isConfimed: positive) }
+                default:
+                    break
+                }
+            }
     }
-    
+
     @DOM public override var body: DOM.Content {
         VPopUp(.fitContent(w: 620)) {
             VHeader(self.title, icon: "icon_alert.png") {
@@ -116,12 +143,7 @@ public class ConfirmationView: Div {
                 }
 
                 VGrid(self.type == .ok ? .full : .half) {
-                    ULargeButton(self.type.positive)
-                    .width(100.percent)
-                    .id("ok")
-                    .onClick {
-                        self.processRresponse(isConfimed: true)
-                    }
+                    self.positiveButton
                 }
             }
         }
@@ -137,12 +159,20 @@ public class ConfirmationView: Div {
         left(0.px)
         top(0.px)
         
-        if type == .ok {
-            negativeButton.hidden(true)
+        onKeyDown { [weak self] _, event in
+            guard event.key == "Escape", !event.isComposing else { return }
+            event.preventDefault()
+            event.stopPropagation()
+            if !event.repeat { self?.remove() }
         }
-        
     }
-    
+
+    public override func didAddToDOM() {
+        super.didAddToDOM()
+        let initialButton = type == .ok ? positiveButton : negativeButton
+        initialButton.focus(preventScroll: true)
+    }
+
     func processRresponse(isConfimed: Bool) {
         
         /// Porcess positive answer

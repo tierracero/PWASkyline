@@ -26,9 +26,8 @@ extension ToolsView.SystemSettings {
         ) {
             self.configStoreProcessing = configStoreProcessing
             self.configContactTags = configContactTags
-            
+            self.orderPricePickerMode = configStoreProcessing.orderPricePickerMode.rawValue
             super.init()
-            
         }
 
         required init() {
@@ -63,6 +62,7 @@ extension ToolsView.SystemSettings {
         /// CustOrderGridView
         /// list, calendar
         @State var gridView: String = ""
+        @State var orderPricePickerMode: String
         
         /// `ConfirmationMode`
         /// strict, recomended, unrecomended
@@ -389,6 +389,10 @@ extension ToolsView.SystemSettings {
 
         lazy var moduleProfileCommertialAssetCheckbox = InputCheckbox().toggle(self.$moduleProfileCommertialAsset)
         
+        lazy var orderPricePickerModeSelect = Select(self.$orderPricePickerMode)
+            .class(.textFiledBlackDark)
+            .attribute("aria-label", "Precio de la orden")
+
         lazy var gridViewSelect = Select(self.$gridView)
             .class(.textFiledBlackDark)
             .width(95.percent)
@@ -1290,6 +1294,15 @@ extension ToolsView.SystemSettings {
                 }
                 Div().clear(.both).height(7.px)
                 
+                Div {
+                    Label("Precio de la orden").color(.lightGray)
+                    self.orderPricePickerModeSelect
+                    Div(self.$orderPricePickerMode.map {
+                        ConfigOrderPricePickerMode(rawValue: $0)?.helpText ?? ""
+                    })
+                }
+                .marginBottom(7.px)
+
                 /// Default Grid View
                 Div{
                     Div{
@@ -2729,6 +2742,13 @@ extension ToolsView.SystemSettings {
                 )
             }
             
+            for mode in ConfigOrderPricePickerMode.allCases {
+                orderPricePickerModeSelect.appendChild(
+                    Option(mode.description).value(mode.rawValue)
+                        .selected(mode.rawValue == orderPricePickerMode)
+                )
+            }
+
             /// `gridViewSelect`
             CustOrderGridView.allCases.forEach { view in
                 gridViewSelect.appendChild(
@@ -4204,7 +4224,8 @@ extension ToolsView.SystemSettings {
                 rewardsPrograme: rewardsPrograme,
                 orderSerialization: orderSerialization,
                 fiscalSerialization: fiscalSerialization,
-                saleSerialization: saleSerialization
+                saleSerialization: saleSerialization,
+                orderPricePickerMode: ConfigOrderPricePickerMode(rawValue: orderPricePickerMode) ?? .manual
             )
             
             let configContactTags = ConfigContactTags(
@@ -4225,7 +4246,6 @@ extension ToolsView.SystemSettings {
             API.custAPIV1.saveConfigs(
                 configStoreProcessing: configStoreProcessing,
                 configContactTags: configContactTags,
-                configServiceTags: nil,
                 configGeneral: nil
             ) { resp in
                 
@@ -4241,6 +4261,7 @@ extension ToolsView.SystemSettings {
                     return
                 }
                 
+                updateCachedOrderPricePickerMode(configStoreProcessing.orderPricePickerMode)
                 showSuccess(.operacionExitosa, "Actualizado")
                 
             }
@@ -4253,6 +4274,7 @@ extension ToolsView.SystemSettings {
             $moduleProfileRental.removeAllListeners()
             $moduleProfileDate.removeAllListeners()
             $gridView.removeAllListeners()
+            $orderPricePickerMode.removeAllListeners()
             $accountMobileConfirmationMode.removeAllListeners()
             $accountIdConfirmationMode.removeAllListeners()
             $orderMobileConfirmationMode.removeAllListeners()

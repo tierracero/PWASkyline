@@ -60,6 +60,10 @@ Always ask the user for confirmation before running any build or test command. D
 
 No work is complete without concrete evidence: a focused build/test/lint/manual validation result where feasible, a reviewed diff, and git status confirming only intended files changed.
 
+## UI Confirmations
+
+Use the shared `ConfirmationView` in `Sources/App/Snippits/ConfirmationView.swift` for every in-app confirmation. Present it with `addToDom(confirmation, presentation: .glass)`, preserve the underlying view and selections on cancel, and perform the action only when `isConfirmed` is true.
+
 ## UI Theme Invariants
 
 - TripController UI roots apply `TCTripBetaTheme` first and `TCCrystalSurfaceTheme` with the `.trip` variant second. Trip-specific crystal selectors must remain more specific than legacy `tc-trip-beta-theme` selectors so the crystal controls win the cascade.

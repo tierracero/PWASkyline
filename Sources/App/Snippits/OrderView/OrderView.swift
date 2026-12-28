@@ -2514,14 +2514,13 @@ class OrderView: Div {
         attribute("aria-busy", true, .trueFalse)
         // MessageGrid owns its existing deferred first render.
         messageGrid.notes = notes
-        hydrateConsoleSection(0, generation: consoleBootGeneration, sessionId: custCatchID)
+        hydrateConsoleSection(0, generation: consoleBootGeneration)
     }
 
-    private func hydrateConsoleSection(_ section: Int, generation: Int, sessionId: UUID) {
+    private func hydrateConsoleSection(_ section: Int, generation: Int) {
         Dispatch.asyncAfter(0.025) { [weak self] in
             guard let self, self.isInDOM,
-                  self.consoleBootGeneration == generation,
-                  custCatchID == sessionId else { return }
+                  self.consoleBootGeneration == generation else { return }
 
             switch section {
             case 0:
@@ -2536,7 +2535,7 @@ class OrderView: Div {
             }
 
             if section < 3 {
-                self.hydrateConsoleSection(section + 1, generation: generation, sessionId: sessionId)
+                self.hydrateConsoleSection(section + 1, generation: generation)
             }
             else {
                 self.finishConsoleBoot()
@@ -2551,11 +2550,9 @@ class OrderView: Div {
 
         // The real panels construct in place after hydration; no loading overlay.
         let generation = consoleBootGeneration
-        let sessionId = custCatchID
         Dispatch.asyncAfter(0.95) { [weak self] in
             guard let self, self.isInDOM,
-                  self.consoleBootGeneration == generation,
-                  custCatchID == sessionId else { return }
+                  self.consoleBootGeneration == generation else { return }
             self.removeClass(Class(TCOrderViewClass.constructing))
         }
 
@@ -3577,6 +3574,7 @@ class OrderView: Div {
             socIds.append(id)
         }
         
+        let cart = AddChargeSelectView.ProductCart()
         let addChargeFormView = AddChargeFormView(
             accountId: self.order.custAcct,
             allowManualCharges: true,
@@ -3590,9 +3588,10 @@ class OrderView: Div {
             let view = ConfirmProductViewNew(
                 accountId: self.order.custAcct,
                 costType: .cost_a,
+                usePublicPrice: cart.enabled,
                 authorizationContext: .order,
                 pocid: id,
-                selectedInventoryIDs: [],
+                selectedInventoryIDs: cart.inventoryIDs,
                 blockPurchaseOrders: false,
                 isWarenty: isWarenty,
                 internalWarenty: internalWarenty
@@ -3610,112 +3609,127 @@ class OrderView: Div {
                     return
                 }
 
-                loadingView.show()
-                                                
-                API.custOrderV1.addCharge(
-                    orderId: self.order.id,
-                    item: .product(.init(
-                        description: "\(poc.upc) \(poc.name) \(poc.model)".purgeSpaces,
-                        pocId: poc.id,
-                        from: soldObjectFrom,
-                        units: units,
-                        price: price,
-                        warenty: warenty
-                    ))
-                ) { resp in
-                            
-                    loadingView.hide()
-                    
-                    guard let resp else {
-                        showError(.comunicationError, .serverConextionError)
-                        return
-                    }
+                let quantity: Int
+                let ids: [UUID]
+                switch units {
+                case .units(let count):
+                    quantity = count
+                    ids = []
+                case .ids(let selected):
+                    quantity = selected.count
+                    ids = selected
+                case .serilized(let series):
+                    quantity = series.count
+                    ids = []
+                }
+                cart.confirm(name: poc.name, quantity: quantity, price: price, ids: ids) {
+                    loadingView.show()
 
-                    guard resp.status == .ok else {
-                        showError(.generalError, resp.msg)
-                        return
-                    }
-
-                    guard let payload = resp.data else {
-                        showError(.generalError, .unexpenctedMissingPayload)
-                        return
-                    }
-                
-                    var pocs:[CustPOCInventoryOrderView] = []
-                    
-                    payload.chargeIds.forEach { id in
-
-                        pocs.append(.init(
-                            itemId: id,
-                            id: id,
-                            POC: poc.id,
-                            soldType: .order,
-                            custStore: storeid,
-                            custStoreBodegas: nil,
-                            custStoreSecciones: nil,
-                            comision: 0,
-                            points: 0,
-                            premierPoints: 0,
-                            series: "",
-                            warentSelfTo: nil,
-                            warentFabricTo: nil,
-                            soldPrice: price,
+                    API.custOrderV1.addCharge(
+                        orderId: self.order.id,
+                        item: .product(.init(
+                            description: "\(poc.upc) \(poc.name) \(poc.model)".purgeSpaces,
                             pocId: poc.id,
-                            upc: poc.upc,
-                            name: poc.name,
-                            brand: poc.brand,
-                            model: poc.model,
-                            status: .sold
+                            from: soldObjectFrom,
+                            units: units,
+                            price: price,
+                            warenty: warenty
                         ))
+                    ) { resp in
+
+                        loadingView.hide()
+
+                        guard let resp else {
+                            showError(.comunicationError, .serverConextionError)
+                            return
+                        }
+
+                        guard resp.status == .ok else {
+                            showError(.generalError, resp.msg)
+                            return
+                        }
+
+                        guard let payload = resp.data else {
+                            showError(.generalError, .unexpenctedMissingPayload)
+                            return
+                        }
+
+                        var pocs:[CustPOCInventoryOrderView] = []
+
+                        payload.chargeIds.forEach { id in
+
+                            pocs.append(.init(
+                                itemId: id,
+                                id: id,
+                                POC: poc.id,
+                                soldType: .order,
+                                custStore: storeid,
+                                custStoreBodegas: nil,
+                                custStoreSecciones: nil,
+                                comision: 0,
+                                points: 0,
+                                premierPoints: 0,
+                                series: "",
+                                warentSelfTo: nil,
+                                warentFabricTo: nil,
+                                soldPrice: price,
+                                pocId: poc.id,
+                                upc: poc.upc,
+                                name: poc.name,
+                                brand: poc.brand,
+                                model: poc.model,
+                                status: .sold
+                            ))
+
+                        }
+
+                        let tr = OldChargeTrRow(pocs: pocs) { viewId in
+                            self.editPoc(viewId: viewId, ids: payload.chargeIds )
+                        }
+                            .color(.gray)
+
+                        self.chargesRefrence[tr.viewId] = tr
+
+                        self.chargesTable.appendChild(tr)
+
+                        payload.chargeIds.forEach { id in
+
+                            let obj: CustPOCInventoryOrderView = .init(
+                              itemId: id,
+                                id: id,
+                                POC: poc.id,
+                                soldType: .order,
+                                custStore: storeid,
+                                custStoreBodegas: nil,
+                                custStoreSecciones: nil,
+                                comision: 0,
+                                points: 0,
+                                premierPoints: 0,
+                                series: "",
+                                warentSelfTo: nil,
+                                warentFabricTo: nil,
+                                soldPrice: price,
+                                pocId: poc.id,
+                                upc: poc.upc,
+                                name: poc.name,
+                                brand: poc.brand,
+                                model: poc.model,
+                                status: .sold
+                            )
+
+                            pocsCatch[self.order.id]?.append(obj)
+
+                            self.pocs.append(obj)
+
+                        }
+
+                        if payload.chargeIds.isEmpty {
+                            showSuccess(.operacionExitosa, "Producto agregado, refreque el folio para ver los cambios")
+                        }
+
+                        self.calcBalance()
 
                     }
-                    
-                    let tr = OldChargeTrRow(pocs: pocs) { viewId in
-                        self.editPoc(viewId: viewId, ids: payload.chargeIds )
-                    }
-                        .color(.gray)
-                    
-                    self.chargesRefrence[tr.viewId] = tr
-                    
-                    self.chargesTable.appendChild(tr)
-                
-                    payload.chargeIds.forEach { id in
-                        
-                        let obj: CustPOCInventoryOrderView = .init(
-                          itemId: id,
-                            id: id,
-                            POC: poc.id,
-                            soldType: .order,
-                            custStore: storeid,
-                            custStoreBodegas: nil,
-                            custStoreSecciones: nil,
-                            comision: 0,
-                            points: 0,
-                            premierPoints: 0,
-                            series: "",
-                            warentSelfTo: nil,
-                            warentFabricTo: nil,
-                            soldPrice: price,
-                            pocId: poc.id,
-                            upc: poc.upc,
-                            name: poc.name,
-                            brand: poc.brand,
-                            model: poc.model,
-                            status: .sold
-                        )
-                        
-                        pocsCatch[self.order.id]?.append(obj)
-                        
-                        self.pocs.append(obj)
-                        
-                    }
-                    
-                    if payload.chargeIds.isEmpty {
-                        showSuccess(.operacionExitosa, "Producto agregado, refreque el folio para ver los cambios")
-                    }
-                    
-                    self.calcBalance()
-                    
                 }
 
             }
@@ -3855,36 +3869,37 @@ class OrderView: Div {
                     return
                 }
 
-                loadingView.show()
-
                 let view = ConfirmProductItemView(
                     poc: item,
                     item: payload.prod,
                     warenty: warenty
                 ) { item in
                     
-                    API.custOrderV1.addCharge(
-                        orderId: self.order.id,
-                        item: .product(item)
-                    ) { resp in
+                    cart.confirm(name: item.description, quantity: 1, price: item.price, ids: [payload.prod.id]) {
+                        loadingView.show()
+                        API.custOrderV1.addCharge(
+                            orderId: self.order.id,
+                            item: .product(item)
+                        ) { resp in
 
-                        loadingView.hide()
-                        
-                        guard let resp = resp else {
-                            showError(.comunicationError, .serverConextionError)
-                            return
-                        }
-                        
-                        guard resp.status == .ok else {
-                            showError(.generalError, resp.msg)
-                            return
-                        }
-                        
-                        guard let payload = resp.data else {
-                            showError( .unexpectedResult, .unexpenctedMissingPayload)
-                            return
-                        }
+                            loadingView.hide()
 
+                            guard let resp = resp else {
+                                showError(.comunicationError, .serverConextionError)
+                                return
+                            }
+
+                            guard resp.status == .ok else {
+                                showError(.generalError, resp.msg)
+                                return
+                            }
+
+                            guard let payload = resp.data else {
+                                showError( .unexpectedResult, .unexpenctedMissingPayload)
+                                return
+                            }
+
+                        }
                     }
 
                 }
@@ -3893,9 +3908,13 @@ class OrderView: Div {
                            
             }
         }
-        addToDom(addChargeFormView)
-        
-        addChargeFormView.searchTermInput.select()
+        switch configStoreProcessing.orderPricePickerMode {
+        case .manual:
+            addToDom(addChargeFormView)
+            addChargeFormView.searchTermInput.select()
+        case .selector:
+            addToDom(AddChargeSelectView(form: addChargeFormView, cart: cart))
+        }
         
     }
 

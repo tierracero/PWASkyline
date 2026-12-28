@@ -176,13 +176,23 @@ final class CustAssetItemCreateOrder: Div {
             return
         }
         let equipment = EquipmentObject(
-            type: .assetItem, relId: item.id,
-            IDTag1: item.serial ?? "", IDTag2: item.folio,
+            type: .assetItem,
+            relId: item.id,
+            systemSubcategory: "other",
+            IDTag1: item.serial ?? "",
+            IDTag2: item.folio,
             tag1: payload.department?.name ?? "Activo Comercial",
-            tag2: payload.asset.model, tag3: payload.asset.brand,
-            tag4: "", tag5: "", tag6: "",
-            tagCheck1: false, tagCheck2: false, tagCheck3: false,
-            tagCheck4: false, tagCheck5: false, tagCheck6: false,
+            tag2: payload.asset.model,
+            tag3: payload.asset.brand,
+            tag4: "",
+            tag5: "",
+            tag6: "",
+            tagCheck1: false,
+            tagCheck2: false,
+            tagCheck3: false,
+            tagCheck4: false,
+            tagCheck5: false,
+            tagCheck6: false,
             tagDescr: description
         )
         API.custOrderV1.create(

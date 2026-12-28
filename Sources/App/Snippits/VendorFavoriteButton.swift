@@ -54,7 +54,6 @@ final class VendorFavoriteButton: Div {
         }
 
         let favorite = !self.favorite.wrappedValue
-        let sessionId = custCatchID
         isSaving.wrappedValue = true
 
         let favoriteState = self.favorite
@@ -66,10 +65,6 @@ final class VendorFavoriteButton: Div {
             favorite: favorite
         ) { resp in
             savingState.wrappedValue = false
-
-            guard custCatchID == sessionId else {
-                return
-            }
 
             guard let resp else {
                 showError(.comunicationError, .serverConextionError)
