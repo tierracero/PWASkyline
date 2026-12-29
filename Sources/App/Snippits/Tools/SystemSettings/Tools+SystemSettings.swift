@@ -239,6 +239,7 @@ extension ToolsView {
                     return
                 }
                 
+                configServiceTags = payload.configServiceTags
                 CatchControler.shared.cacheServiceOrderSettings(
                     category: payload.systemCategories,
                     records: payload.subcategoryConfigs

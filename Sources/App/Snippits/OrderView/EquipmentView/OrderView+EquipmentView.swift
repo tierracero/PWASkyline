@@ -22,7 +22,9 @@ extension OrderView {
         private var equipmentTags: ConfigServiceTags { serviceTagsForEquipment(equipment.systemSubcategory) }
         var equipment: CustOrderLoadFolioEquipments
         private var recordedSubcategory: (any SystemSubcategory)? {
-            ServiceOrderSubcategoryFields.recordedSubcategory(key: equipment.systemSubcategory, type: equipment.tag3)
+            guard equipment.type == .equipment, let settings = CatchControler.shared.serviceOrderSettings,
+                  settings.systemCategories != .classic, settings.subcategoryConfigs[equipment.systemSubcategory]?.active == true else { return nil }
+            return settings.systemCategories.subcategories.first { $0.rawValue == equipment.systemSubcategory }
         }
 
         var hideControls: Bool
@@ -141,177 +143,222 @@ extension OrderView {
 
         var pendingSpareEvent: UUID? = nil
         
-        lazy var idTag1 = InputText(self.$_idTag1)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.idTagPlaceholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "idTag1"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var idTag2 = InputText(self.$_idTag2)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.secondIDTagPlaceholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "idTag2"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var tag1 = InputText(self.$_tag1)
-            .readonly(recordedSubcategory?.tag1 != nil)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.tag1Placeholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "tag1"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var tag2 = InputText(self.$_tag2)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.tag2Placeholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "tag2"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var tag3 = InputText(self.$_tag3)
-            .readonly(recordedSubcategory != nil)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.tag3Placeholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "tag3"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var tag4 = InputText(self.$_tag4)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.tag4Placeholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "tag4"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var tag5 = InputText(self.$_tag5)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.tag5Placeholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "tag5"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var tag6 = InputText(self.$_tag6)
-            .autocomplete(.off)
-            .placeholder(self.equipmentTags.tag6Placeholder)
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .onFocus {
-                self.selectEquipmentField = "tag6"
-            }
-            .onBlur {
-                self.selectEquipmentField = ""
-            }
-        
-        lazy var descr = TextArea(self.$_descr)
-            .placeholder(self.equipmentTags.tagDescrPlaceholder)
-            .custom("width","calc(100% - 18px)")
-            .placeholder("Nombre Producto")
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .fontSize(20.px)
-            .height(100.px)
-            .hidden(self.$editMode.map{!$0})
-        
-        lazy var diagnosticTextArea = TextArea(self.$diagnostic)
-            .placeholder(self.equipmentTags.tagDescrPlaceholder)
-            .custom("width","calc(100% - 18px)")
-            .placeholder("Nombre Producto")
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .fontSize(20.px)
-            .height(100.px)
-            .hidden(self.$editMode.map{!$0})
-        
-        lazy var resolutionTextArea = TextArea(self.$resolution)
-            .placeholder(self.equipmentTags.tagDescrPlaceholder)
-            .custom("width","calc(100% - 18px)")
-            .placeholder("Nombre Producto")
-            .class(.textFiledBlackDark)
-            .width(93.percent)
-            .fontSize(20.px)
-            .height(100.px)
-            .hidden(self.$editMode.map{!$0})
-        
-        lazy var checkTag1 = InputCheckbox(self.$_checkTag1)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag1Name)
+        var idTag1: InputText {
+            InputText(self.$_idTag1)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.idTagPlaceholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "idTag1"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag2 = InputCheckbox(self.$_checkTag2)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag2Name)
+        var idTag2: InputText {
+            InputText(self.$_idTag2)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.secondIDTagPlaceholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "idTag2"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag3 = InputCheckbox(self.$_checkTag3)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag3Name)
+        var tag1: InputText {
+            InputText(self.$_tag1)
+                .readonly(recordedSubcategory?.tag1 != nil)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.tag1Placeholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "tag1"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag4 = InputCheckbox(self.$_checkTag4)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag4Name)
+        var tag2: InputText {
+            InputText(self.$_tag2)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.tag2Placeholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "tag2"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag5 = InputCheckbox(self.$_checkTag5)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag5Name)
+        var tag3: InputText {
+            InputText(self.$_tag3)
+                .readonly(recordedSubcategory != nil)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.tag3Placeholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "tag3"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag6 = InputCheckbox(self.$_checkTag6)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag6Name)
+        var tag4: InputText {
+            InputText(self.$_tag4)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.tag4Placeholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "tag4"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag7 = InputCheckbox(self.$_checkTag7)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag7Name)
+        var tag5: InputText {
+            InputText(self.$_tag5)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.tag5Placeholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "tag5"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag8 = InputCheckbox(self.$_checkTag8)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag8Name)
+        var tag6: InputText {
+            InputText(self.$_tag6)
+                .autocomplete(.off)
+                .placeholder(self.equipmentTags.tag6Placeholder)
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .onFocus {
+                    self.selectEquipmentField = "tag6"
+                }
+                .onBlur {
+                    self.selectEquipmentField = ""
+                }
+        }
 
-        lazy var checkTag9 = InputCheckbox(self.$_checkTag9)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag9Name)
+        var descr: TextArea {
+            TextArea(self.$_descr)
+                .placeholder(self.equipmentTags.tagDescrPlaceholder)
+                .custom("width","calc(100% - 18px)")
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .fontSize(20.px)
+                .height(100.px)
+                .hidden(self.$editMode.map{!$0})
+        }
 
-        lazy var checkTag10 = InputCheckbox(self.$_checkTag10)
-            .disabled(self.$isDisabled)
-            .attribute("aria-label", self.equipmentTags.checkTag10Name)
+        var diagnosticTextArea: TextArea {
+            TextArea(self.$diagnostic)
+                .placeholder(self.equipmentTags.tagDescrPlaceholder)
+                .custom("width","calc(100% - 18px)")
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .fontSize(20.px)
+                .height(100.px)
+                .hidden(self.$editMode.map{!$0})
+        }
+
+        var resolutionTextArea: TextArea {
+            TextArea(self.$resolution)
+                .placeholder(self.equipmentTags.tagDescrPlaceholder)
+                .custom("width","calc(100% - 18px)")
+                .class(.textFiledBlackDark)
+                .width(93.percent)
+                .fontSize(20.px)
+                .height(100.px)
+                .hidden(self.$editMode.map{!$0})
+        }
+
+        var checkTag1: InputCheckbox {
+            InputCheckbox(self.$_checkTag1)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag1Name)
+        }
+
+        var checkTag2: InputCheckbox {
+            InputCheckbox(self.$_checkTag2)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag2Name)
+        }
+
+        var checkTag3: InputCheckbox {
+            InputCheckbox(self.$_checkTag3)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag3Name)
+        }
+
+        var checkTag4: InputCheckbox {
+            InputCheckbox(self.$_checkTag4)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag4Name)
+        }
+
+        var checkTag5: InputCheckbox {
+            InputCheckbox(self.$_checkTag5)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag5Name)
+        }
+
+        var checkTag6: InputCheckbox {
+            InputCheckbox(self.$_checkTag6)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag6Name)
+        }
+
+        var checkTag7: InputCheckbox {
+            InputCheckbox(self.$_checkTag7)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag7Name)
+        }
+
+        var checkTag8: InputCheckbox {
+            InputCheckbox(self.$_checkTag8)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag8Name)
+        }
+
+        var checkTag9: InputCheckbox {
+            InputCheckbox(self.$_checkTag9)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag9Name)
+        }
+
+        var checkTag10: InputCheckbox {
+            InputCheckbox(self.$_checkTag10)
+                .disabled(self.$isDisabled)
+                .attribute("aria-label", self.equipmentTags.checkTag10Name)
+        }
 
         /**  `` /General Input Items `` */
         
         @DOM override var body: DOM.Content {
+            ForEach(CatchControler.shared.$equipmentSettingsRevision.map { [$0] }) { _ in
+                self.equipmentContent
+            }.custom("display", "contents")
+        }
+
+        @DOM private var equipmentContent: DOM.Content {
             
             Div{
                 // IDTag1
@@ -401,7 +448,7 @@ extension OrderView {
                         .hidden(self.$editMode.map{ !$0 })
                 }
                 .marginTop(1.px)
-                .hidden(!self.equipmentTags.tag3 && self.recordedSubcategory == nil)
+                .hidden(!self.equipmentTags.tag3)
                 
                 // Tag4
                 Div {
@@ -1256,9 +1303,9 @@ extension OrderView {
                             
                             self._idTag1 = self.equipment.IDTag1
                             self._idTag2 = self.equipment.IDTag2
-                            self._tag1 = self.recordedSubcategory?.tag1 ?? self.equipment.tag1
+                            self._tag1 = self.equipment.tag1
                             self._tag2 = self.equipment.tag2
-                            self._tag3 = self.recordedSubcategory?.description ?? self.equipment.tag3
+                            self._tag3 = self.equipment.tag3
                             self._tag4 = self.equipment.tag4
                             self._tag5 = self.equipment.tag5
                             self._tag6 = self.equipment.tag6
@@ -1349,8 +1396,8 @@ extension OrderView {
                                 
                                 if self.equipment.type == .equipment, let field = self.equipmentTags.missingRequiredField(
                                     identifier: self._idTag1,
-                                    tags: [self.recordedSubcategory?.tag1 ?? self._tag1, self._tag2,
-                                           self.recordedSubcategory?.description ?? self._tag3,
+                                    tags: [self._tag1, self._tag2,
+                                           self._tag3,
                                            self._tag4, self._tag5, self._tag6, self._tag7, self._tag8, self._tag9, self._tag10],
                                     choices: [self._selectTag1, self._selectTag2, self._selectTag3, self._selectTag4, self._selectTag5,
                                               self._selectTag6, self._selectTag7, self._selectTag8, self._selectTag9, self._selectTag10]
@@ -1376,9 +1423,9 @@ extension OrderView {
                                     id: self.equipment.id,
                                     IDTag1: self._idTag1,
                                     IDTag2: self._idTag2,
-                                    tag1: self.recordedSubcategory?.tag1 ?? self._tag1,
+                                    tag1: self._tag1,
                                     tag2: self._tag2,
-                                    tag3: self.recordedSubcategory?.description ?? self._tag3,
+                                    tag3: self._tag3,
                                     tag4: self._tag4,
                                     tag5: self._tag5,
                                     tag6: self._tag6,
@@ -1774,11 +1821,11 @@ extension OrderView {
             
             _idTag2 = equipment.IDTag2
             
-            _tag1 = recordedSubcategory?.tag1 ?? equipment.tag1
+            _tag1 = equipment.tag1
             
             _tag2 = equipment.tag2
             
-            _tag3 = recordedSubcategory?.description ?? equipment.tag3
+            _tag3 = equipment.tag3
             
             _tag4 = equipment.tag4
             

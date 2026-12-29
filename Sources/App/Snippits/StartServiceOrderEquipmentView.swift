@@ -1794,7 +1794,7 @@ class StartServiceOrderEquipmentView: Div {
         let item = EquipmentObject(
             type: .equipment,
             relId: nil,
-            systemSubcategory: subcategoryFields.selected?.rawValue ?? "other",
+            systemSubcategory: subcategoryFields.selected?.rawValue ?? equipment?.systemSubcategory ?? "",
             refid: refid,
             IDTag1: _idTag1,
             IDTag2: _idTag2,

@@ -30,7 +30,10 @@ public final class CatchControler {
         let subcategoryConfigs: [String: CustComponents.SystemSubcategoryRecord]
     }
 
-    private(set) var serviceOrderSettings: ServiceOrderSettings?
+    @State var equipmentSettingsRevision = 0
+    private(set) var serviceOrderSettings: ServiceOrderSettings? {
+        didSet { equipmentSettingsRevision += 1 }
+    }
 
     func cacheServiceOrderSettings(
         category: SystemCategories,

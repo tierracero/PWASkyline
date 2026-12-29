@@ -352,6 +352,7 @@ extension ToolsView.SystemSettings {
                 })
                 return
             }
+            configServiceTags = confirmed.configServiceTags
             CatchControler.shared.cacheServiceOrderSettings(
                 category: confirmed.systemCategories,
                 records: confirmed.subcategoryConfigs
