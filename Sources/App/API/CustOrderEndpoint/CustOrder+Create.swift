@@ -35,7 +35,7 @@ extension CustOrderComponents {
         payment: [PaymentObject],
         equipments: [EquipmentObject],
         files: [String],
-        evidenceFiles: [OrderEvidenceFile]? = nil,
+        evidenceFiles: [OrderEvidenceFile] = [],
         callback: @escaping ( (_ resp: APIResponse?) -> () )) {
         sendPost(
             rout,
