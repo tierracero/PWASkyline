@@ -460,6 +460,46 @@ extension ToolsView.SystemSettings {
         @State var checkTag10: Bool
         @State var checkTag10Name: String
 
+        let evidenceIn1: ServiceEvidenceSlotEditor
+
+        let evidenceIn2: ServiceEvidenceSlotEditor
+        
+        let evidenceIn3: ServiceEvidenceSlotEditor
+        
+        let evidenceIn4: ServiceEvidenceSlotEditor
+        
+        let evidenceIn5: ServiceEvidenceSlotEditor
+        
+        let evidenceIn6: ServiceEvidenceSlotEditor
+        
+        let evidenceIn7: ServiceEvidenceSlotEditor
+        
+        let evidenceIn8: ServiceEvidenceSlotEditor
+        
+        let evidenceIn9: ServiceEvidenceSlotEditor
+        
+        let evidenceIn10: ServiceEvidenceSlotEditor
+        
+        let evidenceOut1: ServiceEvidenceSlotEditor
+        
+        let evidenceOut2: ServiceEvidenceSlotEditor
+        
+        let evidenceOut3: ServiceEvidenceSlotEditor
+        
+        let evidenceOut4: ServiceEvidenceSlotEditor
+        
+        let evidenceOut5: ServiceEvidenceSlotEditor
+        
+        let evidenceOut6: ServiceEvidenceSlotEditor
+        
+        let evidenceOut7: ServiceEvidenceSlotEditor
+        
+        let evidenceOut8: ServiceEvidenceSlotEditor
+        
+        let evidenceOut9: ServiceEvidenceSlotEditor
+        
+        let evidenceOut10: ServiceEvidenceSlotEditor
+
         let selectTag1: ServiceSelectorEditor
         
         let selectTag2: ServiceSelectorEditor
@@ -568,6 +608,26 @@ extension ToolsView.SystemSettings {
             self.checkTag9Name = configServiceTags.checkTag9Name
             self.checkTag10 = configServiceTags.checkTag10
             self.checkTag10Name = configServiceTags.checkTag10Name
+            self.evidenceIn1 = ServiceEvidenceSlotEditor(1, configServiceTags.fileEvidenceIn1)
+            self.evidenceIn2 = ServiceEvidenceSlotEditor(2, configServiceTags.fileEvidenceIn2)
+            self.evidenceIn3 = ServiceEvidenceSlotEditor(3, configServiceTags.fileEvidenceIn3)
+            self.evidenceIn4 = ServiceEvidenceSlotEditor(4, configServiceTags.fileEvidenceIn4)
+            self.evidenceIn5 = ServiceEvidenceSlotEditor(5, configServiceTags.fileEvidenceIn5)
+            self.evidenceIn6 = ServiceEvidenceSlotEditor(6, configServiceTags.fileEvidenceIn6)
+            self.evidenceIn7 = ServiceEvidenceSlotEditor(7, configServiceTags.fileEvidenceIn7)
+            self.evidenceIn8 = ServiceEvidenceSlotEditor(8, configServiceTags.fileEvidenceIn8)
+            self.evidenceIn9 = ServiceEvidenceSlotEditor(9, configServiceTags.fileEvidenceIn9)
+            self.evidenceIn10 = ServiceEvidenceSlotEditor(10, configServiceTags.fileEvidenceIn10)
+            self.evidenceOut1 = ServiceEvidenceSlotEditor(1, configServiceTags.fileEvidenceOut1)
+            self.evidenceOut2 = ServiceEvidenceSlotEditor(2, configServiceTags.fileEvidenceOut2)
+            self.evidenceOut3 = ServiceEvidenceSlotEditor(3, configServiceTags.fileEvidenceOut3)
+            self.evidenceOut4 = ServiceEvidenceSlotEditor(4, configServiceTags.fileEvidenceOut4)
+            self.evidenceOut5 = ServiceEvidenceSlotEditor(5, configServiceTags.fileEvidenceOut5)
+            self.evidenceOut6 = ServiceEvidenceSlotEditor(6, configServiceTags.fileEvidenceOut6)
+            self.evidenceOut7 = ServiceEvidenceSlotEditor(7, configServiceTags.fileEvidenceOut7)
+            self.evidenceOut8 = ServiceEvidenceSlotEditor(8, configServiceTags.fileEvidenceOut8)
+            self.evidenceOut9 = ServiceEvidenceSlotEditor(9, configServiceTags.fileEvidenceOut9)
+            self.evidenceOut10 = ServiceEvidenceSlotEditor(10, configServiceTags.fileEvidenceOut10)
             self.selectTag1 = ServiceSelectorEditor(1, configServiceTags.selectTag1)
             self.selectTag2 = ServiceSelectorEditor(2, configServiceTags.selectTag2)
             self.selectTag3 = ServiceSelectorEditor(3, configServiceTags.selectTag3)
@@ -1785,6 +1845,114 @@ extension ToolsView.SystemSettings {
             Div().clear(.both).height(7.px)
 
 
+            H2("Evidencia de ingreso").color(.darkGoldenRod)
+            Div().clear(.both).height(7.px)
+            Div {
+                Div { self.evidenceIn1 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn2 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn3 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn4 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div().clear(.both)
+            }
+            Div().clear(.both).height(7.px)
+            Div {
+                Div { self.evidenceIn5 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn6 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn7 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn8 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div().clear(.both)
+            }
+            Div().clear(.both).height(7.px)
+            Div {
+                Div { self.evidenceIn9 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceIn10 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div().clear(.both)
+            }
+
+            H2("Evidencia de entrega").color(.darkGoldenRod)
+            Div().clear(.both).height(7.px)
+            Div {
+                Div { self.evidenceOut1 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut2 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut3 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut4 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div().clear(.both)
+            }
+            Div().clear(.both).height(7.px)
+            Div {
+                Div { self.evidenceOut5 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut6 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut7 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut8 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div().clear(.both)
+            }
+            Div().clear(.both).height(7.px)
+            Div {
+                Div { self.evidenceOut9 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div { self.evidenceOut10 }
+                    .padding(all: 3.px)
+                    .width(24.percent)
+                    .float(.left)
+                Div().clear(.both)
+            }
+
             // MARK: Campo de Descripcíon
             Div{
                 H2("Campo de Descripcíon")
@@ -2189,6 +2357,26 @@ extension ToolsView.SystemSettings {
                 checkTag9Name: checkTag9Name,
                 checkTag10: checkTag10,
                 checkTag10Name: checkTag10Name,
+                fileEvidenceIn1: evidenceIn1.settings,
+                fileEvidenceIn2: evidenceIn2.settings,
+                fileEvidenceIn3: evidenceIn3.settings,
+                fileEvidenceIn4: evidenceIn4.settings,
+                fileEvidenceIn5: evidenceIn5.settings,
+                fileEvidenceIn6: evidenceIn6.settings,
+                fileEvidenceIn7: evidenceIn7.settings,
+                fileEvidenceIn8: evidenceIn8.settings,
+                fileEvidenceIn9: evidenceIn9.settings,
+                fileEvidenceIn10: evidenceIn10.settings,
+                fileEvidenceOut1: evidenceOut1.settings,
+                fileEvidenceOut2: evidenceOut2.settings,
+                fileEvidenceOut3: evidenceOut3.settings,
+                fileEvidenceOut4: evidenceOut4.settings,
+                fileEvidenceOut5: evidenceOut5.settings,
+                fileEvidenceOut6: evidenceOut6.settings,
+                fileEvidenceOut7: evidenceOut7.settings,
+                fileEvidenceOut8: evidenceOut8.settings,
+                fileEvidenceOut9: evidenceOut9.settings,
+                fileEvidenceOut10: evidenceOut10.settings,
                 selectTag1: selectTag1.settings,
                 selectTag2: selectTag2.settings,
                 selectTag3: selectTag3.settings,
@@ -2298,5 +2486,77 @@ extension ToolsView.SystemSettings {
             $equipmentImage.removeAllListeners()
             $diagnosticResolutionActions.removeAllListeners()
         }
+    }
+}
+
+final class ServiceEvidenceSlotEditor: Div {
+    nonisolated override class var name: String { "div" }
+    private let position: Int
+    @State private var enabled: Bool
+    @State private var required: Bool
+    @State private var title: String
+
+    init(_ position: Int, _ slot: ServiceFileEvidenceSlot?) {
+        self.position = position
+        self.enabled = slot?.enabled ?? false
+        self.required = slot?.required ?? false
+        self.title = slot?.name ?? ""
+        super.init()
+    }
+
+    required init() { fatalError("Use init(_:_:)" ) }
+
+    var settings: ServiceFileEvidenceSlot {
+        .init(name: title, enabled: enabled, required: required)
+    }
+
+    @DOM override var body: DOM.Content {
+
+        Div {
+
+            Div {
+
+                Div {
+
+                    InputCheckbox()
+                    .toggle(self.$enabled)
+                    .float(.right)
+
+                    Div {
+                        H3("Evidencia \(self.position)")
+                        .marginTop(7.px)
+                    }
+                    .float(.left)
+
+                    Div().clear(.both)
+
+                }
+
+                Div().clear(.both).height(7.px)
+
+                Div {
+                    Label("Obligatorio")
+                    InputCheckbox().toggle(self.$required).float(.right)
+                    Div().clear(.both).height(7.px)
+                }.hidden(self.$enabled.map { !$0 })
+
+                Div {
+                    Label("Nombre").width(30.percent).float(.left)
+                    InputText(self.$title)
+                        .class(.textFiledBlackDark)
+                        .placeholder("Nombre")
+                        .width(66.percent)
+                        .float(.left)
+                    Div().clear(.both)
+                }.hidden(self.$enabled.map { !$0 })
+
+                Div().clear(.both).height(3.px)
+
+            }
+            .padding(all: 3.px)
+
+        }
+        .class(.roundDarkBlue)
+
     }
 }

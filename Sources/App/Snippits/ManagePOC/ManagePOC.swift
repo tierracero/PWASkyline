@@ -1055,6 +1055,7 @@ class ManagePOC: Div {
                                 
                                 API.custAPIV1.sendToMobile(
                                     type: .product,
+                                    subType: nil,
                                     targetUser: user.username,
                                     objid: pocid,
                                     smallDescription: "",

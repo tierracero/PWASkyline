@@ -408,6 +408,7 @@ class StartServiceOrder: Div {
             }
         }
 
+    
     // MARK: userSelectorButton
     private lazy var userSelectorButton: Button = Button(self.$selectedUserID.map { id in
         userCathByUUID.values.first(where: { $0.id.uuidString == id })?.username ?? "Seleccione Usuario"
@@ -622,8 +623,14 @@ class StartServiceOrder: Div {
     // MARK: subcategoryFields
     private lazy var subcategoryFields: ServiceOrderSubcategoryFields = {
         let fields = ServiceOrderSubcategoryFields(initialEquipment: nil, pickerOnly: true)
-        fields.onSelectionChange = { [weak self] in self?.resetEquipmentOptions() }
-        fields.$selectedKey.listen { [weak self] key in
+        fields.onSelectionChange = { [weak self] in
+            self?.resetEquipmentOptions()
+            self?.evidenceGrid.configure(.init())
+        }
+        fields.$selectedKey.listen { [weak self, weak fields] key in
+            if let self, let fields {
+                self.evidenceGrid.configure(fields.tags(for: key) ?? configServiceTags)
+            }
             guard !key.isEmpty else { return }
             if configStoreProcessing.orderPricePickerMode == .selector {
                 self?.addCharge(focusSerialOnClose: true)
@@ -632,6 +639,12 @@ class StartServiceOrder: Div {
             }
         }
         return fields
+    }()
+
+    private lazy var evidenceGrid: OrderEvidenceGrid = {
+        let grid = OrderEvidenceGrid()
+        grid.configure(configServiceTags)
+        return grid
     }()
 
     @State var _tag1: String = ""
@@ -905,7 +918,7 @@ class StartServiceOrder: Div {
         }
     
     // MARK: tag3Results
-    lazy var tag3Results = Div{
+    lazy var tag3Results = Div {
         Table {
             Tr{
                 Td{
@@ -944,7 +957,7 @@ class StartServiceOrder: Div {
     .overflow(.auto)
     
     // MARK: tag3ResultsView
-    lazy var tag3ResultsView = Div{
+    lazy var tag3ResultsView = Div {
         
         self.tag3Results
         
@@ -1073,7 +1086,7 @@ class StartServiceOrder: Div {
         .accept(["application/vnd.ms-excel", "text/csv", "text/plain"]) // , ".heic"
         .hidden(true)
 
-    // MARK: body
+    // MARK: body Build
     @DOM override var body: DOM.Content {
 
         VPopUp(.full) {
@@ -1136,6 +1149,8 @@ class StartServiceOrder: Div {
 
                 VGrid(.oneThird) {
 
+                    self.evidenceGrid
+
                     self.chargesPanel()
                     
                 }
@@ -1156,6 +1171,7 @@ class StartServiceOrder: Div {
 
                     Div{
                         ULargeButton("Crear Orden")
+                        .disabled(self.evidenceGrid.$submissionBlocked)
                         .class(Class(TCCrystalSurfaceClass.goodButton))
                         .attribute("type", "button")
                         .onClick { self.createOrder() }
@@ -3549,6 +3565,14 @@ class StartServiceOrder: Div {
     }
 
     func createOrder(_ force: Bool = false){
+        guard !evidenceGrid.hasPendingUploads else {
+            showError(.generalError, "Espere a que terminen las cargas o retire las imágenes fallidas.")
+            return
+        }
+        guard !evidenceGrid.missingRequired else {
+            showError(.generalError, "Agregue las imágenes de evidencia obligatorias.")
+            return
+        }
         guard subcategoryFields.validateSelection() else { return }
 
         
@@ -3751,7 +3775,8 @@ class StartServiceOrder: Div {
                 charges: self.charges,
                 payment: self.payments,
                 equipments: _equipments,
-                files: files
+                files: files,
+                evidenceFiles: self.evidenceGrid.evidenceFiles
             ) { resp in
                 
                 loadingView.hide()

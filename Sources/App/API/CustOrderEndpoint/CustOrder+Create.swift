@@ -35,6 +35,7 @@ extension CustOrderComponents {
         payment: [PaymentObject],
         equipments: [EquipmentObject],
         files: [String],
+        evidenceFiles: [OrderEvidenceFile]? = nil,
         callback: @escaping ( (_ resp: APIResponse?) -> () )) {
         sendPost(
             rout,
@@ -59,7 +60,8 @@ extension CustOrderComponents {
                 charges: charges,
                 payment: payment,
                 equipments: equipments,
-                files: files
+                files: files,
+                evidenceFiles: evidenceFiles
             )
         ) { payload in
             guard let data = payload else{

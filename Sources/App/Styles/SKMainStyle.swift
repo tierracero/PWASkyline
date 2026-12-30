@@ -310,7 +310,7 @@ public class SKMainStyle: Stylesheet {
 
         Rule(Class.breaks)
             .backgroundImage("/skyline/media/beake.png")
-            .height(7.px)
+            .height(3.px)
             .backgroundRepeat(.repeatX)
             .backgroundPosition(BackgroundPositionType.center)
             .margin(top: 0.px, right: 0.px, bottom: 10.px, left: 35.px)

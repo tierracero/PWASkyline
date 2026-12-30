@@ -1942,31 +1942,34 @@ final class ServiceOrderSubcategoryFields: Div {
         statusLabel
 
         Div {
+
             Div {
                 Label("Subcategoría")
             }
 
             Button {
+
                 Span {
                     Img()
                         .src(self.$selectedKey.map { [weak self] _ in
                             guard let item = self?.selected else { return "/skyline/media/dropDown.png" }
                             return "/skyline/SystemSubcategoryIcons/\(item.icon)"
                         })
-                        .attribute("alt", "")
-                        .width(36.px)
-                        .height(36.px)
-                        .custom("object-fit", "contain")
-                        .custom("filter", "brightness(0) invert(1)")
                         .hidden(self.$selectedKey.map { $0.isEmpty })
+                        .custom("filter", "brightness(0) invert(1)")
+                        .custom("object-fit", "contain")
+                        .attribute("alt", "")
+                        .height(36.px)
+                        .width(36.px)
                     Span(self.$selectedLabel)
-                        .custom("white-space", "normal")
                         .custom("overflow-wrap", "anywhere")
+                        .custom("white-space", "normal")
                 }
-                .display(.flex)
-                .alignItems(.center)
                 .justifyContent(.center)
                 .custom("gap", "12px")
+                .alignItems(.center)
+                .display(.flex)
+
             }
                 .attribute("type", "button")
                 .class(.uibtnLarge)

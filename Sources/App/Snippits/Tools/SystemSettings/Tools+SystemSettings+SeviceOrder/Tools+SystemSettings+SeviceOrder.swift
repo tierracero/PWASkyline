@@ -26,6 +26,9 @@ extension ToolsView.SystemSettings {
         ) {
             self.configStoreProcessing = configStoreProcessing
             self.configContactTags = configContactTags
+            self.requestPinPattern = configStoreProcessing.requestPinPattern
+            self.requestInOutSigniture = configStoreProcessing.requestInOutSigniture
+            self.requestLocationData = configStoreProcessing.requestLocationData
             self.orderPricePickerMode = configStoreProcessing.orderPricePickerMode.rawValue
             super.init()
         }
@@ -62,6 +65,9 @@ extension ToolsView.SystemSettings {
         /// CustOrderGridView
         /// list, calendar
         @State var gridView: String = ""
+        @State var requestPinPattern = false
+        @State var requestInOutSigniture = false
+        @State var requestLocationData = false
         @State var orderPricePickerMode: String
         
         /// `ConfirmationMode`
@@ -390,8 +396,9 @@ extension ToolsView.SystemSettings {
         lazy var moduleProfileCommertialAssetCheckbox = InputCheckbox().toggle(self.$moduleProfileCommertialAsset)
         
         lazy var orderPricePickerModeSelect = Select(self.$orderPricePickerMode)
-            .class(.textFiledBlackDark)
             .attribute("aria-label", "Precio de la orden")
+            .class(.textFiledBlackDark)
+            .width(95.percent)
 
         lazy var gridViewSelect = Select(self.$gridView)
             .class(.textFiledBlackDark)
@@ -1289,21 +1296,59 @@ extension ToolsView.SystemSettings {
                     .width(25.percent)
                     .float(.left)
 
-
-
                 }
-                Div().clear(.both).height(7.px)
+
+                Div().clear(.both).height(12.px)
+
+                Div().class(.breaks)
+
+                Div().clear(.both).height(12.px)
                 
+                // MARK: Solicitudes al cliente
                 Div {
-                    Label("Precio de la orden").color(.lightGray)
-                    self.orderPricePickerModeSelect
+                    Label("Solicitudes al cliente").color(.lightGray)
+                }
+                Div {
+                    InputCheckbox().toggle(self.$requestPinPattern)
+                    Label("Solicitar PIN o patrón al cliente").color(.lightGray)
+                }
+                Div {
+                    InputCheckbox().toggle(self.$requestInOutSigniture)
+                    Label("Solicitar firmas de entrada y salida").color(.lightGray)
+                }
+                Div {
+                    InputCheckbox().toggle(self.$requestLocationData)
+                    Label("Solicitar ubicación e imágenes").color(.lightGray)
+                }
+
+                // MARK: Precio de la orden
+                Div {
+                    
+                    Div {
+                        Label("Ingreso de precios").color(.lightGray)
+                    }.class(.oneHalf)
+
+                    
+                    Div {
+                        self.orderPricePickerModeSelect
+                    }.class(.oneHalf)
+
+
+                    Div().clear(.both).height(3.px)
+
                     Div(self.$orderPricePickerMode.map {
                         ConfigOrderPricePickerMode(rawValue: $0)?.helpText ?? ""
                     })
+                    .color(.lightGray)
                 }
-                .marginBottom(7.px)
+                
+                Div().clear(.both).height(7.px)
 
-                /// Default Grid View
+                Div().class(.breaks)
+
+                Div().clear(.both).height(7.px)
+
+                // MARK: Default Grid View
                 Div{
                     Div{
                         Label("Vista de ordenes principal")
@@ -1314,29 +1359,53 @@ extension ToolsView.SystemSettings {
                         self.gridViewSelect
                     }
                     .class(.oneHalf)
+
+                    Div().clear(.both).height(3.px)
+
+                    Div(self.$gridView.map {
+                        CustOrderGridView(rawValue: $0)?.helpText ?? ""
+                    })
+                    .color(.lightGray)
                 }
+
                 Div().clear(.both).height(7.px)
-                
-                
-                ///
-                Div{
-                    Div{
+
+                Div().class(.breaks)
+
+                Div().clear(.both).height(7.px)
+
+                // MARK: Serializacion de Ventas
+                Div {
+                    Div {
                         Label("Serializacion de Ventas")
                             .color(.lightGray)
                     }
                     .class(.oneHalf)
-                    Div{
+
+                    Div {
                         self.saleSerializationSelect
                     }
                     .class(.oneHalf)
+
+                    Div().clear(.both).height(3.px)
+
+                    Div(self.$saleSerialization.map {
+                        SerializationSequenceType(rawValue: $0)?.helpText ?? ""
+                    })
+                    .color(.lightGray)
+
                 }
+                
                 Div().clear(.both).height(7.px)
 
-                
-                ///
+                Div().class(.breaks)
+
+                Div().clear(.both).height(7.px)
+
+                // MARK: Serializacion de Ordenes
                 Div{
                     Div{
-                        Label("Serializacion de Ordens")
+                        Label("Serializacion de Ordenes")
                             .color(.lightGray)
                     }
                     .class(.oneHalf)
@@ -1344,11 +1413,23 @@ extension ToolsView.SystemSettings {
                         self.orderSerializationSelect
                     }
                     .class(.oneHalf)
+
+                    Div().clear(.both).height(3.px)
+
+                    Div(self.$orderSerialization.map {
+                        SerializationSequenceType(rawValue: $0)?.helpText ?? ""
+                    })
+                    .color(.lightGray)
+
                 }
+
+                Div().clear(.both).height(7.px)
+
+                Div().class(.breaks)
+
                 Div().clear(.both).height(7.px)
                 
-                
-                ///
+                // MARK: Serializacion de Facturas
                 Div{
                     Div{
                         Label("Serializacion de Facturas")
@@ -1359,8 +1440,20 @@ extension ToolsView.SystemSettings {
                         self.fiscalSerializationSelect
                     }
                     .class(.oneHalf)
+
+                    Div().clear(.both).height(3.px)
+
+                    Div(self.$fiscalSerialization.map {
+                        SerializationSequenceType(rawValue: $0)?.helpText ?? ""
+                    })
+                    .color(.lightGray)
                 }
-                Div().clear(.both).height(7.px)
+
+                Div().clear(.both).height(12.px)
+
+                Div().class(.breaks)
+
+                Div().clear(.both).height(12.px)
                 
                 /// Comision General
                 Div{
@@ -3535,6 +3628,10 @@ extension ToolsView.SystemSettings {
                 ))
             }
             
+            self.requestPinPattern = configStoreProcessing.requestPinPattern
+            self.requestInOutSigniture = configStoreProcessing.requestInOutSigniture
+            self.requestLocationData = configStoreProcessing.requestLocationData
+
             self.orderDateReminderMorning = configStoreProcessing.orderDateReminderMorning
             
             self.orderDateReminderConcurring = configStoreProcessing.orderDateReminderConcurring
@@ -4225,6 +4322,9 @@ extension ToolsView.SystemSettings {
                 orderSerialization: orderSerialization,
                 fiscalSerialization: fiscalSerialization,
                 saleSerialization: saleSerialization,
+                requestPinPattern: requestPinPattern,
+                requestInOutSigniture: requestInOutSigniture,
+                requestLocationData: requestLocationData,
                 orderPricePickerMode: ConfigOrderPricePickerMode(rawValue: orderPricePickerMode) ?? .manual
             )
             

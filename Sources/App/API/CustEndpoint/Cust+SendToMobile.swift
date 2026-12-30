@@ -13,6 +13,7 @@ extension CustComponents {
         
     static func sendToMobile(
         type: APNSNotificationType,
+        subType: APNSNotificationSubType?,
         targetUser: String,
         objid: UUID,
         smallDescription: String,
@@ -26,6 +27,7 @@ extension CustComponents {
             "sendToMobile",
             SendToMobileRequest(
                 type: type,
+                subType: subType,
                 targetUser: targetUser,
                 objid: objid,
                 smallDescription: smallDescription,

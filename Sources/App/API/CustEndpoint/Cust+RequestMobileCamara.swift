@@ -13,6 +13,7 @@ extension CustComponents {
     
     static func requestMobileCamara(
         type: APNSNotificationType,
+        subType: APNSNotificationSubType? = nil,
         connid: String,
         eventid: UUID?,
         relatedid: UUID?,
@@ -28,6 +29,7 @@ extension CustComponents {
             "requestMobileCamara",
             RequestMobileCamaraRequst(
                 type: type,
+                subType: subType,
                 connid: connid,
                 eventid: eventid,
                 relatedid: relatedid,

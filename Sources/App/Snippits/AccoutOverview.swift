@@ -117,6 +117,7 @@ public class AccoutOverview: Div {
                                 
                                 API.custAPIV1.sendToMobile(
                                     type: .account,
+                                    subType: nil,
                                     targetUser: user.username,
                                     objid: accountid,
                                     smallDescription: "",
@@ -199,6 +200,7 @@ public class AccoutOverview: Div {
                                 
                                 API.custAPIV1.sendToMobile(
                                     type: .order,
+                                    subType: nil,
                                     targetUser: user.username,
                                     objid: order.id,
                                     smallDescription: order.folio,
