@@ -98,15 +98,17 @@ class ActionItemView: Div {
                     })
                 
             case .checkBox, .instruction:
-                @State var bool: Bool = false
-                
-                $bool.listen{
-                    self.objects[id]?.value = ($0 ? "si" : "no")
+                let checkbox = InputCheckbox()
+                checkbox.$checked.listen { [weak self] checked in
+                    guard let self else { return }
+                    self.objects[id]?.value = checked ? "si" : "no"
                     self.updateData()
                 }
-                
-                itemGrid.appendChild(InputCheckbox().toggle($bool))
-                
+                itemGrid.appendChild(Label {
+                    checkbox
+                    Span().class(.slider, .round).cursor(.pointer)
+                }.class(.switch).float(.left))
+
             case .selection:
                 
                 let select = Select{

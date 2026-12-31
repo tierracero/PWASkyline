@@ -169,6 +169,7 @@ public var chargesCatch: [UUID:[CustOrderLoadFolioCharges]] = [:]
 
 public var pocsCatch: [UUID:[CustPOCInventoryOrderView]] = [:]
 
+var generalFilesCatch: [UUID: [CustGeneralFiles]] = [:]
 public var filesCatch: [UUID:[CustOrderLoadFolioFiles]] = [:]
 
 public var contractsCatch: [UUID:[CustPageContent]] = [:]

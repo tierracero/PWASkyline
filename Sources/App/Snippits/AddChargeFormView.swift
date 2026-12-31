@@ -592,6 +592,8 @@ class AddChargeFormView: Div {
         }
     }
     
+    private var serviceLoadID = UUID()
+
     func loadSOC(soc: SearchChargeResponse){
         
         do {
@@ -615,9 +617,12 @@ class AddChargeFormView: Div {
         self.name = soc.n
         self.price = soc.p.formatMoney
         
+        let loadID = UUID()
+        serviceLoadID = loadID
         API.custAPIV1.loadServiceActionItems(
             id: soc.i
         ) { resp in
+            guard self.serviceLoadID == loadID else { return }
             
             do {
                 let data = try JSONEncoder().encode(resp)
@@ -658,23 +663,17 @@ class AddChargeFormView: Div {
             
             if self.socCanLoadAction {
                 
-                guard soc.saleAction.count > 0 else{
+                self.actionItemsRefrence.removeAll()
+                self.actionView.innerHTML = ""
+                self.actionItems = soc.saleAction
+                self.serviceAction = soc.serviceAction
+                guard !soc.saleAction.isEmpty else {
                     self.amountInput.select()
                     return
                 }
                     
-                /**
-                 
-                 @State var actionItems: [CustSaleActionItem] = []
-                 
-                 var serviceAction: [CustSaleActionDecoder] = []
-                 */
-                
-                self.actionItems = soc.saleAction
                 self.chargePopup.resizeCustomPanel(width: 800, height: 550)
 
-                self.serviceAction = soc.serviceAction
-                
                 self.actionItems.forEach { item in
                     
                     let action = CustSaleActionObjectConstructor(

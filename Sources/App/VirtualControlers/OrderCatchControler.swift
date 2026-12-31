@@ -2757,6 +2757,7 @@ public class OrderCatchControler {
                     chargesCatch[orderid] = loadOrderResponse.charges
                     pocsCatch[orderid] = loadOrderResponse.pocs
                     filesCatch[orderid] = loadOrderResponse.files
+                    generalFilesCatch[orderid] = loadOrderResponse.generalFiles
                     contractsCatch[orderid] = loadOrderResponse.contracts
                     equipmentsCatch[orderid] = loadOrderResponse.equipments
                     rentalsCatch[orderid] = loadOrderResponse.rentals

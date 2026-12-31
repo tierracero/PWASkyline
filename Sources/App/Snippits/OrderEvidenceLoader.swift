@@ -9,26 +9,47 @@ final class OrderEvidenceLoader: Div {
     nonisolated override class var name: String { "div" }
 
     let tag: CustGeneralFilesEvidenceTag
+
     let slot: ServiceFileEvidenceSlot
+    
     private let destination: ImagePickerTo = .order
+    
     private var order: [UUID] = []
+    
     private var pending: [UUID: String] = [:]
+    
     private var failures: [UUID: String] = [:]
+    
     private var sources: [UUID: File] = [:]
+    
     private var processingEvents: Set<UUID> = []
+    
     private var processingChecks: [UUID: UUID] = [:]
+    
     private var files: [UUID: MediaViewer.MediaFile] = [:]
+    
     private var requests: [UUID: XMLHttpRequest] = [:]
+    
     private var remoteCameraEvents: Set<UUID> = []
+    
     private var finishedEvents: Set<UUID> = []
+    
     private var avatarEventId: UUID?
+    
     private var viewer: MediaViewer?
 
     @State private var avatar = "/skyline/media/tierraceroRoundLogoWhite.svg"
+    
     @State private var imageCount = 0
+    
     @State private var progress = ""
+    
     @State private var failedCount = 0
+
+    @State private var canClear = false
+    
     var completedFiles: [MediaViewer.MediaFile] { order.compactMap { files[$0] } }
+    
     var hasPendingUploads: Bool { !pending.isEmpty || !failures.isEmpty }
 
     init(
@@ -52,18 +73,60 @@ final class OrderEvidenceLoader: Div {
     @DOM override var body: DOM.Content {
         self.fileInput
         Div {
-            Div(serviceFieldLabel(self.slot.name, self.slot.required))
-                .color(.lightBlueText)
-            Img()
-                .src(self.$avatar)
-                .width(64.px)
-                .height(64.px)
-                .custom("object-fit", "contain")
-                .cursor(.pointer)
-                .onClick { self.openViewer() }
+            Div {
+                Div(serviceFieldLabel(self.slot.name, self.slot.required))
+                    .color(.lightBlueText)
+                    .attribute("title", self.slot.name)
+                    .custom("flex", "1 1 auto")
+                    .custom("min-width", "0")
+                    .custom("overflow", "hidden")
+                    .custom("text-overflow", "ellipsis")
+                    .custom("white-space", "nowrap")
+
+                Img()
+                    .src("/skyline/media/mobileCamara.png")
+                    .class(.iconWhite)
+                    .width(20.px).height(20.px)
+                    .custom("flex-shrink", "0")
+                    .attribute("title", "Cámara remota")
+                    .cursor(.pointer)
+                    .onClick { self.requestCamera() }
+
+                Img()
+                    .src("/skyline/media/cross.png")
+                    .class(.iconWhite)
+                    .width(20.px).height(20.px)
+                    .custom("flex-shrink", "0")
+                    .attribute("title", "Cancelar o retirar imagen")
+                    .hidden(self.$canClear.map { !$0 })
+                    .cursor(.pointer)
+                    .onClick { self.clear() }
+            }
+            .custom("display", "flex")
+            .custom("align-items", "center")
+            .custom("gap", "4px")
+            .width(100.percent)
+
+            Div {
+                Img()
+                    .src(self.$avatar)
+                    .width(100.percent)
+                    .height(100.percent)
+                    .custom("display", "block")
+                    .custom("object-fit", "contain")
+                    .attribute("title", "Seleccionar o reemplazar imagen")
+                    .cursor(.pointer)
+                    .onClick { self.fileInput.click() }
+            }
+            .width(100.percent)
+            .custom("aspect-ratio", "4 / 3")
+            .custom("overflow", "hidden")
+
             Div(self.$progress)
                 .fontSize(12.px)
                 .color(.white)
+                .hidden(self.$progress.map { $0.isEmpty })
+                .custom("overflow-wrap", "anywhere")
             Button("Reintentar")
                 .hidden(self.$failedCount.map { $0 == 0 })
                 .onClick {
@@ -73,26 +136,30 @@ final class OrderEvidenceLoader: Div {
                         self.requestCamera()
                     }
                 }
-            self.attachmentIcons()
         }
+        .custom("box-sizing", "border-box")
+        .custom("min-width", "0")
+        .custom("height", "100%")
+        .custom("padding", "6px")
+        .custom("border", "1px solid rgba(75, 145, 185, 0.48)")
+        .custom("border-radius", "9px")
+        .custom("background-color", "rgba(22, 25, 30, 0.55)")
     }
 
     override func buildUI() {
         super.buildUI()
+
+        custom("width", "33.333333%")
+        float(.left)
+        custom("box-sizing", "border-box")
+        custom("min-width", "0")
+        custom("padding", "3px")
+
         mediaListener = WebApp.current.wsevent.listen { [weak self] message in
             guard let self, self.isInDOM, !message.isEmpty else { return }
             self.receive(message)
         }
-        custom("display", "flex")
-        custom("flex-direction", "column")
-        custom("align-items", "center")
-        custom("gap", "10px")
-        custom("padding", "12px")
-        custom("border", "1px solid #245a7c")
-        custom("border-radius", "10px")
-        custom("background", "rgba(22, 29, 40, 0.78)")
-        custom("flex", "0 0 auto")
-
+        
         fileInput.$files.listen { [weak self] files in
             guard let self, self.isInDOM else { return }
             if let file = files.first { self.upload(file) }
@@ -100,34 +167,6 @@ final class OrderEvidenceLoader: Div {
             self.fileInput.domElement.value = .string("")
             #endif
         }
-    }
-
-    private func attachmentIcons() -> Div {
-        Div {
-            Img()
-                .src("/skyline/media/icon_clip.png")
-                .class(.iconWhite)
-                .width(24.px).height(24.px)
-                .attribute("title", "Seleccionar imagen")
-                .cursor(.pointer)
-                .onClick { self.fileInput.click() }
-            Img()
-                .src("/skyline/media/mobileCamara.png")
-                .class(.iconWhite)
-                .width(24.px).height(24.px)
-                .attribute("title", "Cámara remota")
-                .cursor(.pointer)
-                .onClick { self.requestCamera() }
-            Img()
-                .src("/skyline/media/cross.png")
-                .class(.iconWhite)
-                .width(24.px).height(24.px)
-                .attribute("title", "Cancelar o retirar imagen")
-                .cursor(.pointer)
-                .onClick { self.clear() }
-        }
-        .custom("display", "flex")
-        .custom("gap", "6px")
     }
 
     private func requestCamera() {
@@ -272,6 +311,7 @@ final class OrderEvidenceLoader: Div {
             avatar = name.hasPrefix("http") || name.hasPrefix("/") ? name : (first.url ?? "") + name
         }
         failedCount = failures.count
+        canClear = !pending.isEmpty || !failures.isEmpty || !completed.isEmpty
         progress = completed.isEmpty ? order.compactMap { pending[$0] ?? failures[$0] }.joined(separator: " · ") : "Completada"
     }
 
@@ -339,6 +379,13 @@ final class OrderEvidenceLoader: Div {
         data.append("fileName", name)
         data.append("connid", custCatchChatConnID)
         data.append("remoteCamera", false.description)
+        do {
+            let subType = APNSNotificationSubType.orderEvidence(tag)
+            data.append("subType", String(decoding: try JSONEncoder().encode(subType), as: UTF8.self))
+        } catch {
+            fail(eventId: eventId, message: "No se pudo preparar la evidencia.")
+            return
+        }
         xhr.open(method: "POST", url: "https://api.tierracero.co/cust/v1/uploadManager")
         xhr.jsValue.timeout = 300_000.jsValue
         xhr.setRequestHeader("Accept", "application/json")
@@ -426,5 +473,6 @@ final class OrderEvidenceLoader: Div {
         $imageCount.removeAllListeners()
         $progress.removeAllListeners()
         $failedCount.removeAllListeners()
+        $canClear.removeAllListeners()
     }
 }

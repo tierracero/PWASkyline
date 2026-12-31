@@ -231,6 +231,81 @@ class OrderView: Div {
         .custom("height", "calc(100% - 30px)")
         .width(70.percent)
     
+    @State private var showingEvidence = false
+    private let evidencePanel = Div()
+
+    private func generalFileTile(_ file: CustGeneralFiles) -> Div {
+        let url = ImagePickerTo.order.url(url: custCatchUrl, pDir: pDir, isPreRegistration: false, accountType: custCatchAccountType)
+        return Div {
+            if file.type == .image {
+                Img().src(url + "thump_" + file.avatar).width(100.percent).height(76.px).objectFit(.cover)
+            } else {
+                Div(file.file).custom("overflow-wrap", "anywhere")
+            }
+        }.cursor(.pointer).onClick {
+            addToDom(MediaViewer(relid: nil, type: .content, url: url, files: [
+                .init(fileId: nil, file: file.file, avatar: file.avatar, type: file.type, url: url)
+            ], currentView: 0, allowsMediaActions: false), presentation: .interactive)
+        }
+    }
+
+    private func renderGeneralFiles() {
+        evidencePanel.innerHTML = ""
+        let records = (generalFilesCatch[order.id] ?? []).filter {
+            $0.status == .active && $0.deletedAt == nil && $0.deletedBy == nil &&
+            $0.relationType == .order && $0.relationId == order.id && $0.custAcct == order.custAcct
+        }
+        for file in records where file.evidenceTag == nil {
+            filesGrid.appendChild(generalFileTile(file))
+        }
+        for delivery in [false, true] {
+
+            evidencePanel.appendChild(H3(delivery ? "Evidencia de entrega" : "Evidencia de ingreso").color(.lightBlueText))
+            
+            var hasSlots = false
+            
+            for equipment in equipments {
+
+                let slots = CustOrderComponents.evidenceSlots(
+                    for: equipment,
+                    tags: serviceTagsForEquipment(equipment.systemSubcategory),
+                    files: records,
+                    delivery: delivery
+                )
+
+                guard !slots.isEmpty else {
+                    continue
+                }
+                
+                hasSlots = true
+                
+                if equipments.count > 1 {
+                    evidencePanel.appendChild(Div(equipment.IDTag1))
+                }
+                
+                for historical in [false, true] {
+                    
+                    let group = slots.filter { $0.historical == historical }
+
+                    guard !group.isEmpty else {
+                        continue
+                    }
+                    if historical { evidencePanel.appendChild(Div("Evidencia histórica").color(.goldenRod)) }
+                    let grid = Div().custom("display", "grid").custom("gap", "6px")
+                        .custom("grid-template-columns", "repeat(auto-fit, minmax(max(90px, 30%), 1fr))")
+                    for slot in group {
+                        let tile = Div { Div(slot.name).color(.white) }.custom("overflow-wrap", "anywhere")
+                        if slot.files.isEmpty { tile.appendChild(Div("Sin imagen").color(.gray)) }
+                        for file in slot.files { tile.appendChild(generalFileTile(file)) }
+                        grid.appendChild(tile)
+                    }
+                    evidencePanel.appendChild(grid)
+                }
+            }
+            if !hasSlots { evidencePanel.appendChild(Div("Sin evidencia").color(.gray)) }
+        }
+    }
+
     lazy var filesGridDiv = Div{
         Div{
             
@@ -241,21 +316,25 @@ class OrderView: Div {
                 .onClick{ self.fileLoader.click() }
                 .src("/skyline/media/add.png")
                 .cursor(.pointer)
+                .hidden(self.$showingEvidence)
                 .float(.right)
                 .height(24.px)
             
             Img()
                 .src("/skyline/media/download2.png")
+                .hidden(self.$showingEvidence)
                 .float(.right)
                 .height(24.px)
                 .marginRight(12.px)
             
-            H3("Archivos")
-                .color(.gray)
+            Button("Archivos generales").class(.uibtn).onClick { self.showingEvidence = false }
+            Button("Evidencia").class(.uibtn).onClick { self.showingEvidence = true }
         }
         .marginTop(5.px)
         
-        self.filesGrid
+        self.evidencePanel.hidden(self.$showingEvidence.map { !$0 })
+            .custom("height", "calc(100% - 38px)").overflow(.auto)
+        self.filesGrid.hidden(self.$showingEvidence)
             .custom("height", "calc(100% - 25px)")
             .class(.roundGrayBlackDark)
             .marginTop(7.px)
@@ -2368,6 +2447,7 @@ class OrderView: Div {
         
         // Hydrate after attachment so the console shell can paint first.
         if loadFromCatch {
+            generalFilesCatch.removeValue(forKey: order.id)
             let orderId = order.id
             let modifiedAt = order.modifiedAt
 
@@ -2404,6 +2484,7 @@ class OrderView: Div {
                     chargesCatch[orderId] = loadOrderResponse.charges
                     pocsCatch[orderId] = loadOrderResponse.pocs
                     filesCatch[orderId] = loadOrderResponse.files
+                    generalFilesCatch[orderId] = loadOrderResponse.generalFiles
                     contractsCatch[orderId] = loadOrderResponse.contracts
                     equipmentsCatch[orderId] = loadOrderResponse.equipments
                     rentalsCatch[orderId] = loadOrderResponse.rentals
@@ -2990,6 +3071,7 @@ class OrderView: Div {
 
     private func parseOrderFiles() {
         self.filesGrid.innerHTML = ""
+        renderGeneralFiles()
         
         files.forEach { file in
             
@@ -4160,6 +4242,7 @@ class OrderView: Div {
             chargesCatch[orderId] = data.charges
             pocsCatch[orderId] = data.pocs
             filesCatch[orderId] = data.files
+            generalFilesCatch[orderId] = data.generalFiles
             contractsCatch[orderId] = data.contracts
             equipmentsCatch[orderId] = data.equipments
             rentalsCatch[orderId] = data.rentals

@@ -47,15 +47,18 @@ final class OrderEvidenceGrid: Div {
 
     @DOM override var body: DOM.Content {
         Div {
+            
             H3("Evidencia de ingreso").color(.lightBlueText)
+
             Div {
                 ForEach(self.$slots) { slot in
                     self.makeLoader(slot)
                 }
-            } 
-            .custom("display", "grid")
-            .custom("grid-template-columns", "repeat(3, minmax(0, 1fr))")
-            .custom("gap", "6px")
+            }
+            .width(100.percent)
+
+            Div().clear(.both)
+
         }
         .hidden(self.$slots.map { $0.isEmpty })
     }

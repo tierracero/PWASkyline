@@ -1070,6 +1070,7 @@ public class AccoutOverview: Div {
                     chargesCatch[id] = loadOrderResponse.charges
                     pocsCatch[id] = loadOrderResponse.pocs
                     filesCatch[id] = loadOrderResponse.files
+                    generalFilesCatch[id] = loadOrderResponse.generalFiles
                     contractsCatch[id] = loadOrderResponse.contracts
                     equipmentsCatch[id] = loadOrderResponse.equipments
                     rentalsCatch[id] = loadOrderResponse.rentals
